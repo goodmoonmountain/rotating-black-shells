@@ -1,0 +1,30 @@
+exterior K ...
+  done (42 s)
+  reference done (42 s)
+solutions: 1
+   B2 = -256*j**2/2187  ~ -0.117055326932
+   K = -2816*j**2/(243*(573*L3 - 548))  ~ -0.142181460220
+   dlnA = -(729*dM + 128*j**2)/729  ~ -0.175582990398
+   s0 = -(-729*dM + 128*j**2)/324  ~ -0.395061728395
+   s2 = -8*j**2*(111*L3 - 460)/(81*(573*L3 - 548))  ~ 0.409645026698
+   u2 = -256*j**2*(111*L3 - 460)/(59049*(573*L3 - 548))  ~ 0.0179816746973
+   xi0 = -(-729*dM + 128*j**2)/324  ~ -0.395061728395
+   xi2 = -8*j**2*(2847*L3 - 4492)/(729*(573*L3 - 548))  ~ 0.183684822788
+   automatic conditions after solving (h_phph, h_tphi): 0 0
+   automatic conditions after solving (h_phph, h_tphi): 0 0
+M2/M2Kerr = (696195*L3 - 688348)/(1215*(573*L3 - 548)) = 0.772509663647353 (both codes: 0.7725)
+area coefficient (A/4pi M^2 = 81/16 + a2 chi^2): a2 = -16/9 (expected -16/9)
+eps0 = 2/(27*pi) = 0.0235785100877
+zeta/chi^2 (from anisotropy) = 64*(111*L3 - 460)/(243*(573*L3 - 548)) = -1.09238673786106 ; dM-dependence: 0
+zeta/chi^2 (from the Tolman violation, -9B) = 64*(111*L3 - 460)/(243*(573*L3 - 548)) = -1.09238673786106
+momentum density at O(a), equator (per j): 0.0104793378168*j
+decomposition of zeta/chi^2 = -4 (p_th - p_ph)_rest / eps0 at the equator:
+   a_out   : -2.204218
+   a_ref   : +1.638580
+   a_boost : -0.526749
+   sum     : -1.092387
+decomposition of the Tolman violation ln(T|xi|) = A + B P2, -9B = zeta/chi^2 (pieces: energy density, lapse, rotation):
+   f_eps : -0.009722
+   f_N   : -0.819290
+   f_v   : -0.263374
+total 44 s

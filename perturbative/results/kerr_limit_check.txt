@@ -1,0 +1,42 @@
+Kerr limit check: stored exact exterior with all modes = 0 vs Kerr xi = 1/(p x + i q y), a = q/(1-q^2), sigma = 1
+
+  N=8 U_0: code (modes=0) = 1/x   Kerr = 1/x   difference = 0
+  N=8 U_1: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=8 U_2: code (modes=0) = (x**2 - 2*y**2)/(2*x**3)   Kerr = (x**2 - 2*y**2)/(2*x**3)   difference = 0
+  N=8 U_3: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=8 V_0: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=8 V_1: code (modes=0) = -y/x**2   Kerr = -y/x**2   difference = 0
+  N=8 V_2: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=8 V_3: code (modes=0) = y**3/x**4   Kerr = y**3/x**4   difference = 0
+N=8: all orders a^0..a^8 of U and V equal to the Kerr series exactly: True   (4s)
+
+  N=10 U_0: code (modes=0) = 1/x   Kerr = 1/x   difference = 0
+  N=10 U_1: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=10 U_2: code (modes=0) = (x**2 - 2*y**2)/(2*x**3)   Kerr = (x**2 - 2*y**2)/(2*x**3)   difference = 0
+  N=10 U_3: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=10 V_0: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=10 V_1: code (modes=0) = -y/x**2   Kerr = -y/x**2   difference = 0
+  N=10 V_2: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=10 V_3: code (modes=0) = y**3/x**4   Kerr = y**3/x**4   difference = 0
+N=10: all orders a^0..a^10 of U and V equal to the Kerr series exactly: True   (22s)
+
+  N=12 U_0: code (modes=0) = 1/x   Kerr = 1/x   difference = 0
+  N=12 U_1: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=12 U_2: code (modes=0) = (x**2 - 2*y**2)/(2*x**3)   Kerr = (x**2 - 2*y**2)/(2*x**3)   difference = 0
+  N=12 U_3: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=12 V_0: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=12 V_1: code (modes=0) = -y/x**2   Kerr = -y/x**2   difference = 0
+  N=12 V_2: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=12 V_3: code (modes=0) = y**3/x**4   Kerr = y**3/x**4   difference = 0
+N=12: all orders a^0..a^12 of U and V equal to the Kerr series exactly: True   (142s)
+
+  N=14 U_0: code (modes=0) = 1/x   Kerr = 1/x   difference = 0
+  N=14 U_1: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=14 U_2: code (modes=0) = (x**2 - 2*y**2)/(2*x**3)   Kerr = (x**2 - 2*y**2)/(2*x**3)   difference = 0
+  N=14 U_3: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=14 V_0: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=14 V_1: code (modes=0) = -y/x**2   Kerr = -y/x**2   difference = 0
+  N=14 V_2: code (modes=0) = 0   Kerr = 0   difference = 0
+  N=14 V_3: code (modes=0) = y**3/x**4   Kerr = y**3/x**4   difference = 0
+N=14: all orders a^0..a^14 of U and V equal to the Kerr series exactly: True   (748s)
+

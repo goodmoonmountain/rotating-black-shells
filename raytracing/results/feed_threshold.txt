@@ -1,0 +1,21 @@
+Feeding threshold chi_f of the inner stable band (feed_threshold.py). excess = max V_eff(r; L_ISCO) - E_ISCO between
+the surface and the minimum of V_eff inside the ISCO; > 0: gas leaving the ISCO is reflected into the inner band.
+r: Boyer-Lindquist radius / M (equator); L per unit mass in units of M. Prograde.
+
+rows                chi   r_surf   r_isco     E_isco    L_isco    r_dip    V_dip-E    r_bar      excess |V(isco)-E|
+feed_56_32       0.8620   1.5829   2.1045  0.8385005  2.093494   1.6275  -1.72e-03   1.5829  -1.084e-03     2.2e-16
+feed_56_32       0.8640   1.5784   2.0868  0.8373664  2.086315   1.6331  -1.39e-03   1.5784  -5.041e-04     3.3e-16
+feed_56_32       0.8650   1.5762   2.0777  0.8367898  2.082695   1.6362  -1.23e-03   1.5762  -2.164e-04     1.1e-16
+feed_56_32       0.8660   1.5739   2.0685  0.8362065  2.079054   1.6395  -1.09e-03   1.5739  +6.970e-05     0.0e+00
+feed_56_32       0.8670   1.5717   2.0592  0.8356163  2.075390   1.6431  -9.54e-04   1.5717  +3.542e-04     1.1e-16
+feed_56_32       0.8680   1.5694   2.0498  0.8350190  2.071704   1.6469  -8.29e-04   1.5694  +6.371e-04     0.0e+00
+family_56_32     0.8500   1.6090   2.2044  0.8448344  2.135042   1.6090  -4.66e-03   1.6090  -4.664e-03     2.2e-16
+branch_56_32     0.8750   1.5533   1.9773  0.8306099  2.045178   1.6848  -2.10e-04   1.5533  +2.562e-03     1.1e-16
+branch_56_32     0.8800   1.5414   1.9097  0.8271360  2.025195   1.7413  -2.03e-05   1.5414  +3.857e-03     0.0e+00
+branch_56_32     0.8820   1.5366   1.8623  0.8256118  2.016764   1.8036  -2.62e-07   1.5366  +4.341e-03     1.1e-16
+branch_56_32     0.8830  inner edge: surface
+
+sign change between chi = 0.8650 (excess -2.164e-04) and 0.8660 (excess +6.970e-05)
+chi_f (linear interpolation)               = 0.86576
+chi_f (quadratic through rows 0.864, 0.865, 0.866) = 0.86576
+paper / plotstyle.CHI_F: 0.8658

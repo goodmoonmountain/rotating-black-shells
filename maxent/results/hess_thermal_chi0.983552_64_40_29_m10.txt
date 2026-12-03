@@ -1,0 +1,34 @@
+thermal row chi 0.983552 from thermal_combined.pkl, grid 64x40x29, K 10 (20 tide modes), N_eq 0.0660, beta 2.3539
+junction residual of the repacked row 7.6e-11, after Newton 9.3e-11  (2 s incl. compile)
+s 3.925839291933  s_gas/s 0.99992213  anisotropy 4.1e-04  tolman spread 2.1e-04  rigidity spread 3.2e-05
+first variation |grad s|/s = 1.13e+00 (all 20 modes; largest component 8.73e-01); in the 4 lowest T and W modes max 4.52e-02  (2 s per gradient)
+gradient components / s (T modes, then W modes):
+  T: +2.1e-03 -5.4e-04 +1.9e-03 -1.1e-03 +4.0e-03 -3.1e-03 +8.2e-03 -8.6e-03 +1.8e-02 -2.2e-02
+  W: +1.7e-02 -2.2e-02 +2.5e-02 -4.5e-02 +8.2e-02 -1.4e-01 +2.2e-01 -3.6e-01 +5.6e-01 -8.7e-01
+  thermal tides T: +1.1e+00 -3.0e-01 +5.4e-02 -8.4e-03 -3.6e-04 +6.0e-04 -2.5e-04 +5.4e-05 -4.3e-06 -3.5e-06
+  column 1/20   T2 done (9 s)
+  column 2/20   T4 done (11 s)
+  column 3/20   T6 done (13 s)
+  column 4/20   T8 done (15 s)
+  column 5/20  T10 done (17 s)
+  column 6/20  T12 done (19 s)
+  column 7/20  T14 done (21 s)
+  column 8/20  T16 done (23 s)
+  column 9/20  T18 done (25 s)
+  column 10/20  T20 done (27 s)
+  column 11/20   W1 done (29 s)
+  column 12/20   W2 done (31 s)
+  column 13/20   W3 done (33 s)
+  column 14/20   W4 done (35 s)
+  column 15/20   W5 done (36 s)
+  column 16/20   W6 done (39 s)
+  column 17/20   W7 done (41 s)
+  column 18/20   W8 done (43 s)
+  column 19/20   W9 done (46 s)
+  column 20/20  W10 done (48 s)
+Hessian of s/s in 20 modes (asymmetry 1.3e-04); eigenvalues, least negative first:
+  [ 3.0996e+00  3.3604e-02 -1.5481e-01 -2.4247e-01 -3.8899e-01 -8.4279e-01 -1.2136e+00 -2.0616e+00 -3.4454e+00
+ -5.0310e+00 -2.5041e+02 -5.6787e+02 -1.0061e+03 -1.8118e+03 -2.8555e+03 -4.2300e+03 -5.3911e+03 -7.4193e+03
+ -9.5092e+03 -4.5357e+04]
+strict local maximum in these modes: False;  softest direction: T20 +0.64, T18 -0.52, T16 +0.35, T14 -0.32
+done (48 s)

@@ -1,0 +1,8 @@
+CygX-1: ~/nicer_cygx1/6643010103/xti/event_cl_det/ni6643010103mpu7_sr.pha + nu80902318006A01_sr_grp.pha (3-79 keV) + nu80902318006B01_sr_grp.pha (3-79 keV), 1.0-10.0 keV, systematics 0, i = 27.51, M = 21.2, D = 2.22 kpc, f_col = 1.7, lflag = 0, abund wilm, Gamma free <= 4.0, model constant*tbabs*smedge*(ireflect*thcomp*DISK + gaussian)
+model    spin            Mdd [1e18 g/s]   N_H [1e22]   Gamma   f_sc     chi2/dof
+krdisk   a   = 0.9825       0.2936       0.708    2.22   0.250   3010.7/2546   line 6.38 keV, edge 7.13 keV   refl 0.00   cross-norm 0.962, 0.938   kTe 155 keV
+bsdisk   chi = 0.9083       0.3005       0.707    2.22   0.250   3010.2/2546   line 6.38 keV, edge 7.13 keV   refl 0.00   cross-norm 0.962, 0.938   kTe 155 keV
+thdisk   chi = 0.9812       0.3038       0.724    2.22   0.250   3014.1/2546   line 6.38 keV, edge 7.13 keV   refl 0.00   cross-norm 0.963, 0.939   kTe 168 keV
+profile krdisk: 0.93:3263.8  0.94:3189.4  0.95:3125.5  0.96:3072.6
+profile bsdisk: 0.883:3096.1  0.938:3074.7
+profile thdisk: 0.93:3342.1  0.94:3254.4  0.95:3175.6  0.96:3106.3

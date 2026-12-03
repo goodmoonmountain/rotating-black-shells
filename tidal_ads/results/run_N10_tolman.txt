@@ -1,0 +1,69 @@
+stage 0: 36 eqs, 3 unknowns, rank 3, cond 1.26, rel. residual 1.13e-30  (1.3s)
+stage 1: 121 eqs, 20 unknowns, rank 20, cond 409.0, rel. residual 1.66e-30  (5.4s)
+stage 2: 121 eqs, 30 unknowns, rank 30, cond 4.28e+3, rel. residual 2.2e-30  (10.8s)
+stage 3: 121 eqs, 40 unknowns, rank 40, cond 2.05e+4, rel. residual 4.85e-30  (20.0s)
+stage 4: 121 eqs, 50 unknowns, rank 50, cond 2.16e+5, rel. residual 8.15e-30  (44.8s)
+stage 5: 96 eqs, 47 unknowns, rank 47, cond 3.85e+6, rel. residual 1.78e-30  (90.5s)
+M  = 1 + 0.7075506797 a^2 + -0.4664081004 a^4 + 3.441534463 a^6 + -13.53304881 a^8 + 61.21290384 a^10
+J  = 1.0 a^1 + 0.9132229907 a^3 + 0.9247582917 a^5 + 1.033828205 a^7 + -4.88729823 a^9
+M2 = -1.166040544 a^2 + -0.7368404483 a^4 + -3.735858228 a^6 + 7.235062355 a^8 + -34.18488243 a^10
+M2/M2Kerr coefficients in chi^2: [1.1660405438, -0.5678368377, 1.0514512713, -2.1390993352, 5.0066108539]
+   M2/M2Kerr(chi=0.3) partial sums: [1.16604, 1.11494, 1.12345, 1.12189, 1.12222]
+   M2/M2Kerr(chi=0.5) partial sums: [1.16604, 1.02408, 1.0898, 1.05637, 1.07593]
+   M2/M2Kerr(chi=0.7) partial sums: [1.16604, 0.8878, 1.14025, 0.88859, 1.17721]
+  CT0        = 0.279982455532
+  CT10       = -14.3956074679
+  CT2        = -0.147967520241
+  CT4        = 0.147581033199
+  CT6        = -0.760367845613
+  CT8        = 3.24152469688
+  tT10_1     = 166.706747141
+  tT10_2     = -29.163756709
+  tT10_3     = 17.0881410161
+  tT10_4     = -5.42512245286
+  tT10_5     = 1.05192699419
+  tT2_1      = 0.939687655447
+  tT4_1      = -1.80386676341
+  tT4_2      = 0.196859797907
+  tT6_1      = 7.62857031599
+  tT6_2      = -0.9430961769
+  tT6_3      = 0.349473183388
+  tT8_1      = -35.2419618614
+  tT8_2      = 5.23881966264
+  tT8_3      = -2.50187229857
+  tT8_4      = 0.504252041538
+diagnostics (max |coefficient| over |y| <= YMAX_EQ, and value at the equator-most node):
+  OmL     a^0 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^1 : max     0.219479   spread over shell  1.47911e-31   at y~0 -0.21947874
+  OmL     a^2 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^3 : max     0.236795   spread over shell    0.0565707   at y~0 0.23679546
+  OmL     a^4 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^5 : max     0.785128   spread over shell     0.189515   at y~0 -0.78512815
+  OmL     a^6 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^7 : max      3.41631   spread over shell     0.837279   at y~0 3.4163097
+  OmL     a^8 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^9 : max      14.9116   spread over shell      4.18769   at y~0 -14.91161
+  OmL     a^10: max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^0 : max  1.78048e-29   spread over shell  1.35616e-29   at y~0 -8.9024186e-30
+  aniso   a^1 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^2 : max  2.63017e-29   spread over shell  2.99202e-30   at y~0 2.4994581e-29
+  aniso   a^3 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^4 : max     0.202883   spread over shell     0.162599   at y~0 -0.2028831
+  aniso   a^5 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^6 : max     0.636815   spread over shell      0.59646   at y~0 0.6368149
+  aniso   a^7 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^8 : max      3.27966   spread over shell      2.95526   at y~0 -3.2796625
+  aniso   a^9 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^10: max      16.8649   spread over shell      15.4546   at y~0 16.864859
+  tolman  a^0 : max     0.279982   spread over shell   1.3312e-30   at y~0 0.27998246
+  tolman  a^1 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^2 : max     0.147968   spread over shell  9.61424e-31   at y~0 -0.14796752
+  tolman  a^3 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^4 : max     0.147581   spread over shell  1.20794e-30   at y~0 0.14758103
+  tolman  a^5 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^6 : max     0.760368   spread over shell  2.51449e-29   at y~0 -0.76036785
+  tolman  a^7 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^8 : max      3.24152   spread over shell  2.88723e-28   at y~0 3.2415247
+  tolman  a^9 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^10: max      14.3956   spread over shell  8.04638e-28   at y~0 -14.395607
+total 136 s

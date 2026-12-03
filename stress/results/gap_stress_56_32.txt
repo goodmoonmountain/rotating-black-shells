@@ -1,0 +1,8 @@
+0.9000 | 2|j|/(eps+p_phi) 0.8137 | NEC total -0.02137 gas +0.00913 ref -0.03049 | cons S_out 5.7e-04 | gas trace 6e-07
+0.9100 | 2|j|/(eps+p_phi) 0.8520 | NEC total -0.02398 gas +0.00726 ref -0.03124 | cons S_out 7.4e-04 | gas trace 7e-07
+0.9200 | 2|j|/(eps+p_phi) 0.8966 | NEC total -0.02700 gas +0.00507 ref -0.03207 | cons S_out 9.8e-04 | gas trace 8e-07
+0.9250 | 2|j|/(eps+p_phi) 0.9219 | NEC total -0.02869 gas +0.00383 ref -0.03251 | cons S_out 1.1e-03 | gas trace 9e-07
+0.9300 | 2|j|/(eps+p_phi) 0.9496 | NEC total -0.03052 gas +0.00247 ref -0.03298 | cons S_out 1.3e-03 | gas trace 1e-06
+0.9350 | 2|j|/(eps+p_phi) 0.9801 | NEC total -0.03251 gas +0.00097 ref -0.03348 | cons S_out 1.5e-03 | gas trace 1e-06
+0.9400 | 2|j|/(eps+p_phi) 1.0139 | NEC total -0.03468 gas -0.00067 ref -0.03401 | cons S_out 1.8e-03 | gas trace 2e-06
+0.9500 | 2|j|/(eps+p_phi) 1.0943 | NEC total -0.03970 gas -0.00453 ref -0.03517 | cons S_out 2.5e-03 | gas trace 2e-06

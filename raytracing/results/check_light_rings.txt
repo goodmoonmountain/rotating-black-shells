@@ -1,0 +1,8 @@
+chi=0.3: pro r [2.63002598] vs 2.6300259776, retro r [3.32885454] vs 3.3288545395; R_pro err 1.2e-13, R_retro err 1.4e-13, R_surf err 4.4e-16
+chi=0.6: pro r [2.18891402] vs 2.1889140198, retro r [3.6298497] vs 3.6298496971; R_pro err 3.1e-15, R_retro err 1.2e-13, R_surf err 2.7e-15
+chi=0.8: pro r [1.81108598] vs 1.8110859802, retro r [3.81876372] vs 3.8187637169; R_pro err 2.2e-12, R_retro err 2.1e-12, R_surf err 4.4e-16
+chi=0.95: pro r [1.38628053] vs 1.3862805285, retro r [3.95534732] vs 3.9553473177; R_pro err 8.7e-12, R_retro err 5.4e-11, R_surf err 4.4e-16
+
+real	0m1.237s
+user	0m2.023s
+sys	0m0.104s

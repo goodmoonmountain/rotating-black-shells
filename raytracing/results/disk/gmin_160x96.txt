@@ -1,0 +1,174 @@
+Minimum redshift factor g_min over the disk pixels of the 160x96 images (disk_gmin.py; as fit_disk.py's g_min column).
+
+inclination 27.5 deg
+  model                                  spin     edge   r_in/M    g_min
+  kerr_a0.00000                       0.00000     isco   6.0000   0.5847
+  kerr_a0.20000                       0.20000     isco   5.3294   0.5495
+  kerr_a0.40000                       0.40000     isco   4.6143   0.5079
+  kerr_a0.50000                       0.50000     isco   4.2330   0.4780
+  kerr_a0.60000                       0.60000     isco   3.8291   0.4447
+  kerr_a0.70000                       0.70000     isco   3.3931   0.4070
+  kerr_a0.75000                       0.75000     isco   3.1580   0.3814
+  kerr_a0.80000                       0.80000     isco   2.9066   0.3523
+  kerr_a0.85000                       0.85000     isco   2.6321   0.3194
+  kerr_a0.88000                       0.88000     isco   2.4512   0.2921
+  kerr_a0.90000                       0.90000     isco   2.3209   0.2742
+  kerr_a0.92000                       0.92000     isco   2.1799   0.2517
+  kerr_a0.94000                       0.94000     isco   2.0236   0.2262
+  kerr_a0.95000                       0.95000     isco   1.9372   0.2085
+  kerr_a0.96000                       0.96000     isco   1.8430   0.1912
+  kerr_a0.97000                       0.97000     isco   1.7375   0.1736
+  kerr_a0.98000                       0.98000     isco   1.6140   0.1471
+  kerr_a0.98500                       0.98500     isco   1.5410   0.1335
+  kerr_a0.99000                       0.99000     isco   1.4545   0.1185
+  kerr_a0.99300                       0.99300     isco   1.3914   0.0978
+  kerr_a0.99500                       0.99500     isco   1.3409   0.0879
+  kerr_a0.99700                       0.99700     isco   1.2778   0.0796
+  kerr_a0.99800                       0.99800     isco   1.2370   0.0636
+  kerr_a0.99900                       0.99900     isco   1.1818   0.0530
+  kerr_a0.99950                       0.99950     isco   1.1404   0.0385
+  kerr_a0.99980                       0.99980     isco   1.1006   0.0280
+  kerr_a0.99990                       0.99990     isco   1.0785   0.0229
+  shell_family56x32_chi0.3000         0.30000     isco   4.9505   0.5272
+  shell_family56x32_chi0.4500         0.45000     isco   4.3534   0.4864
+  shell_family56x32_chi0.6000         0.60000     isco   3.6785   0.4334
+  shell_family56x32_chi0.7000         0.70000     isco   3.1633   0.3799
+  shell_family56x32_chi0.7500         0.75000     isco   2.8768   0.3437
+  shell_family56x32_chi0.8000         0.80000     isco   2.5629   0.2989
+  shell_family56x32_chi0.8500         0.85000     isco   2.2044   0.2431
+  shell_high56x32_chi0.8600           0.86000     isco   2.1219   0.2312
+  shell_high56x32_chi0.8700           0.87000     isco   2.0303   0.2145
+  shell_high56x32_chi0.8800           0.88000     isco   1.9097   0.1833
+  shell_branch56x32_chi0.8820         0.88200     isco   1.8623   0.1726
+  shell_branch56x32_chi0.8830         0.88300  surface   1.5342   0.0776
+  shell_branch56x32_chi0.8840         0.88400  surface   1.5318   0.0782
+  shell_branch56x32_chi0.8860         0.88600  surface   1.5269   0.0767
+  shell_branch56x32_chi0.8880         0.88800  surface   1.5220   0.0779
+  shell_high56x32_chi0.8900           0.89000  surface   1.5170   0.0730
+  shell_family56x32_chi0.9000         0.90000  surface   1.4915   0.0714
+  shell_high56x32_chi0.9100           0.91000  surface   1.4647   0.0732
+  shell_high56x32_chi0.9200           0.92000  surface   1.4365   0.0683
+  shell_high56x32_chi0.9300           0.93000  surface   1.4066   0.0637
+  shell_high56x32_chi0.9380           0.93800  surface   1.3813   0.0577
+  black shell, disk edge at the surface (chi > chi_2): g_min = 0.0577-0.0782
+  Kerr a = 0.9: g_min = 0.2742
+  Kerr a = 0.95: g_min = 0.2085
+  Kerr a = 0.97: g_min = 0.1736
+  Kerr a = 0.98: g_min = 0.1471
+  Kerr a = 0.998: g_min = 0.0636
+
+inclination 47 deg
+  model                                  spin     edge   r_in/M    g_min
+  kerr_a0.00000                       0.00000     isco   6.0000   0.5258
+  kerr_a0.20000                       0.20000     isco   5.3294   0.4925
+  kerr_a0.40000                       0.40000     isco   4.6143   0.4519
+  kerr_a0.50000                       0.50000     isco   4.2330   0.4209
+  kerr_a0.60000                       0.60000     isco   3.8291   0.3917
+  kerr_a0.70000                       0.70000     isco   3.3931   0.3509
+  kerr_a0.75000                       0.75000     isco   3.1580   0.3266
+  kerr_a0.80000                       0.80000     isco   2.9066   0.3011
+  kerr_a0.85000                       0.85000     isco   2.6321   0.2745
+  kerr_a0.88000                       0.88000     isco   2.4512   0.2450
+  kerr_a0.90000                       0.90000     isco   2.3209   0.2287
+  kerr_a0.92000                       0.92000     isco   2.1799   0.2120
+  kerr_a0.94000                       0.94000     isco   2.0236   0.1922
+  kerr_a0.95000                       0.95000     isco   1.9372   0.1784
+  kerr_a0.96000                       0.96000     isco   1.8430   0.1577
+  kerr_a0.97000                       0.97000     isco   1.7375   0.1433
+  kerr_a0.98000                       0.98000     isco   1.6140   0.1240
+  kerr_a0.98500                       0.98500     isco   1.5410   0.1079
+  kerr_a0.99000                       0.99000     isco   1.4545   0.0928
+  kerr_a0.99300                       0.99300     isco   1.3914   0.0794
+  kerr_a0.99500                       0.99500     isco   1.3409   0.0730
+  kerr_a0.99700                       0.99700     isco   1.2778   0.0627
+  kerr_a0.99800                       0.99800     isco   1.2370   0.0544
+  kerr_a0.99900                       0.99900     isco   1.1818   0.0452
+  kerr_a0.99950                       0.99950     isco   1.1404   0.0310
+  kerr_a0.99980                       0.99980     isco   1.1006   0.0274
+  kerr_a0.99990                       0.99990     isco   1.0785   0.0192
+  shell_family56x32_chi0.3000         0.30000     isco   4.9505   0.4680
+  shell_family56x32_chi0.4500         0.45000     isco   4.3534   0.4345
+  shell_family56x32_chi0.6000         0.60000     isco   3.6785   0.3783
+  shell_family56x32_chi0.7000         0.70000     isco   3.1633   0.3270
+  shell_family56x32_chi0.7500         0.75000     isco   2.8768   0.2928
+  shell_family56x32_chi0.8000         0.80000     isco   2.5629   0.2535
+  shell_family56x32_chi0.8500         0.85000     isco   2.2044   0.2058
+  shell_high56x32_chi0.8600           0.86000     isco   2.1219   0.1922
+  shell_high56x32_chi0.8700           0.87000     isco   2.0303   0.1746
+  shell_high56x32_chi0.8800           0.88000     isco   1.9097   0.1552
+  shell_branch56x32_chi0.8820         0.88200     isco   1.8623   0.1452
+  shell_branch56x32_chi0.8830         0.88300  surface   1.5342   0.0598
+  shell_branch56x32_chi0.8840         0.88400  surface   1.5318   0.0603
+  shell_branch56x32_chi0.8860         0.88600  surface   1.5269   0.0611
+  shell_branch56x32_chi0.8880         0.88800  surface   1.5220   0.0619
+  shell_high56x32_chi0.8900           0.89000  surface   1.5170   0.0627
+  shell_family56x32_chi0.9000         0.90000  surface   1.4915   0.0592
+  shell_high56x32_chi0.9100           0.91000  surface   1.4647   0.0546
+  shell_high56x32_chi0.9200           0.92000  surface   1.4365   0.0583
+  shell_high56x32_chi0.9300           0.93000  surface   1.4066   0.0474
+  shell_high56x32_chi0.9380           0.93800  surface   1.3813   0.0521
+  black shell, disk edge at the surface (chi > chi_2): g_min = 0.0474-0.0627
+  Kerr a = 0.9: g_min = 0.2287
+  Kerr a = 0.95: g_min = 0.1784
+  Kerr a = 0.97: g_min = 0.1433
+  Kerr a = 0.98: g_min = 0.1240
+  Kerr a = 0.998: g_min = 0.0544
+
+inclination 60 deg
+  model                                  spin     edge   r_in/M    g_min
+  kerr_a0.00000                       0.00000     isco   6.0000   0.5009
+  kerr_a0.20000                       0.20000     isco   5.3294   0.4655
+  kerr_a0.40000                       0.40000     isco   4.6143   0.4241
+  kerr_a0.50000                       0.50000     isco   4.2330   0.3936
+  kerr_a0.60000                       0.60000     isco   3.8291   0.3674
+  kerr_a0.70000                       0.70000     isco   3.3931   0.3220
+  kerr_a0.75000                       0.75000     isco   3.1580   0.3011
+  kerr_a0.80000                       0.80000     isco   2.9066   0.2819
+  kerr_a0.85000                       0.85000     isco   2.6321   0.2460
+  kerr_a0.88000                       0.88000     isco   2.4512   0.2222
+  kerr_a0.90000                       0.90000     isco   2.3209   0.2072
+  kerr_a0.92000                       0.92000     isco   2.1799   0.1852
+  kerr_a0.94000                       0.94000     isco   2.0236   0.1694
+  kerr_a0.95000                       0.95000     isco   1.9372   0.1512
+  kerr_a0.96000                       0.96000     isco   1.8430   0.1378
+  kerr_a0.97000                       0.97000     isco   1.7375   0.1254
+  kerr_a0.98000                       0.98000     isco   1.6140   0.1033
+  kerr_a0.98500                       0.98500     isco   1.5410   0.0936
+  kerr_a0.99000                       0.99000     isco   1.4545   0.0843
+  kerr_a0.99300                       0.99300     isco   1.3914   0.0688
+  kerr_a0.99500                       0.99500     isco   1.3409   0.0671
+  kerr_a0.99700                       0.99700     isco   1.2778   0.0506
+  kerr_a0.99800                       0.99800     isco   1.2370   0.0499
+  kerr_a0.99900                       0.99900     isco   1.1818   0.0365
+  kerr_a0.99950                       0.99950     isco   1.1404   0.0265
+  kerr_a0.99980                       0.99980     isco   1.1006   0.0182
+  kerr_a0.99990                       0.99990     isco   1.0785   0.0153
+  shell_family56x32_chi0.3000         0.30000     isco   4.9505   0.4431
+  shell_family56x32_chi0.4500         0.45000     isco   4.3534   0.4046
+  shell_family56x32_chi0.6000         0.60000     isco   3.6785   0.3503
+  shell_family56x32_chi0.7000         0.70000     isco   3.1633   0.3029
+  shell_family56x32_chi0.7500         0.75000     isco   2.8768   0.2664
+  shell_family56x32_chi0.8000         0.80000     isco   2.5629   0.2346
+  shell_family56x32_chi0.8500         0.85000     isco   2.2044   0.1832
+  shell_high56x32_chi0.8600           0.86000     isco   2.1219   0.1693
+  shell_high56x32_chi0.8700           0.87000     isco   2.0303   0.1537
+  shell_high56x32_chi0.8800           0.88000     isco   1.9097   0.1464
+  shell_branch56x32_chi0.8820         0.88200     isco   1.8623   0.1274
+  shell_branch56x32_chi0.8830         0.88300  surface   1.5342   0.0533
+  shell_branch56x32_chi0.8840         0.88400  surface   1.5318   0.0537
+  shell_branch56x32_chi0.8860         0.88600  surface   1.5269   0.0545
+  shell_branch56x32_chi0.8880         0.88800  surface   1.5220   0.0551
+  shell_high56x32_chi0.8900           0.89000  surface   1.5170   0.0558
+  shell_family56x32_chi0.9000         0.90000  surface   1.4915   0.0513
+  shell_high56x32_chi0.9100           0.91000  surface   1.4647   0.0518
+  shell_high56x32_chi0.9200           0.92000  surface   1.4365   0.0564
+  shell_high56x32_chi0.9300           0.93000  surface   1.4066   0.0458
+  shell_high56x32_chi0.9380           0.93800  surface   1.3813   0.0489
+  black shell, disk edge at the surface (chi > chi_2): g_min = 0.0458-0.0564
+  Kerr a = 0.9: g_min = 0.2072
+  Kerr a = 0.95: g_min = 0.1512
+  Kerr a = 0.97: g_min = 0.1254
+  Kerr a = 0.98: g_min = 0.1033
+  Kerr a = 0.998: g_min = 0.0499
+
+paper ~L1877: shell 0.06-0.08 (disk edge at the surface), Kerr 0.27 at a* = 0.9 (27.5 deg)

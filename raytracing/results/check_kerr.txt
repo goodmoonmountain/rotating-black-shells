@@ -1,0 +1,26 @@
+
+=== Kerr a = 0.45, inclination 17.0 deg, camera at r = 100.0 M ===
+[1] 1024 random rays (4.7 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 2.9e-10, absorbed 9.1e-07
+[2] critical curve, 14 points: max |rho_c - analytic| = 9.36e-11 M
+[3] bands at 36 angles: tracer 62 s (12090 rays incl. the checks), analytic 69 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 3.5e-10 M, range [2.3383, 3.1894]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 3.3e-10 M, range [4.6510, 5.1523]
+    n=1 outer: defined 36/36 (analytic 36), max |diff| = 4.8e-10 M, range [5.6179, 6.5059]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 2.1e-10 M, range [4.8139, 5.3472]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 2.6e-10 M, range [4.8564, 5.3907]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 4.3e-08 M
+
+=== Kerr a = 0.94, inclination 80.0 deg, camera at r = 100.0 M ===
+[1] 1024 random rays (3.0 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 2.3e-10, absorbed 2.8e-05
+[2] critical curve, 66 points: max |rho_c - analytic| = 1.63e-10 M
+[3] bands at 36 angles: tracer 56 s (13720 rays incl. the checks), analytic 50 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 3.5e-10 M, range [0.2986, 4.6357]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 2.4e-10 M, range [2.5695, 6.5668]
+    n=1 outer: defined 21/36 (analytic 21), max |diff| = 3.6e-10 M, range [3.1425, 8.5489]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 2.3e-10 M, range [2.6422, 6.7959]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 2.5e-10 M, range [2.6924, 6.8562]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 5.3e-08 M

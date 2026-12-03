@@ -1,0 +1,239 @@
+\section{Ray tracing, orbits and disk spectra}\label{sec:raytracing}
+
+The electromagnetic observables of the \EMP{} (Secs.~IX and X there) are computed in the numerical exterior of
+Sec.~\ref{sec:nonlinear} as it is, with no fit to an analytic metric. The ray tracer in \code{raytracing/} works for
+any metric; the scripts in \code{tidal_ads/raytracing/} and \code{tidal_ads/figures/} are thin adapters that hand it
+the rows of the rotating black shell. Kerr is traced by the same code, as validation and as comparison.
+
+\subsection{The ray tracer and the metric of the shell}\label{sec:rt-tracer}
+
+\paragraph{What is solved.} A null geodesic is a solution of Hamilton's equations for
+$H(x,p)=\tfrac12 g^{\mu\nu}(x)\,p_\mu p_\nu=0$, that is
+$dx^\mu/d\lambda=g^{\mu\nu}p_\nu$ and $dp_\mu/d\lambda=-\tfrac12\partial_\mu g^{\alpha\beta}(x)\,p_\alpha p_\beta$,
+for the eight functions $(x^\mu,p_\mu)$ of the affine parameter $\lambda$. A metric is supplied as a
+\code{Spacetime} object: a function $x\mapsto g_{\mu\nu}(x)$ written in JAX (optionally the inverse as well), with a few
+scalar functions of position that define the events below: an asymptotic radius, a function whose sign changes at the
+equatorial plane, a function \code{gap(x)} that is positive outside the absorbing surface and negative inside, and the
+chart point of a camera at a given radius and inclination. The derivative of the metric is taken by automatic
+differentiation, so nothing beyond the metric has to be coded for a new spacetime.
+
+\paragraph{Camera.} The camera is a pinhole in the rest frame of a zero-angular-momentum observer at
+$r_{\rm cam}=1000M$ (all stored runs) and inclination $i$ from the spin axis. In its orthonormal tetrad the screen
+point $(\alpha,\beta)$, in units of $M$, is the sky direction
+$\propto -r_{\rm cam}e_r+\alpha e_\phi+\beta e_{\rm north}$ (Bardeen's impact parameters as $r_{\rm cam}\to\infty$). The ray starts at the camera with unit local energy and is integrated backward in time, so the
+redshift of any emitter it meets is $g=1/|u^\mu k_\mu|$ with no further normalisation.
+
+\paragraph{Integrator and events.} The equations are integrated with the adaptive Dormand--Prince 8(5,3)
+scheme (the coefficients and error estimate of SciPy's \code{DOP853}), written in JAX and vectorised over the rays of
+a batch; the step is capped at a tenth of the radius. The default tolerances are $\texttt{rtol}=10^{-10}$,
+$\texttt{atol}=10^{-12}$ (used for critical curves and band edges); the images and disk screens use $10^{-8}$,
+$10^{-10}$, and the hot-spot screens $10^{-9}$, $10^{-11}$. On every accepted step a quintic Hermite interpolant of the
+state, built from $y$, $y'$ and $y''$ at both ends, is used to locate three events. (i)~\emph{Equatorial crossings}:
+a sign change of the equator function is located by bisection, and the full state $(x,p)$ at the first few crossings
+is stored; these are the emission points of every emission model below. (ii)~\emph{Absorption}: \code{gap} is sampled
+at eight points of the step and its minimum between samples is refined by golden-section search, so that a ray that
+dips below the surface between samples is caught; the entry point is then bisected. For the shell the surface is
+$x=X(y)(1+10^{-9})$ and a ray that reaches it ends there: the shell absorbs it and does not emit. For Kerr the surface
+is $r=r_+(1+10^{-4})$. (iii)~\emph{Escape}: the radius exceeds $100\,r_{\rm cam}$ while increasing; the ray is
+continued as a straight line to count a last crossing beyond that radius. A ray with more than \code{nstop} crossings
+(default 12) is declared to orbit. The smallest \code{gap} along the ray and the largest $|H|$ are returned as well.
+
+\paragraph{Critical curve and lensing bands.} A screen ray is labelled by its fate and by its number $N$ of equatorial
+crossings. Along each screen direction $\varphi$ a coarse scan in the screen radius $\rho$ brackets the boundary
+between absorbed and escaping rays, the critical curve $\rho_c(\varphi)$, and the edges of the lensing bands
+($N\ge n+1$ for the $n$-th band); each is refined by bisection to $10^{-9}M$. The nesting of the edges of successive
+bands is verified at the ends of every bracket and is not assumed.
+The band finder also tests whether the critical curve is the image of the edge of the surface and not of a photon
+orbit: the escaping ray $10^{-8}M$ outside $\rho_c$ then passes within a relative distance $10^{-4}$ of the surface
+(\code{limb_test}). This occurs for the shell with a pure-AdS interior (App.~G of the \EMP) and never for the rotating
+black shell (Sec.~\ref{sec:rt-images}).
+
+\paragraph{Validation.} On Kerr the fate and the crossing number of a ray, the critical curve and the band edges are
+known in closed form through the Mino-time integrals (\code{kerr.py}), for a camera at the same finite distance. For
+$a_*=0.45$ and $0.94$, at inclinations of $17^\circ$ to $80^\circ$ and $r_{\rm cam}=100M$ and $1000M$, the tracer
+agrees with them on all of 1024 random rays per case, and reproduces the critical curve and the band edges $n=0,1,2$
+to $5\times10^{-10}M$ (\code{results/check_kerr.txt}, \code{check_kerr_rcam1000.txt}); loosening \code{rtol} to
+$10^{-8}$ moves an edge by less than $10^{-7}M$, and Kerr traced in the prolate chart of the shell gives the same edges
+(\code{check_charts.txt}). Kerr with an absorbing sphere between its two light rings has a critical
+curve that is partly the edge of the sphere; there the tracer agrees with the closed form to $1.5\times10^{-9}M$, and
+the test for the edge of the surface gives the right answer in every direction (\code{check_limb.txt}, final blocks).
+
+\paragraph{The exterior of the shell as a metric.} A row of the nonlinear solver holds $\nu$ and $\psi=\omega/s^3$ on
+the $(s,y)$ Chebyshev grid and the shell $X(y)$ (Sec.~\ref{sec:nonlinear}). \code{GridExterior.from_row} turns it into
+a \code{Spacetime} in the prolate chart $(t,x,y,\phi)$, $x=X(y)/s$. The third metric function, $\tilde\mu=\mu+\nu$, is
+not stored away from the shell. We obtain it on the whole grid from its gradient, which the vacuum equations give in
+terms of the gradients of $\nu$ and $\omega$, by two paths: along $y$ from the axis at fixed $s$, and along $s$ from
+infinity at fixed $y$. The two agree only if the vacuum equations hold, so their difference is a check of the row,
+stored with each disk image; the tracer uses the first. The fields are evaluated anywhere outside the shell from their
+Chebyshev coefficients by the three-term recurrence. These are polynomials, which JAX differentiates exactly, so the
+tracer sees a smooth metric with the accuracy of the solution. The sign of $\phi$ is flipped so that the spin points as
+in Boyer--Lindquist Kerr, and radii are reported as the Boyer--Lindquist-like radius $r_{\rm BL}$ of the \EMP.
+
+\paragraph{Which rows.} Every adapter in \code{tidal_ads/raytracing/} reads its rows from
+\code{tidal_ads/nonpert/results/thermal_combined.pkl}, each row on its own grid, unless the environment variable
+\code{THERMAL_ROWS} names another file. The stored lensing bands, photon rings,
+hot-spot screens and disk images, and the tangent rays up to $\chi=0.9942$, were traced on the earlier rows
+(\code{thermal_combined_pre26nov.pkl}: $56\times32\times25$ to $\chi=0.95$, $80\times56\times33$ above). The images of
+Fig.~13, the light-ring and ISCO tables and the tangent rays above $0.995$ use the final rows ($96\times72\times57$ to
+$0.95$, $80\times112\times71$ above). A rerun without \code{THERMAL_ROWS} therefore uses other rows than the stored
+file and writes under another file name, since the grid is part of the name; only the drivers of the finer disk images
+set the variable themselves. \code{README.md} (``Which solution rows were used where'') lists the cases. The critical
+curves on the two sets of rows differ by at most $1.5\times10^{-5}$ of their radius (at $\chi=0.95$; $3\times10^{-9}$
+at $0.85$), and the Kerr fits of Sec.~\ref{sec:rt-images} are unchanged to the digits given
+(\code{tidal_ads/results/images/vlbi_res96/compare.md}). The scripts of \code{tidal_ads/figures/} do not read the
+variable; \code{run_fine.py SCRIPT} runs one of them on \code{thermal_combined_fine.pkl} and writes under
+\code{fine/}.
+
+\begin{codemap}
+metric interface, Hamilton's equations & \code{raytracing/spacetime.py}: \code{Spacetime}, \code{rhs} \\
+camera; integrator and events & \code{raytracing/camera.py}: \code{initial_state}; \code{integrator.py}: \code{make_tracer} \\
+critical curve, bands, edge test & \code{raytracing/bands.py}: \code{Classifier}, \code{find_bands}, \code{limb_test} \\
+Kerr metric and closed forms & \code{raytracing/kerr.py}: \code{spacetime}, \code{crossings}, \code{critical_curve} \\
+validation & \code{raytracing/checks/check_kerr.py}, \code{check_kerr_rcam.py}, \code{check_charts.py}, \code{check_limb.py} \\
+row $\to$ metric, $\tilde\mu$ by two paths & \code{raytracing/shell_metric.py}: \code{GridExterior}, \code{from_row}, \code{spacetime} \\
+row selection & \code{THERMAL_ROWS} in \code{tidal_ads/raytracing/*.py}; \code{tidal_ads/figures/run_fine.py} \\
+\end{codemap}
+
+\subsection{Light rings, circular orbits and the ISCO}\label{sec:rt-orbits}
+
+On the equator the metric functions depend on $x$ alone, and circular orbits follow from one-dimensional root
+finding. A circular null orbit has angular velocity $\Omega_\pm(x)=\omega(x)\pm N(x)^2/\rho(x)$, with $N=e^{\nu}$ and
+$\rho^2=x^2-1$, and the light rings are the zeros of $d\Omega_\pm/dx$; a prograde ring exists outside the shell as long as
+$d\Omega_+/dx>0$ on the surface, which is tabulated. For
+timelike circular orbits,
+$\Omega=\bigl[-g_{t\phi}'+\sqrt{g_{t\phi}'^2-g_{tt}'g_{\phi\phi}'}\,\bigr]/g_{\phi\phi}'$ and the energy per unit mass
+$E(x)$ follow from the metric and its $x$-derivative; the ISCO is the outermost minimum of $E(x)$, and $1-E_{\rm ISCO}$
+is the efficiency of a thin disk. The derivatives are automatic; the zeros are bracketed on a logarithmic grid of
+4000 points from the surface outward and bisected 60 times. All turning points of $E(x)$ are recorded, since a second
+one would signal a band of stable orbits next to the surface; the rotating black shell has exactly one at every row.
+The stored tables (\code{tidal_ads/figures/fine/data/}) cover the 128 final rows; at $\chi=0.9$ they give the
+efficiencies $0.1499$ for the shell and $0.1558$ for Kerr quoted in the \EMP. The same functions applied to exact Kerr
+placed on the solver grid return the Boyer--Lindquist light rings to $10^{-9}M$ and the ISCO radius, frequency and
+energy of Bardeen, Press and Teukolsky to $10^{-8}$ (\code{raytracing/results/check_light_rings.txt},
+\code{check_isco.txt}).
+
+\begin{codemap}
+light rings & \code{raytracing/light_rings.py}: \code{equatorial}; \code{tidal_ads/figures/lightrings_thermal_data.py} \\
+ISCO, efficiency, turning points of $E$ & \code{raytracing/isco.py}: \code{isco}, \code{kerr_isco}; \code{tidal_ads/figures/isco_thermal_data.py} \\
+checks & \code{raytracing/checks/check_light_rings.py}, \code{check_isco.py}, \code{check_orbits.py} \\
+\end{codemap}
+
+\subsection{Images: lensing bands, the photon ring and the edge of the image}\label{sec:rt-images}
+
+\paragraph{Bands and photon ring.} \code{images_thermal.py bands} runs the band finder for the shell and for Kerr of
+the same $M$ and $\chi$ with the same camera, at 72 screen angles and for $n=0,1,2$. \code{images_thermal.py vlbi}
+computes only the critical curve, at 180 angles and to $10^{-9}M$, with the test for the edge of the surface at
+every angle, for eight spins from $0.45$ to $0.95$ and seven inclinations from $17^\circ$ to $80^\circ$; no angle of
+any case is flagged. The analysis (\code{vlbi_thermal.py}, which runs \code{raytracing/vlbi_ring.py}) resamples each
+curve with a periodic cubic spline and computes its projected diameter $d(\varphi)$ at 360 baseline angles. Kerr
+curves are fitted to $d(\varphi)$ by least squares, with the closed-form Kerr critical curve for an observer at
+infinity as the model. For a given Kerr shape the mass is solved for exactly and the position angle by a
+one-dimensional search. With the inclination known, the spin follows from a bounded one-dimensional minimisation;
+with it free, $(a_*,i)$ come from a grid scan refined by Nelder--Mead from several starting points, because the
+misfit has several narrow valleys. The same fit applied to the Kerr curve traced with the camera at $1000M$ returns an
+rms misfit of $7$--$9\times10^{-7}$ of the mean diameter, the accuracy of the method
+(\code{tidal_ads/results/images/vlbi/vlbi_ring.txt}); the misfits of the shell are $10^{-6}$ to $10^{-3}$.
+
+\paragraph{Images of Fig.~13.} \code{eht_thermal.py} wraps \code{raytracing/eht_trace.py}: a square screen of
+$512\times512$ pixels over $20M$, with $3\times3$ sub-rays in the pixels next to a change of fate or of crossing
+number. Every ray stores up to six equatorial crossings with the redshift of gas that orbits on circular geodesics
+outside the ISCO and plunges from it inside.
+\code{eht_image.py} sums the emission profile over the crossings with weight $g^3$ and blurs with Gaussian beams;
+\code{eht_fit.py} fits the size, position and flux of the Kerr image to the shell's at each beam. The two shell
+screens (about 29 core-hours each) are stored in \code{tidal_ads/results/eht/}.
+
+\paragraph{Rays tangent to the shell.} That the edge of the image is nowhere the edge of the surface is tested directly
+(\code{grazing_rays.py}). At every latitude node of the row and in 36 directions, $10^\circ$ apart, a null vector tangent
+to the shell is launched from $x=X(y)(1+10^{-7})$ and followed both forward and backward in time (escape radius $1000M$,
+\code{nstop} 40). A point of the surface can lie on the edge of an image only if some such ray escapes in both
+directions. At nine spins from $0.93$ to $0.999$ (1152 to 4032 rays each, one to three minutes) no ray escapes both
+ways (\code{tidal_ads/results/limb/}, with runs on the shell with a pure-AdS interior as a control).
+
+\paragraph{Plunging hot spot.} The spacetime is stationary, so the screen is traced once (\code{plunge_thermal.py
+trace}: $400\times400$ pixels over $16M$ at $i=20^\circ$) and each ray stores the coordinate time, position and momentum
+of its first six crossings. A second screen (\code{ring}: $720\times240$ rays around the critical curve) resolves the
+images of order $n\ge2$. The spot follows the circular orbit at the ISCO and then the equatorial geodesic with the
+energy and angular momentum of the ISCO, started at $x_{\rm ISCO}(1-\delta)$, until it reaches the surface (the
+horizon for Kerr). The light curve is computed by point-source lensing: each image order maps the screen to the
+equatorial plane; the map is cut into triangles, and every triangle that contains the source contributes with its
+area ratio as magnification, at its interpolated arrival time and redshift. The spot is a stream of such sources,
+which convolves the light curve with a Gaussian in time (width $0.15M$ along the orbit). The Kerr twin has the same
+orbital frequency at the ISCO (\code{plunge_thermal.py twin}); \code{run_ps_fig_thermal.py} fits its $\delta$, a time
+shift and an amplitude to the shell's light curve.
+
+\begin{codemap}
+bands and critical curves of the shell & \code{tidal_ads/raytracing/images_thermal.py}; \code{raytracing/run_shell_bands.py}, \code{run_vlbi_ring.py} \\
+$d(\varphi)$, Kerr fits; on the final rows & \code{tidal_ads/raytracing/vlbi_thermal.py}, \code{vlbi_res96_compare.py}; \code{raytracing/vlbi_ring.py} \\
+images of Fig.~13 & \code{tidal_ads/raytracing/eht_thermal.py}; \code{raytracing/eht_trace.py}, \code{eht_image.py}, \code{eht_fit.py} \\
+rays tangent to the shell & \code{tidal_ads/raytracing/grazing_rays.py} \\
+hot spot: screens; light curve, twin fit & \code{tidal_ads/raytracing/plunge_thermal.py}, \code{run_ps_fig_thermal.py}; \code{raytracing/plunge_lightcurve.py}, \code{plunge_pointsource.py}, \code{plunge_ps_fig.py} \\
+\end{codemap}
+
+\subsection{Thin-disk images and spectra}\label{sec:rt-disk}
+
+\paragraph{Disk.} The disk is the standard relativistic thin disk in the computed metric (Sec.~X of the \EMP). With
+$E$, $L$, $\Omega$ of the circular geodesics from the metric and its automatic $x$-derivative, the flux per face
+$F(x)$ follows from the conservation laws with zero torque at the inner edge, which is the ISCO at every row
+(\code{Equatorial.disk}: 6000 points on a logarithmic grid from the ISCO to $10^5M$, trapezoidal quadrature). On Kerr
+the flux reproduces the closed form of Page and Thorne to $1.4\times10^{-6}$ between $1.2$ and $20$ ISCO radii for
+$a_*=0$ to $0.998$ (\code{check_page_thorne.txt}).
+
+\paragraph{Image.} \code{DiskImage} traces a polar screen of $n_\rho\times n_\varphi$ rays out to $\rho=60M$, with
+$\rho\propto u^2$ so that the rays are dense near the centre. The emission point of a ray is its first equatorial
+crossing outside the inner edge; the region inside is transparent, and a ray that reaches the shell is lost. Each ray
+stores its emission radius, redshift $g$, solid angle and emission angle (for limb darkening). The option \code{--outer} adds a coarse image with the camera at
+$2\times10^4M$ and the screen out to $800M$, used beyond $60M$; the XSPEC templates need it, the fits of this section
+do not. A shell image is far slower than a Kerr image, since every evaluation of the metric sums a two-dimensional Chebyshev
+series: the $160\times96$ set (21 spins, four inclinations) took 19 core-hours and the $640\times384$ set at
+$27.5^\circ$ (30 spins) 58 core-hours, the slowest image 6.9 hours. The images (3.3\,GB with the hot-spot screens) are
+in the separate data archive (\code{README.md}, ``Data archive''); the fitted spins and the templates derived from
+them are in the repository.
+
+\paragraph{Spectra.} In code units ($\dot M=M=1$) the thermal spectrum is
+$S(\epsilon)=\sum_{\rm rays}\Delta\Omega\,\epsilon^3/[e^{\epsilon/(g\,F^{1/4})}-1]$, and a change of accretion rate
+acts as $S\to s^3S(\epsilon/s)$ with $s=\dot M^{1/4}$; the colour correction rescales data and model alike. The line
+profile for emissivity $r_{\rm BL}^{-3}$ is the distribution of $g$ over the rays with weight
+$\Delta\Omega\,g^4r_{\rm BL}^{-3}$, on 399 bins between $0.02$ and $1.6$, with $8\times8$ sub-samples per screen cell
+interpolated bilinearly. \code{disk_spectrum.py} converts to physical units; our Kerr spectra agree with XSPEC's
+\code{kerrbb} to $2\%$ between 1 and 5\,keV and to $6\%$ at 8\,keV (\code{raytracing/results/disk/compare_kerrbb.txt}).
+
+\paragraph{Kerr fits.} \code{fit_disk.py} reads all images of one resolution and inclination from the folder named by
+\code{DISK_DIR} (default \code{raytracing/results/disk}, which holds the pure-AdS shells) and fits each shell with the
+Kerr images found there. In the \emph{continuum fit} the Kerr spectrum itself is interpolated between neighbouring grid spins, linearly in
+$\ln S$ against $\ln r_{\rm ISCO}(a_*)$, and the sum of squares of $\ln S_{\rm shell}-\ln S_{\rm Kerr}$ over
+$0.25$--$6$ times the peak energy is minimised over the interpolation weight and $s$. The spin is thus a continuous
+parameter, and since the spectra are sums of smooth functions the result is insensitive to the screen
+($5\times10^{-4}$ in spin between $160\times96$ and $320\times192$). The stored continuum fits of Fig.~15 use
+$160\times96$ rays and 57 Kerr spins (\code{tidal_ads/results/disk_fig15/}), after a grid of 27 spins, with gaps of
+$0.1$ to $0.2$ below $0.7$, had biased the low-spin offsets. In the \emph{line fit} the goodness of fit $\gof(a_k)$,
+with weights that mimic counting noise and a free normalisation, is evaluated at the grid spins only, and the minimum
+is taken from a cubic spline through the five values around the best one. Three things then limit the line spin, and
+each showed up as a spurious feature in the curve of fitted spin against $\chi$: gaps in the Kerr grid (a spline across
+a gap of $0.2$ gave an offset of $0.021$ at $\chi=0.3$ where the dense grid gives $0.004$); the binning, since in a
+plain histogram the profile jumps when its sharp blue edge crosses a bin boundary; and the number of rays. The stored
+line fits therefore use 100 Kerr spins spaced by at most $0.02$ above $a_*=0.04$, $640\times384$ rays, and
+\code{LINE_DEPOSIT=tsc}, which spreads the weight of each ray over the three nearest bins with quadratic weights. With
+these the line spin changes by at most $0.0012$ above $\chi=0.65$ and $0.003$ below when the screen is halved to
+$320\times192$, and by at most $0.0003$ when the bins are shifted (App.~C of the \EMP). Both variables must be set when the fit is rerun; without
+\code{LINE_DEPOSIT} the script falls back to the plain histogram of the earlier paper. A leave-one-out test at the top
+of every \code{fit_*.txt} fits four Kerr images with the grid that lacks them: at $640\times384$ they return their own
+spin to $2\times10^{-4}$ (continuum) and $3\times10^{-4}$ (line). \code{fit_disk_kev.py} repeats
+the continuum fit in physical units, on 40 logarithmic bins between $0.8$ and $10$\,keV with $1\%$ errors and the mass
+and luminosity of a source, and reports the noise-free $\gof$ of the best Kerr spectrum and the map $\chi\to a_*$ used
+in Sec.~\ref{sec:xray}.
+
+\paragraph{Templates for XSPEC.} \code{make_templates_thermal.py} tabulates $S(\epsilon)$ on 2000 logarithmic points
+from $10^{-4}$ to $60$, isotropic and limb darkened, for the 21 shells at $27.5^\circ$ and $36.4^\circ$ from the
+$160\times96$ images with the outer image (\code{tidal_ads/results/disk/templates_thermal.npz});
+\code{raytracing/make_templates.py} does the same for Kerr (27 spins, eight inclinations). Section~\ref{sec:xray}
+describes the XSPEC models built on these tables.
+
+\begin{codemap}
+disk flux, image, spectrum, line & \code{raytracing/thin_disk.py}: \code{Equatorial.disk}, \code{DiskImage} \\
+one image; all Kerr images & \code{tidal_ads/raytracing/run_disk_thermal.py}; \code{raytracing/run_disk.py}, \code{run_table_grid.py} \\
+drivers ($160\times96$; $320\times192$; $640\times384$) & \code{tidal_ads/raytracing/run_grid_thermal.py}, \code{fig15_continuum_fill.sh}; \code{run_line320.py}; \code{shell640_all.sh} \\
+Kerr fits of continuum and line & \code{raytracing/fit_disk.py}: \code{thermal_fit}, \code{line}, \code{fit_line}, \code{best} \\
+fits in keV & \code{raytracing/fit_disk_kev.py}; \code{tidal_ads/raytracing/fits_thermal.sh} \\
+physical units; checks & \code{raytracing/disk_spectrum.py}, \code{compare_kerrbb.py}, \code{checks/check_page_thorne.py} \\
+XSPEC templates & \code{tidal_ads/raytracing/make_templates_thermal.py}; \code{raytracing/make_templates.py} \\
+\end{codemap}

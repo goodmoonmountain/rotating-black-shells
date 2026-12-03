@@ -1,0 +1,60 @@
+
+== pure AdS (off the thermal branch): chi = 0.7, anisotropy max |p_y - p_phi|/eps = 2.27e-01
+   (I) J_inf = 1.120753134949, J_matter = 1.120753134522, relative difference -3.81e-10; M = 1.265336282207, 2 E_sh = 1.265336282602, relative difference +3.12e-10
+   (II) d/dchi : dM = +1.3658120470e+00, dE_sh + W = +1.3658120493e+00  (dE_sh +6.829e-01, W +6.829e-01); relative residual +1.7e-09
+   (II) d/dT2  : dM = +2.7923635590e-01, dE_sh + W = +2.7923633716e-01  (dE_sh +1.396e-01, W +1.396e-01); relative residual -6.7e-08
+   (II) d/dT4  : dM = +1.6065482038e-01, dE_sh + W = +1.6065473105e-01  (dE_sh +8.033e-02, W +8.033e-02); relative residual -5.6e-07
+   (II) d/dW1  : dM = +1.3513505046e+00, dE_sh + W = +1.3513505793e+00  (dE_sh +6.757e-01, W +6.757e-01); relative residual +5.5e-08
+   (II) d/dW2  : dM = -1.8411549414e-01, dE_sh + W = -1.8411543920e-01  (dE_sh -9.206e-02, W -9.206e-02); relative residual +3.0e-07
+
+== thermal point (entropy maximum): chi = 0.7, anisotropy max |p_y - p_phi|/eps = 1.66e-05
+   (I) J_inf = 1.275204562677, J_matter = 1.275204562677, relative difference -4.12e-13; M = 1.349711377971, 2 E_sh = 1.349711378020, relative difference +3.64e-11
+   (II) d/dchi : dM = +1.2595041454e+00, dE_sh + W = +1.2595041413e+00  (dE_sh +6.298e-01, W +6.298e-01); relative residual -3.3e-09
+   (III) node by node: max|lhs - rhs| / max|lhs| = 1.3e-07
+   (IV) dM - T_inf dS - Omega dJ = -2.09e-06  (relative to dM: -1.7e-06); spreads of T_inf, Omega over nodes 8.8e-06, 6.1e-05; T_inf dS = +7.000e-01, Omega dJ = +5.595e-01
+   (II) d/dT2  : dM = +3.1690925647e-01, dE_sh + W = +3.1690926373e-01  (dE_sh +1.585e-01, W +1.585e-01); relative residual +2.3e-08
+   (III) node by node: max|lhs - rhs| / max|lhs| = 3.5e-07
+   (IV) dM - T_inf dS - Omega dJ = -3.04e-07  (relative to dM: -9.6e-07); spreads of T_inf, Omega over nodes 8.8e-06, 6.1e-05; T_inf dS = +2.372e-01, Omega dJ = +7.975e-02
+   (II) d/dT4  : dM = +1.1335425883e-01, dE_sh + W = +1.1335425463e-01  (dE_sh +5.668e-02, W +5.668e-02); relative residual -3.7e-08
+   (III) node by node: max|lhs - rhs| / max|lhs| = 1.3e-07
+   (IV) dM - T_inf dS - Omega dJ = -1.09e-07  (relative to dM: -9.6e-07); spreads of T_inf, Omega over nodes 8.8e-06, 6.1e-05; T_inf dS = +8.483e-02, Omega dJ = +2.852e-02
+   (II) d/dW1  : dM = +1.8459018881e+00, dE_sh + W = +1.8459018906e+00  (dE_sh +9.230e-01, W +9.230e-01); relative residual +1.4e-09
+   (III) node by node: max|lhs - rhs| / max|lhs| = 3.2e-07
+   (IV) dM - T_inf dS - Omega dJ = -1.81e-06  (relative to dM: -9.8e-07); spreads of T_inf, Omega over nodes 8.8e-06, 6.1e-05; T_inf dS = +1.381e+00, Omega dJ = +4.645e-01
+   (II) d/dW2  : dM = -6.3234832336e-01, dE_sh + W = -6.3234832758e-01  (dE_sh -3.162e-01, W -3.162e-01); relative residual -6.7e-09
+   (III) node by node: max|lhs - rhs| / max|lhs| = 1.0e-07
+   (IV) dM - T_inf dS - Omega dJ = +6.24e-07  (relative to dM: -9.9e-07); spreads of T_inf, Omega over nodes 8.8e-06, 6.1e-05; T_inf dS = -4.732e-01, Omega dJ = -1.591e-01
+
+== pure AdS (off the thermal branch): chi = 0.9, anisotropy max |p_y - p_phi|/eps = 9.26e-01
+   (I) J_inf = 3.558717666094, J_matter = 3.558717604138, relative difference -1.74e-08; M = 1.988499620343, 2 E_sh = 1.988499552310, relative difference -3.42e-08
+   (II) d/dchi : dM = +9.6336213170e+00, dE_sh + W = +9.6336204820e+00  (dE_sh +4.817e+00, W +4.817e+00); relative residual -8.7e-08
+   (II) d/dT2  : dM = +1.2284399697e-01, dE_sh + W = +1.2284462632e-01  (dE_sh +6.142e-02, W +6.142e-02); relative residual +5.1e-06
+   (II) d/dT4  : dM = +2.4880330037e-01, dE_sh + W = +2.4880076899e-01  (dE_sh +1.244e-01, W +1.244e-01); relative residual -1.0e-05
+   (II) d/dW1  : dM = +4.2871923783e+00, dE_sh + W = +4.2872009905e+00  (dE_sh +2.144e+00, W +2.144e+00); relative residual +2.0e-06
+   (II) d/dW2  : dM = +3.4274534145e-01, dE_sh + W = +3.4276815659e-01  (dE_sh +1.714e-01, W +1.714e-01); relative residual +6.7e-05
+
+== thermal point (entropy maximum): chi = 0.9, anisotropy max |p_y - p_phi|/eps = 8.53e-05
+   (I) J_inf = 3.679949823382, J_matter = 3.679949829916, relative difference +1.78e-09; M = 2.022086332749, 2 E_sh = 2.022086345341, relative difference +6.23e-09
+   (II) d/dchi : dM = +7.2343962264e+00, dE_sh + W = +7.2343952736e+00  (dE_sh +3.617e+00, W +3.617e+00); relative residual -1.3e-07
+   (III) node by node: max|lhs - rhs| / max|lhs| = 9.2e-07
+   (IV) dM - T_inf dS - Omega dJ = +5.91e-05  (relative to dM: +8.2e-06); spreads of T_inf, Omega over nodes 4.9e-05, 3.1e-04; T_inf dS = +2.974e+00, Omega dJ = +4.260e+00
+   (II) d/dT2  : dM = +2.2833319792e-01, dE_sh + W = +2.2833346462e-01  (dE_sh +1.142e-01, W +1.142e-01); relative residual +1.2e-06
+   (III) node by node: max|lhs - rhs| / max|lhs| = 8.9e-06
+   (IV) dM - T_inf dS - Omega dJ = +1.72e-06  (relative to dM: +7.5e-06); spreads of T_inf, Omega over nodes 4.9e-05, 3.1e-04; T_inf dS = +1.120e-01, Omega dJ = +1.164e-01
+   (II) d/dT4  : dM = +2.0983772862e-01, dE_sh + W = +2.0983768018e-01  (dE_sh +1.049e-01, W +1.049e-01); relative residual -2.3e-07
+   (III) node by node: max|lhs - rhs| / max|lhs| = 1.8e-06
+   (IV) dM - T_inf dS - Omega dJ = +1.51e-06  (relative to dM: +7.2e-06); spreads of T_inf, Omega over nodes 4.9e-05, 3.1e-04; T_inf dS = +1.029e-01, Omega dJ = +1.070e-01
+   (II) d/dW1  : dM = +6.7922957098e+00, dE_sh + W = +6.7922965572e+00  (dE_sh +3.396e+00, W +3.396e+00); relative residual +1.2e-07
+   (III) node by node: max|lhs - rhs| / max|lhs| = 6.7e-06
+   (IV) dM - T_inf dS - Omega dJ = +4.86e-05  (relative to dM: +7.2e-06); spreads of T_inf, Omega over nodes 4.9e-05, 3.1e-04; T_inf dS = +3.330e+00, Omega dJ = +3.462e+00
+   (II) d/dW2  : dM = -2.1522830756e+00, dE_sh + W = -2.1522841005e+00  (dE_sh -1.076e+00, W -1.076e+00); relative residual -4.8e-07
+   (III) node by node: max|lhs - rhs| / max|lhs| = 1.7e-06
+   (IV) dM - T_inf dS - Omega dJ = -1.54e-05  (relative to dM: +7.1e-06); spreads of T_inf, Omega over nodes 4.9e-05, 3.1e-04; T_inf dS = -1.055e+00, Omega dJ = -1.097e+00
+
+== deformed bubble (off the thermal branch): chi = 0.7, anisotropy max |p_y - p_phi|/eps = 3.93e-01
+   (I) J_inf = 1.036625906425, J_matter = 1.036625802803, relative difference -1.00e-07; M = 1.216919944793, 2 E_sh = 1.216919901107, relative difference -3.59e-08
+   (II) d/dchi : dM = +1.4821480346e+00, dE_sh + W = +1.4821484105e+00  (dE_sh +7.411e-01, W +7.411e-01); relative residual +2.5e-07
+   (II) d/dT2  : dM = +2.6393885664e-01, dE_sh + W = +2.6393851176e-01  (dE_sh +1.320e-01, W +1.320e-01); relative residual -1.3e-06
+   (II) d/dT4  : dM = +1.7532705621e-01, dE_sh + W = +1.7532442311e-01  (dE_sh +8.766e-02, W +8.766e-02); relative residual -1.5e-05
+   (II) d/dW1  : dM = +1.2502828792e+00, dE_sh + W = +1.2502881162e+00  (dE_sh +6.251e-01, W +6.251e-01); relative residual +4.2e-06
+   (II) d/dW2  : dM = +1.4677483229e-02, dE_sh + W = +1.4682337872e-02  (dE_sh +7.340e-03, W +7.343e-03); relative residual +3.3e-04

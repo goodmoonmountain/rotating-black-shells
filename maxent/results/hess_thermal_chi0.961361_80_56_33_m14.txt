@@ -1,0 +1,43 @@
+thermal row chi 0.961361 from thermal_combined.pkl, grid 80x56x33, K 14 (28 tide modes), N_eq 0.0985, beta 1.9949
+junction residual of the repacked row 1.5e-10, after Newton 2.5e-10  (3 s incl. compile)
+s 4.083304892730  s_gas/s 0.99999998  anisotropy 2.6e-07  tolman spread 9.9e-08  rigidity spread 8.6e-09
+first variation |grad s|/s = 9.19e-04 (all 28 modes; largest component 7.68e-04); in the 4 lowest T and W modes max 1.81e-06  (2 s per gradient)
+gradient components / s (T modes, then W modes):
+  T: -6.5e-08 +1.3e-08 -8.1e-08 +7.1e-08 -2.3e-07 +3.0e-07 -6.7e-07 +1.1e-06 -2.0e-06 +3.5e-06 -6.5e-06 +1.1e-05 -2.1e-05 +3.8e-05
+  W: -6.9e-07 +8.0e-07 -1.0e-06 +1.8e-06 -3.4e-06 +6.5e-06 -1.2e-05 +2.2e-05 -3.9e-05 +7.0e-05 -1.3e-04 +2.3e-04 -4.2e-04 +7.7e-04
+  thermal tides T: +9.3e-01 -2.2e-01 +2.9e-02 -3.1e-03 -6.2e-04 +2.6e-04 -6.9e-05 +3.7e-06 +2.4e-06 -1.4e-06 +3.2e-07 -3.6e-08 -1.1e-08 +5.1e-09
+  column 1/28   T2 done (15 s)
+  column 2/28   T4 done (21 s)
+  column 3/28   T6 done (27 s)
+  column 4/28   T8 done (33 s)
+  column 5/28  T10 done (40 s)
+  column 6/28  T12 done (46 s)
+  column 7/28  T14 done (52 s)
+  column 8/28  T16 done (58 s)
+  column 9/28  T18 done (64 s)
+  column 10/28  T20 done (70 s)
+  column 11/28  T22 done (77 s)
+  column 12/28  T24 done (83 s)
+  column 13/28  T26 done (89 s)
+  column 14/28  T28 done (95 s)
+  column 15/28   W1 done (101 s)
+  column 16/28   W2 done (107 s)
+  column 17/28   W3 done (113 s)
+  column 18/28   W4 done (119 s)
+  column 19/28   W5 done (125 s)
+  column 20/28   W6 done (131 s)
+  column 21/28   W7 done (138 s)
+  column 22/28   W8 done (144 s)
+  column 23/28   W9 done (150 s)
+  column 24/28  W10 done (156 s)
+  column 25/28  W11 done (162 s)
+  column 26/28  W12 done (168 s)
+  column 27/28  W13 done (174 s)
+  column 28/28  W14 done (180 s)
+Hessian of s/s in 28 modes (asymmetry 3.1e-05); eigenvalues, least negative first:
+  [-1.5189e-01 -2.9199e-01 -4.2317e-01 -5.4946e-01 -6.8840e-01 -8.6610e-01 -1.1247e+00 -1.4824e+00 -1.9450e+00
+ -2.5346e+00 -3.2969e+00 -4.2856e+00 -5.6011e+00 -7.5043e+00 -5.0576e+01 -1.2642e+02 -2.1473e+02 -3.5638e+02
+ -5.5831e+02 -8.0852e+02 -1.1073e+03 -1.4620e+03 -1.8830e+03 -2.3835e+03 -2.9893e+03 -3.7219e+03 -4.6096e+03
+ -5.3513e+03]
+strict local maximum in these modes: True;  softest direction: T4 +0.72, T6 -0.55, T2 -0.30, T8 +0.29
+done (180 s)

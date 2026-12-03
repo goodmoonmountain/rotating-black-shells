@@ -1,0 +1,20 @@
+# Resolution numbers quoted in the paper, Sec. VIII E (ray tracing): "The images use the 56x32 solutions (88x44 near the
+
+1. family_56_32 vs family_80_72, 27 common spins 0.02..0.9: max relative difference (at chi)
+   Ceq       8.2e-08 (chi = 0.9); for chi >= 0.1: 8.2e-08
+   Cpol      1.5e-08 (chi = 0.85); for chi >= 0.1: 1.5e-08
+   Area      8.0e-08 (chi = 0.9); for chi >= 0.1: 8.0e-08
+   N_eq      1.4e-07 (chi = 0.9); for chi >= 0.1: 1.4e-07
+   N_pole    6.0e-08 (chi = 0.9); for chi >= 0.1: 6.0e-08
+   OmM       9.4e-08 (chi = 0.9); for chi >= 0.1: 9.4e-08
+   M2_ratio  2.8e-07 (chi = 0.9); for chi >= 0.1: 2.8e-07
+   J3_ratio  1.7e-06 (chi = 0.02); for chi >= 0.1: 1.6e-07
+   M4_ratio  3.0e-02 (chi = 0.02); for chi >= 0.1: 1.5e-04
+
+2. limit_88_44 vs limit_96_64 (from nonperturbative/results/limit_grids.txt):
+   limit_88_44 vs spline of limit_96_64 in ln N_eq (N_eq >= 0.03, 22 rows): chi 3.6e-06, M2_ratio 4.5e-06, J3_ratio 8.9e-06, M4_ratio 2.4e-06, Ceq 3.2e-06, Cpol 1.0e-05, Area 9.4e-06, N_pole 1.7e-06, OmM 6.9e-07, smarr 1.5e-06
+
+3. shell band edges, 48x28 vs 56x32 (M): max over screen angles | of the mean over angles
+   chi = 0.45 i = 17:  rho_c 7.2e-08 | 9.2e-09  inner 6.6e-08 | 8.8e-09  outer 6.0e-08 | 1.2e-08
+   chi = 0.9  i = 17:  rho_c 6.5e-05 | 1.3e-05  inner 8.1e-05 | 1.4e-05  outer 6.4e-05 | 1.6e-05
+   chi = 0.9  i = 60:  rho_c 6.5e-05 | 1.5e-05  inner 1.8e-04 | 6.5e-05  outer 8.7e-05 | 1.3e-05

@@ -1,0 +1,167 @@
+\section{X-ray data}\label{sec:xray}
+
+The \EMP{} fits public soft-state spectra of X-ray binaries with a thin disk around a Kerr black hole and around a black
+shell: LMC~X-1 and Cyg~X-1 with the rotating black shell (its Sec.~``X-ray data'' and App.~``The X-ray fits''), and
+these two and GRS~1915+105 with the shell with a pure-AdS interior (its App.~G). Commands and run times are in
+\code{README.md} and the run scripts.
+
+\subsection{The disk models}\label{x-models}
+
+\code{xspec/bsdisk.py} adds three models to PyXspec: \code{krdisk} (Kerr), \code{bsdisk} (the shell with a pure-AdS
+interior) and \code{thdisk} (the rotating black shell). They have the parameters of the standard Kerr model
+\code{kerrbb}, so the four can be exchanged in one model expression. Each is a table of dimensionless spectra
+computed from the disk images of Sec.~\ref{sec:raytracing} ($160\times96$ pixels, with the outer image),
+\begin{equation}
+  S(\epsilon;\,{\rm spin},i)=\sum_{\rm pixels}\frac{A\,w\,\epsilon^3}{e^{\epsilon/(g\,t)}-1},\qquad t=F(r_e)^{1/4},
+  \label{x-template}
+\end{equation}
+where $g$ is the redshift factor of the pixel, $F(r_e)$ the flux of the disk at the radius the pixel sees (for
+$M=\dot M=1$), $A$ the area of the pixel on the sky in units of $M^2$, and $w=1$ (isotropic emission) or
+$w\propto1+2.06\mu$ (limb darkening); $\epsilon$ takes $2000$ logarithmically spaced values from $10^{-4}$ to $60$.
+With $r_g=GM/c^2$ and $T_0=(\dot Mc^2/\sigma r_g^2)^{1/4}$ the photon energy is $E=\epsilon f_{\rm col}kT_0$, and the
+photon flux in an energy bin is $(r_g/D)^2(2/f_{\rm col})(kT_0)^3/(h^3c^2)\int S\,d\epsilon/\epsilon$ over the bin.
+As in the \EMP, the torque vanishes at the inner edge and there is no returning radiation.
+
+The tables are \code{raytracing/results/disk/templates_kerr.npz} ($27$ spins from $0$ to $0.9999$ at eight inclinations
+from $15^\circ$ to $80^\circ$), \code{templates_shell.npz} ($21$ spins from $0.3$ to $0.938$, same inclinations) and
+\code{tidal_ads/results/disk/templates_thermal.npz} ($21$ spins from $0.3$ to $0.9942$ at $27.5^\circ$ and
+$36.4^\circ$, the inclinations of Cyg~X-1 and LMC~X-1). Between the rows $\ln S$ is interpolated linearly in the
+inclination and in a spin coordinate: $\ln r_{\rm ISCO}$ for \code{krdisk} and \code{thdisk}, whose disks end at the
+ISCO at every spin, and $\chi$ for \code{bsdisk}. The disk of the pure-AdS shell jumps from the ISCO to the surface at
+$\chi_2=0.8822$, and \code{bsdisk} never interpolates across this spin, so every fit with it has two branches. Nothing
+is extrapolated: outside a table the nearest row is used, so \code{thdisk} should not be used far from its two
+inclinations.
+
+We checked \code{krdisk} against \code{kerrbb} (with the same assumptions) in two ways. The spectrum computed directly
+from the Kerr images agrees with \code{kerrbb}, for the parameters of the three sources and $a_*\ge0.9$, to within $3\%$
+from $1$ to $10$\,keV and $9\%$ at $20$\,keV, in the Wien tail (\code{xspec/results/kerr_vs_kerrbb.txt}; at
+angles of \code{kerrbb}'s $5^\circ$ grid, between which it interpolates linearly in flux). Further, \code{krdisk} fitted to simulated
+\code{kerrbb} spectra ($a_*=0.9$--$0.9999$, with the responses and exposures of the RXTE and NICER observations)
+recovers the spin to within $0.002$, the scatter that \code{kerrbb} itself shows on the same spectra
+(\code{xspec/results/kerr_recovery.txt}). The first check needs Kerr images that are not in the repository.
+
+\begin{codemap}
+tables from the disk images & \code{raytracing/make_templates.py}, \code{tidal_ads/raytracing/make_templates_thermal.py} \\
+interpolation, physical units, XSPEC models & \code{xspec/bsdisk.py}: \code{template}, \code{spectrum}, \code{register} \\
+checks against \code{kerrbb} & \code{xspec/check_kerr_vs_kerrbb.py}, \code{check_kerr_recovery.py} \\
+\end{codemap}
+
+\subsection{The data}\label{x-data}
+
+The spectra are public and are not in the repository; \code{xspec/runs/01_get_data.sh} downloads them from HEASARC and
+reduces them (about $100$\,GB, a few hours). Table~\ref{x-obs} lists those the \EMP{} uses;
+\code{xspec/results/observations.md} adds dates, exposures, channels and degrees of freedom.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+source & spectra (observation IDs) & bands (keV) \\
+\midrule
+LMC~X-1 & NICER 5100070106; NuSTAR 90801324002 & $1$--$10$; $3$--$30$ \\
+Cyg~X-1, epochs 1, 2 & NICER 6643010101, 6643010102; NuSTAR 80902318002 (one half each) & $1$--$10$; $3$--$79$ \\
+Cyg~X-1, epoch 3 & NICER 6643010103; NuSTAR 80902318006 & $1$--$10$; $3$--$79$ \\
+GRS~1915+105 & RXTE/PCA 10408-01-20-00, 10408-01-20-01, 30703-01-13-00 & $3$--$25$ \\
+\bottomrule
+\end{tabular}
+\caption{The observations; NICER and the two NuSTAR spectra (FPMA, FPMB) of an epoch are fitted together.
+GRS~1915+105 enters only the fits with the pure-AdS shell.}\label{x-obs}
+\end{table}
+
+\code{nicer_reduce.sh} runs \code{nicerl2} and \code{nicerl3-spect} with the SCORPEON background; the spectra carry a
+$1.5\%$ systematic error. For 6643010103 the automatic screening removed every detector for $88\%$ of the time, and a
+fixed detector list (\code{nifpmsel}) recovers about $2$\,ks into \code{xti/event_cl_det/}. \code{nustar_reduce.sh}
+runs \code{nupipeline} with the status filter for bright sources, extracts source and background from circles of
+$120''$ and $80''$, and groups to at least $25$ counts per bin. NuSTAR
+80902318002 overlaps both NICER observations of May 2023 and is cut at 2023-05-24 23:23\,UTC into \code{out_s1/} and
+\code{out_s2/}. For RXTE we use the archive's standard products, with $1\%$ systematics added in the fit. The data
+folders are set in \code{xspec/runs/config.sh}; their paths must not contain spaces.
+
+\begin{codemap}
+download and reduction, per source & \code{xspec/runs/01_get_data.sh}: \code{caldb}, \code{lmc}, \code{cyg}, \code{grs} \\
+NICER; NuSTAR & \code{xspec/nicer_reduce.sh}; \code{xspec/nustar_reduce.sh}, \code{place_regions.py} \\
+table of observations; channels & \code{xspec/runs/obs_table.py}; \code{count_channels.py} (PyXspec) \\
+\end{codemap}
+
+\subsection{The fit protocol}\label{x-protocol}
+
+Every fit is one call of \code{xspec/fit_real.py}, which minimizes $\gof$ for the model
+\begin{center}
+\code{[constant*]tbabs*[gabs*]smedge*([ireflect*]thcomp*DISK + gaussian)}
+\end{center}
+with \code{DISK} each of the models named in \code{--models} in turn: interstellar absorption, thermal Comptonization
+of a fraction of the disk photons, an iron line and a smeared edge (\code{--comp thcomp --lines}), reflection for
+Cyg~X-1 (\code{--refl}), an absorption line of the disk wind for GRS~1915+105 (\code{--wind}), and a constant for each
+NuSTAR spectrum relative to NICER. The mass, distance and inclination are fixed per source (\code{SOURCES}; overridden
+by \code{--mass}, \code{--dist}, \code{--incl}), as are the color correction ($1.7$; \code{--fcol}) and isotropic
+emission. Free are the spin, the accretion rate, the absorbing column, the index, electron temperature ($\ge10$\,keV)
+and covering fraction ($\le0.25$) of the Comptonization, the energy, width and strength of the line and of the edge,
+the reflection fraction and the constants: $14$ parameters for LMC~X-1 and $15$ for an epoch of Cyg~X-1.
+
+Because $\gof$ has several minima, in the spin and in the line, edge and Comptonization parameters, each model is
+fitted from four starting spins, then again with the other parameters of the best model fitted so far, and at the end
+every model is restarted from the other parameters of the best model of all. This is why \code{kerrbb} and
+\code{bsdisk} are in the model list of the runs for the rotating black shell: they supply starting values. A fit with
+free spin can still end a few units of $\gof$ above the minimum, so we take all spins and $\gof$ from profiles
+(\code{--profile}): the spin is fixed on a grid and the other parameters are refitted at each point, starting from the
+best fit and from the previous point. The default grids are coarse away from the expected minimum (\code{thdisk}:
+steps of $0.01$ only from $0.84$ to $0.95$). \code{--kgrid fine}
+gives Kerr steps of $0.01$ from $0.85$ to $0.98$, and \code{--pgrid LO:HI} gives every model steps of $0.01$ over the
+stated range. The minimum is read off a parabola through the lowest three points and is trusted only where these are at
+most $0.02$ apart (\code{coarse} in \code{summarise_uniform.py}): through points $0.05$--$0.1$ apart the parabola fell
+up to $3$ below the true minimum for LMC~X-1. Where a minimum falls on a coarse part of the grid, the fit is rerun with
+\code{--pgrid}. A spin common to several observations is the minimum of the sum of their profiles.
+
+Each fit writes \code{fit_real_<source>_<tag>.txt} (the setup, one line per model, the profiles), two figures and
+\code{_spectra.npz} (data and models as plotted). \code{xspec/tests/run_mock.sh} runs \code{fit_real.py} through $13$
+combinations of its options against a strict stand-in for PyXspec, in ten seconds and without XSPEC, to catch errors in
+the script before a run of hours.
+
+\begin{codemap}
+model expression, parameters and bounds & \code{xspec/fit_real.py}: \code{expr}, \code{build} \\
+restarts; profiles and their grids & \code{xspec/fit_real.py}: \code{seed}, \code{restore}; block \code{PROFILE} \\
+mock test & \code{xspec/tests/run_mock.sh}, \code{xspec/tests/xspec.py} \\
+\end{codemap}
+
+\subsection{The runs}\label{x-runs}
+
+\paragraph{The rotating black shell.} \code{tidal_ads/xspec/fit_lmc_thermal.sh}, run with
+\code{MODELS=kerrbb,krdisk,bsdisk,thdisk} and \code{TAG=U_thermal_all4}, fits LMC~X-1 (about an hour, one process).
+Cyg~X-1 took four passes over its three epochs (about seven hours, two to six processes): \code{fit_cyg_thermal.sh}
+(default grids), \code{fit_cyg_thermal_all4.sh} (steps of $0.01$ from $0.93$ to $0.99$), and
+\code{fit_cyg_thermal_ep3.sh} and \code{fit_cyg_thermal_top12.sh}, which repeat the top of the profiles from other
+starting values; at each spin the figure script keeps the lowest $\gof$ of all passes. The summaries are in
+\code{tidal_ads/results/xspec/}. The Kerr and shell minima agree to better than $1$ in $\gof$ for both sources (LMC~X-1:
+$608.78$ at $a_*=0.858$ and $608.87$ at $\chi=0.872$, $638$ degrees of freedom; Cyg~X-1: $8640.93$ at $0.959$ and
+$8641.30$ at $0.965$, $6847$; \code{tidal_ads/figures/electromagnetic/xray_fits_data.md}). The first step of
+\code{fit_cyg_thermal.sh} rebuilds the table of \code{thdisk}, for which it needs the disk images of the data archive.
+
+\paragraph{The shell with a pure-AdS interior.} \code{xspec/runs/07_fit_uniform.sh} fits every observation of the three
+sources with \code{kerrbb}, \code{krdisk} and \code{bsdisk} at the central values and with each of the mass, the
+distance and the color correction ($1.6$, $1.8$) at either end of its $1\sigma$ range, and GRS~1915+105 on a grid of
+inclinations from $55^\circ$ to $65^\circ$ ($67$ fits, about a day with eight processes).
+Steps \code{08}, \code{10} and \code{11} repeat the ends for GRS~1915+105 at three more inclinations, fit Cyg~X-1 at
+$47^\circ$, and move two or three quantities together (ten settings, $22$ fits). The summaries are in \code{xspec/results/uniform/}.
+\code{summarise_uniform.py} sums the profiles of a source, keeps the two branches of \code{bsdisk} apart and adds the
+prior $((i-60^\circ)/5^\circ)^2$ for GRS~1915+105. \code{plot_edges.py cyg|lmc|grs} draws the figures of the $1\sigma$
+ranges and writes for each a table of every fit with the absolute $\gof$ of each model, the channels and the degrees of
+freedom (\code{*_edges_data.csv}, \code{.md}); the paper's versions are drawn by
+\code{docs/figures/shared/fig_edges.py} with \code{PURE_ADS=1}. The folder \code{xi_mc/} holds the estimate behind the
+paper's statement that the binary parameters, rather than the spectra, decide the outcome: for LMC~X-1 and Cyg~X-1 the
+Kerr ISCO radius of these fits follows a power of $Df_{\rm col}^2/M$ (\code{mc2.py}; exponents $1.25$ and $1.51$), a
+combination uncertain by $18\%$ for Cyg~X-1 (\code{results_stats.txt}). The Kerr spins of step \code{11} differ by
+at most $0.006$ from predictions of this relation written beforehand (\code{corners_results.md}).
+
+\paragraph{Environment.} The fits need HEASoft (we used 6.37) with PyXspec in its own conda environment, into which
+nothing else should be installed; \code{config.sh} activates it and \code{00_check_setup.sh} tests the setup.
+\code{xspec/README_XRAY.md} gives the installation and a table of failures and fixes. Three matter most: without its data file (\code{ftgetmodeldata}) \code{kerrbb} returns zeros without an error; the NuSTAR
+calibration files must be local (\code{01_get_data.sh caldb}); and Python started inside the repository imports the
+folder \code{xspec/} instead of PyXspec, so fits are run from the data folder, as \code{fit} in \code{config.sh} does.
+For the fits of the paper the headers of the scripts named above are the reference.
+
+\begin{codemap}
+rotating black shell: fits; profile minima & \code{tidal_ads/xspec/fit_*_thermal*.sh}; \code{tidal_ads/figures/fig_cyg_fit_thermal.py}: \code{pmin} \\
+pure-AdS shell: fits & \code{xspec/runs/07_fit_uniform.sh}, \code{08_}, \code{10_}, \code{11_} \\
+summed profiles, branches, prior; figures & \code{xspec/runs/summarise_uniform.py}: \code{combine}, \code{coarse}; \code{plot_edges.py} \\
+dependence on $Df_{\rm col}^2/M$ & \code{xspec/results/uniform/xi_mc/mc2.py}, \code{stats.py}, \code{corners.py} \\
+\end{codemap}

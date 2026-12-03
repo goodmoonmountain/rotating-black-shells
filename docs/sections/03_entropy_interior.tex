@@ -1,0 +1,190 @@
+%======================================================================================================
+\section{Entropy at fixed mass and angular momentum}\label{sec:entropy}
+
+\subsection{The entropy of a shell out of equilibrium, and its maximization}\label{sec:ent-ascent}
+
+\paragraph{What is solved.} To compare the equilibrium shell with its neighbours we need shells that are not in
+equilibrium. We keep the whole nonlinear problem of Sec.~\ref{sec:nonlinear} except the two equilibrium conditions:
+the exterior and the reference are vacuum and regular, the induced metrics agree, the induced metric lies in the
+conformal class of the AdS interior with tides $T$ and $W$, the matter is traceless
+($\mathrm{tr}K_{\rm ext}=\mathrm{tr}K_{\rm ref}$), and $J/M^2=\chi$. Tolman's law and rigid rotation are dropped, and
+isotropy is not imposed. In their place the $2K$ coefficients of the tides, $t=(T_2,\dots,T_{2K},W_1,\dots,W_K)$ in the
+basis $P_{2k}(y)-P_{2k}(0)$, are free parameters. This is \code{ThermalShell(matter='fixed')}, whose junction equations
+$F(U;\chi,t)=0$ are solved by the Newton iteration of Sec.~\ref{sec:nonlinear} for each $t$.
+
+The entropy is that of two-dimensional radiation in local equilibrium (Sec.~VII and App.~D of the \EMP). At each
+angular node the timelike eigenvector of the $(t,\phi)$ block of the stress of the matter gives the energy density
+$\varepsilon(y)$, the angular velocity $\Omega_{\rm m}(y)$ and the norm $|\xi|$ of $\partial_t+\Omega_{\rm m}\partial_\phi$, and
+\begin{equation}
+  s(\chi,t)=\frac{\mathcal I}{M^{4/3}},\qquad
+  \mathcal I=\int \varepsilon^{2/3}\,u^t\sqrt{-h}\;dy\,d\phi,\quad u^t=1/|\xi|,\qquad S=\tfrac32a^{1/3}\mathcal I ,
+  \label{eq:ent-s}
+\end{equation}
+integrated by Clenshaw--Curtis quadrature with the poles extrapolated. At fixed radiation constant $a$ the problem has
+no scale, so $M$ and $J$ are held fixed by holding $\chi$ fixed and measuring the entropy in units of $M$: at fixed
+$(M,J)$ the entropy is $S\propto s(\chi,t)$. For anisotropic matter Eq.~\eqref{eq:ent-s} is an upper bound; the code
+also logs $s_{\rm gas}\le s$, in which only $\varepsilon-|p_y-p_\phi|/3$ carries entropy, and the relative spreads over
+the shell of $\varepsilon^{1/3}|\xi|$ (Tolman's law), of $\Omega_{\rm m}$ (rigidity) and the anisotropy
+$\max|p_y-p_\phi|/\varepsilon$. These three are measured and never imposed.
+
+\paragraph{How.} The gradient of $s$ in the tides is exact: JAX differentiates the junction implicitly,
+$\partial_ts=-\partial_Us\,(\partial_UF)^{-1}\partial_tF$. The Hessian is the symmetrized central difference of this
+gradient, with a re-solved junction at each probe and steps
+$h_k=\max(10^{-3}|t_k|,\,10^{-5}\max(\chi^2,0.01))$. The ascent is a damped Newton iteration on $\partial_ts=0$: the
+eigenvalues $\lambda_i$ of the Hessian are replaced by $-|\lambda_i|$ so that every step goes uphill, the step is capped
+at $0.5\max(\chi^2,0.05)$ in tide space, and it is halved until $s$ does not decrease. All stored runs use the grid
+$56\times32\times25$ with $K=8$ (16 parameters; the default is $K=N_y/4$).
+
+\code{maxent.py} climbs at one spin from the shell with a pure-AdS interior ($t=0$; the starting rows come from
+\code{pure_start.py}, a continuation in $\chi$ that uses no equilibrium solution) or, with \code{--start kick}, from an
+arbitrarily deformed interior ($T_2=-\chi^2/2$, $W_1=\chi/50$). \code{maxent_branch.py} builds the whole family of maxima from the static shell: it
+continues in $\chi$ with a linear predictor, halves the step when the junction or the climb fails, and computes a fresh
+Hessian at every recorded spin. Its \code{.pkl} is rewritten after every spin and a rerun resumes from it.
+
+\paragraph{Results and checks.} The climbs at $\chi=0.3$, $0.7$, $0.9$ converge in 4 to 9 steps and end on the
+equilibrium shell: the resolved tide coefficients agree with the equilibrium row to $\le1.2\times10^{-7}$ (the highest
+modes to $9\times10^{-6}$), and the two starts at $\chi=0.7$ reach the same $s$ to twelve digits. From the pure-AdS
+interior the entropy rises by $0.016\%$, $0.8\%$ and $4.7\%$ at the three spins
+(\code{results/maxent_chi*_K8.txt}). Along the branch all 16 Hessian eigenvalues are negative at every spin from $0$
+to $0.95$, the largest between $-0.09$ and $-0.17$ in units of $s$ (\code{results/branch_56_32_25_K8.txt}). Up to
+$\chi=0.92$ the measured spreads are $10^{-6}$ to $3\times10^{-4}$. At $0.94$ and $0.95$ they rise to as much as
+$5\times10^{-3}$, against at most $8\times10^{-5}$ on the equilibrium rows of the same grid
+(\code{results/thermal_baseline_56_32_25_hi.txt}): eight modes per tide no longer suffice there, and we stop the
+branch at $0.95$.
+
+The entropy surface of Fig.~7 of the \EMP{} is computed by re-solving the junction on lines and planes in tide space
+(\code{surface/}; points where Newton fails are stored as NaN).
+
+\begin{codemap}
+matter, $\varepsilon$, $\Omega_{\rm m}$, $s$, $s_{\rm gas}$, spreads & \code{maxent/entropy.py}: \code{matter}, \code{s_of_U}, \code{diagnostics} \\
+junction with prescribed tides & \code{tidal_ads/nonpert/system_thermal.py}: \code{ThermalShell(matter='fixed')} \\
+pure-AdS starting rows & \code{maxent/pure_start.py} $\to$ \code{results/pure_56_32_25.pkl} \\
+climb at one spin & \code{maxent/maxent.py}: \code{gradient}, \code{hessian}, main loop \\
+branch of maxima from $\chi=0$ & \code{maxent/maxent_branch.py}: \code{climb}, \code{update_beta}, \code{record} \\
+entropy surface (Fig.~7) & \code{maxent/surface/ridge_data.py}, \code{contour_data.py}, \code{contour_fill.py} $\to$ \code{surface/data/} \\
+spreads on equilibrium rows & \code{maxent/thermal_baseline.py} \\
+\end{codemap}
+
+\subsection{Variations at the equilibrium solution, first law and Smarr relation}\label{sec:ent-variations}
+
+\paragraph{First variation.} App.~D of the \EMP{} derives the Komar relations $M=2E$, $J=J_{\rm matter}$, the variation
+$\delta M=\delta E+\tfrac12\int S^{ab}\delta h_{ab}\sqrt{-h}$, its local form, and from them the first law
+$\delta M=T_\infty\delta S+\Omega\,\delta J$.
+\code{first_variation.py} tests each of them on $56\times32\times25$ at $\chi=0.7$ and $0.9$, by central differences
+between re-solved neighbours in $\chi$, $T_2$, $T_4$, $W_1$ and $W_2$. The Komar relations and the variation of the
+mass hold on and off equilibrium (relative residuals $10^{-13}$ to $10^{-7}$ and $10^{-9}$ to $7\times10^{-5}$; $3\times10^{-4}$
+in the one direction where $\delta M$ nearly vanishes). At the equilibrium shell the local identity holds node by node
+to $9\times10^{-6}$ and the first law in every direction to $2\times10^{-6}$ ($\chi=0.7$) and $8\times10^{-6}$ ($0.9$), the
+level of the spreads of $T_\infty$ and $\Omega$ on that grid (\code{results/first_variation_56_32_25.txt}).
+
+\code{tidal_ads/nonpert/first_law.py} tests the two laws along the stored family, with derivatives in $\chi$ from cubic
+splines of $M$, $J$ and $\mathcal I$. On $80\times56\times33$ the first law holds to better than $10^{-6}$ for
+$0.1\le\chi\le0.8$ (below $10^{-7}$ up to $0.68$, $7.6\times10^{-7}$ at $0.8$; the residual is larger at the ends of the
+spline), and the Smarr relation $M=\tfrac43T_\infty S+2\Omega J$, which needs no derivative, to $1.5\times10^{-11}$ at
+every spin up to $0.95$ (\code{results/first_law_80_56_33.txt}).
+
+\paragraph{Second variation.} At $\chi=0$ it is known in closed form mode by mode
+(\code{second_variation_static.py}, with the bound for all $l$ in \code{second_variation_all_l.py}), which checks the
+numerical Hessian: at $\chi=0.02$ its largest eigenvalue is $-0.0928$, along $T_2$, against $-0.0925$ for $l=2$.
+At higher spin \code{hess_thermal.py CHI} takes a stored row as it is (\code{--src}, default
+\code{thermal_combined_fine.pkl}), re-solves it with \code{matter='fixed'} on the row's own grid and $K$, and writes
+the gradient in all $2K$ modes and the Hessian in the lowest modes of each tide (\code{--m}, or \code{--modes MT MW}).
+
+\paragraph{Resolution caveat.} At high spin a positive eigenvalue of this Hessian is first of all a sign of
+insufficient resolution. On a grid that does not resolve the highest tide modes the gradient, which vanishes in the
+continuum, is not small in those modes, and the differenced Hessian acquires spurious positive eigenvalues along them.
+At $\chi=0.9835$ the gradient in the four lowest modes of each tide is $4.5\times10^{-2}$, $6.1\times10^{-3}$ and
+$8.6\times10^{-4}$ on $64\times40\times29$, $72\times48\times31$ and $80\times56\times33$, and each of these grids
+gives a positive eigenvalue ($+3.1$, $+2.3$, $+1.8$) along the top $T$ modes; on $72\times96\times61$ ($K=30$; the row
+is made by \code{seed_fine_row.py}) the gradient is $1.8\times10^{-5}$ and all eigenvalues are negative, the largest
+$-0.136$. The first variation is therefore the diagnostic: we trust a Hessian only where the gradient in the modes kept
+is small and the largest eigenvalue is stable when modes are added (the ``restricted'' lines of each log). By this
+criterion the Hessian is negative definite up to $\chi=0.9942$ ($-0.139$ in $8+8$ modes on $72\times96\times61$,
+$-0.144$ in $4+4$ modes on $80\times112\times71$). At $0.998$ and $0.999$ only $4+4$ modes on $80\times112\times71$
+are resolved, and they need a larger step for the $T$ modes (\code{--hT 0.001}; the default lets solver noise into
+the soft block). All eigenvalues are negative there, but at $0.999$ the largest moves between $-0.06$ and $-0.21$
+with the step. On that grid the $4+4$ Hessian takes about 30 minutes.
+
+\begin{codemap}
+identities of App.~D, on and off equilibrium & \code{maxent/first_variation.py}: \code{shell}, \code{case} \\
+first law and Smarr relation along the family & \code{tidal_ads/nonpert/first_law.py} $\to$ \code{results/first_law_*.txt} \\
+second variation at $\chi=0$, closed form & \code{maxent/second_variation_static.py}, \code{second_variation_all_l.py}, \code{compare_chi0.py} \\
+gradient and Hessian on a stored row & \code{maxent/hess_thermal.py} $\to$ \code{results/hess_thermal_chi*.txt} \\
+fine row at a given spin; radial direction & \code{maxent/seed_fine_row.py}; \code{maxent/hess_radial.py} \\
+\end{codemap}
+
+%======================================================================================================
+\section{The AdS interior}\label{sec:interior}
+
+\paragraph{What is solved.} The shell solvers use the AdS interior only through its conformal boundary. Here we
+construct the interior itself: a stationary, axisymmetric and equatorially symmetric solution of $R_{ab}=-3g_{ab}$ (AdS
+length one) that is regular at the center and on the axis, has no horizon, and has the conformal boundary metric
+\begin{equation}
+  -e^{2T(\Theta)}dt^2+d\Theta^2+\sin^2\!\Theta\,\big(d\phi+W(\Theta)\,dt\big)^2
+  \label{eq:int-boundary}
+\end{equation}
+with the tides of a solver row. The constants of the solver's boundary metric (a rescaling of $t$ and a rigid rotation)
+are coordinate changes and are dropped. The metric is the ansatz of App.~A of the \EMP{} (``The AdS interior''): pure
+AdS in a radial coordinate $\varrho\in[0,\pi/2)$ with fixed smooth extensions of $T$ and $W$ into the interior,
+corrected by six unknown functions $q_i(\varrho,\Theta)$ that vanish on the boundary.
+
+\paragraph{Boundary data.} The rows store the tides as functions of the solver's angular coordinate $y$, and the
+interior needs them as functions of $\cos\Theta=Y(y)$. \code{boundary_data.py CHI ...} takes the row nearest each
+spin, evaluates $T$, $W$ and $Y$ on 801 points and fits even Legendre series $P_0,\dots,P_{2L}$ in $\cos\Theta$,
+recording the error of the fit. Three environment variables select the input and the output:
+\code{BUBBLE_SRC} is the file of rows in \code{tidal_ads/nonpert/results/} (default \code{thermal_combined.pkl}),
+\code{BUBBLE_L} is $L$ (default 24), and \code{BUBBLE_PREFIX} is the prefix in
+\code{results/boundary_<prefix>chi<CHI>.npz} (default empty, or \code{fine_} if the source name contains
+\code{fine}). The solver reads the file without prefix, or the \code{fine_} or \code{best_} file with \code{--fine}
+or \code{--best}. The stored \code{best_} files come from the final rows: $96\times72\times57$ with $L=24$ up to
+$\chi=0.95$, and $80\times112\times71$ with $L=40$ at $0.9942$ and $0.999$, where the fit errors in $T$ are
+$7\times10^{-9}$ and $3\times10^{-7}$.
+
+\paragraph{How.} The Einstein equations are made elliptic by the Einstein--DeTurck method: we solve
+$R_{ab}+3g_{ab}-\nabla_{(a}\xi_{b)}=0$ with $\xi^a=g^{bc}(\Gamma^a_{bc}-\bar\Gamma^a_{bc})$, where the reference metric
+is the ansatz with $q_i=0$, and check afterwards that $\xi$ vanishes. The six functions are collocated on $N_\varrho$
+Chebyshev nodes of series even in $\varrho$ and $N_\Theta$ Gauss nodes in $(0,\pi/2)$ of series in $\cos2n\Theta$
+($\sin2n\Theta$ for the off-diagonal function), so that the center, the axis and the equator are not nodes and
+regularity there is built into the basis. The only condition imposed as an equation is $q_i=0$ at $\varrho=\pi/2$,
+which leaves $6(N_\varrho-1)N_\Theta$ unknowns. Newton's method uses the exact dense Jacobian with a direct solve. Since pure AdS is far from the
+solution at high spin, \code{run_bubble.py CHI Nr Nt} imposes the boundary data $\lambda(T,W)$ and raises $\lambda$
+from 0 to 1 in steps of \code{--dl} (0.1). A step is accepted when $\max|F|\le{}$\code{--ftol} ($10^{-9}$; $3\times10^{-9}$
+for the runs at $\chi=0.999$, because round-off limits the residual on grids with $N_\varrho\ge48$), halved when Newton
+fails, and doubled again after a step with at most \code{--grow} iterations. Without \code{--rot} the run sets $W=0$;
+with it both tides are imposed. The outputs are rewritten after each accepted step, and \code{--resume} continues from them.
+
+\paragraph{Checks.} Each accepted step records the largest $\xi_a\xi^a$, the smallest squared lapse $\hat N^2$ of the
+rescaled metric (zero at a horizon), the largest rescaled $g_{tt}$ (positive in an ergoregion), the largest Weyl
+invariant and the ratio of the smallest to the largest singular value of the Jacobian (zero at a turning point).
+\begin{itemize}
+  \item \emph{The DeTurck vector tends to zero.} The resolution study of Fig.~24 of the \EMP{} raises $N_\varrho$ and
+    $N_\Theta$ together (\code{results/launch_best_conv.sh}; \code{results/bubble_chi*_best.txt}). The largest
+    $\xi_a\xi^a$ falls exponentially: from $3\times10^{-15}$ to $6\times10^{-22}$ at $\chi=0.3$ and from $10^{-4}$ to
+    $2\times10^{-11}$ at $0.9$ between $12\times8$ and $28\times24$, and from $4\times10^{-4}$ to $2\times10^{-8}$ at
+    $0.9942$ between $24\times16$ and $48\times28$. At $\chi=0.999$, with both tides, it is $2.6\times10^{-7}$ on
+    $48\times32$ and $1.1\times10^{-8}$ on $56\times40$, and the largest Weyl invariant changes by one part in $10^4$.
+    Adding $W$ leaves these numbers unchanged where both runs exist.
+  \item \emph{Regularity.} In every stored run $\hat N^2\ge1$, the rescaled $g_{tt}$ stays negative, and the
+    singular-value ratio varies smoothly with $\lambda$.
+  \item \emph{The linear solution.} \code{linear_check.py} solves the static $l=2$ tide at small amplitude and compares
+    its Weyl invariant with that of the closed-form linear solution.
+    \code{linear_check_tau.py} extrapolates their ratio to zero amplitude from five amplitudes; it differs from one by
+    $1.6\times10^{-6}$, $1.1\times10^{-7}$, $8\times10^{-8}$ and $5\times10^{-8}$ on $12\times6$, $16\times8$,
+    $20\times10$ and $24\times12$ (\code{results/linear_check_tau.txt}).
+\end{itemize}
+
+\paragraph{Pitfalls.} The Jacobian is dense: on $56\times40$ it has $13200^2$ entries (1.4~GB), and each accepted step
+also computes its singular values, so that this run takes about 20 minutes per step and 3 hours in all, on one thread.
+
+\paragraph{What is not shown.} The continuation finds the interior connected to pure AdS. We have not examined whether
+other regular interiors with the same boundary exist, nor the stability of the interior. The \EMP{} (Sec.~V,
+``A regular AdS interior exists'') notes that another interior with the same boundary would give the same shell.
+
+\begin{codemap}
+boundary metric from a solver row & \code{bubble/boundary_data.py} $\to$ \code{results/boundary_*.npz}, \code{.txt} \\
+ansatz, reference metric, DeTurck equations & \code{bubble/bubble.py}: \code{Bubble.metric}, \code{point_eqs}, \code{residual}; \code{ricci}, \code{xi_lower} \\
+spectral grid; Newton iteration and Jacobian & \code{bubble/bubble.py}: \code{even_cheb}, \code{fourier_theta}, \code{Bubble.fields}; \code{Bubble.newton}, \code{Bubble._jac} \\
+$\xi_a\xi^a$, lapse, Weyl invariant & \code{bubble/bubble.py}: \code{Bubble.diagnostics}, \code{weyl_sq} \\
+continuation in the amplitude & \code{bubble/run_bubble.py} $\to$ \code{results/bubble_chi<CHI>_<Nr>_<Nt>_<static|rot>[_best].txt}, \code{.pkl} \\
+linear check & \code{bubble/linear_check.py}, \code{linear_check_tau.py} \\
+\end{codemap}

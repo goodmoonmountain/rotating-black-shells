@@ -1,0 +1,17 @@
+chi=0.68: M NEC_total(eq) +0.000878  M(eps+p_phi-2|j|) +0.023195  dOmega+/dx(surf) +7.6578e-03  dOmega-/dx(surf) -3.4399e-01
+chi=0.69: M NEC_total(eq) +0.000418  M(eps+p_phi-2|j|) +0.022936  dOmega+/dx(surf) +3.6011e-03  dOmega-/dx(surf) -3.4477e-01
+chi=0.70: M NEC_total(eq) -0.000063  M(eps+p_phi-2|j|) +0.022664  dOmega+/dx(surf) -5.3580e-04  dOmega-/dx(surf) -3.4538e-01
+chi=0.71: M NEC_total(eq) -0.000567  M(eps+p_phi-2|j|) +0.022379  dOmega+/dx(surf) -4.7556e-03  dOmega-/dx(surf) -3.4580e-01
+chi=0.92: M NEC_total(eq) -0.026998  M(eps+p_phi-2|j|) +0.005071  dOmega+/dx(surf) -1.0400e-01  dOmega-/dx(surf) -2.3489e-01
+chi=0.93: M NEC_total(eq) -0.030519  M(eps+p_phi-2|j|) +0.002466  dOmega+/dx(surf) -1.0592e-01  dOmega-/dx(surf) -2.1650e-01
+chi=0.94: M NEC_total(eq) -0.034685  M(eps+p_phi-2|j|) -0.000675  dOmega+/dx(surf) -1.0632e-01  dOmega-/dx(surf) -1.9570e-01
+chi=0.95: M NEC_total(eq) -0.039701  M(eps+p_phi-2|j|) -0.004529  dOmega+/dx(surf) -1.0463e-01  dOmega-/dx(surf) -1.7225e-01
+chi_crit (total NEC at the equator): quadratic root [np.float64(0.6987110692239376)], linear 0.70000
+chi_crit (dOmega+/dx at the surface): quadratic root [np.float64(0.6987151167039366)], linear 0.70000
+chi_max (eps + p_phi - 2|j|, S_gas, equator): quadratic root [np.float64(0.9380309229931683)], linear 0.94000
+conservation chi=0.02: S_mat 7.79e-08 (rel. largest term 1.4e-04)
+conservation chi=0.45: S_mat 1.13e-08 (rel. largest term 5.6e-08)
+conservation chi=0.9: S_mat 7.66e-09 (rel. largest term 5.0e-08)
+conservation on 56x32, chi=0.3: S_mat 1.58e-07 (rel. largest term 1.3e-06)
+conservation on 56x32, chi=0.6: S_mat 8.04e-06 (rel. largest term 3.4e-05)
+conservation on 56x32, chi=0.9: S_mat 2.24e-04 (rel. largest term 1.5e-03)

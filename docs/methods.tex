@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+% ---------------- notation (the same as the papers)
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\/\do\_\do\.\do\-\do\=\do\,}\makeatother
+\newcommand{\code}[1]{\nolinkurl{#1}}               % file, function or command
+\pdfstringdefDisableCommands{\let\code\detokenize}
+\newcommand{\Kerr}{{\rm Kerr}}
+\newcommand{\gof}{\chi^2_{\rm fit}}                 % goodness of fit (never the spin chi)
+\newcommand{\dgof}{\Delta\chi^2_{\rm fit}}
+\newcommand{\EMP}{electromagnetic paper}            % "A rotating black-hole mimicker at all spins ..."
+\newcommand{\GWP}{gravitational paper}               % the companion paper on gravitational waves and pulsars
+
+% "Where in the code": a table closing each section, mapping steps to files and functions
+\newenvironment{codemap}{\par\smallskip\noindent\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}\toprule
+\textbf{step} & \textbf{where in the repository}\\\midrule}{\bottomrule\end{tabular}\par\smallskip}
+
+% schematic diagrams: stage = something computed, file = a stored result, cond = a block of equations
+\tikzset{
+  stage/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3.5pt,fill=blue!6},
+  file/.style={draw=black!45,align=center,font=\scriptsize\ttfamily,inner sep=2.5pt,fill=black!4},
+  cond/.style={draw=black!45,align=left,font=\scriptsize,inner sep=3pt},
+  flow/.style={-{Stealth[length=4.5pt]},semithick},
+  check/.style={{Stealth[length=4pt]}-{Stealth[length=4pt]},dashed,black!60},
+  lab/.style={font=\scriptsize,align=center,black!70}}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[compact,small]{titlesec}
+\setlist{itemsep=1pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Rotating black shells: methods and code\par}\vspace{6pt}
+  Ulf Danielsson and Suvendu Giri\par\vspace{2pt}
+  {\small Department of Physics and Astronomy, Uppsala University, SE-751\,08 Uppsala, Sweden\par}
+\end{center}
+\input{sections/00_overview}
+\tableofcontents
+\input{sections/01_series}
+\input{sections/02_nonlinear}
+\input{sections/03_entropy_interior}
+\input{sections/04_raytracing}
+\input{sections/05_xray}
+\input{sections/06_gw}
+\end{document}

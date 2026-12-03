@@ -1,0 +1,16 @@
+Energy per unit accreted rest mass released when Keplerian gas at the surface joins the shell (boundary_layer_matter.py).
+E_K: Keplerian orbit at the surface; shell frame: E_K - N (ZAMO = shell; as run_disk.py's boundary_layer);
+matter frame: E_K - E_L, E_L = energy of the same rest mass corotating with the traceless matter (Landau frame) on the equator.
+Omega_L/Omega_H: angular velocity of the matter over that of the shell; Omega_K/Omega_H: Keplerian over shell.
+
+rows       chi     edge  r_surf      E_K        N      E_L | Om_L/Om_H Om_K/Om_H | shell frame matter frame | stored BL/Mdot
+branch  0.8830  surface  1.5342  0.72145  0.15268  0.42574 |    1.1432    1.2230 |      0.5688      +0.2957 | 0.5688
+branch  0.8840  surface  1.5318  0.71792  0.15192  0.42760 |    1.1430    1.2208 |      0.5660      +0.2903 | 0.5660
+branch  0.8860  surface  1.5269  0.71088  0.15038  0.43147 |    1.1427    1.2164 |      0.5605      +0.2794 | 0.5605
+branch  0.8880  surface  1.5220  0.70387  0.14883  0.43559 |    1.1424    1.2121 |      0.5550      +0.2683 | 0.5550
+high    0.8900  surface  1.5170  0.69687  0.14726  0.43998 |    1.1421    1.2078 |      0.5496      +0.2569 | 0.5496
+high    0.9000  surface  1.4915  0.66208  0.13915  0.46702 |    1.1410    1.1866 |      0.5229      +0.1951 | 0.5229
+high    0.9100  surface  1.4647  0.62734  0.13061  0.50720 |    1.1409    1.1660 |      0.4967      +0.1201 | 0.4967
+high    0.9200  surface  1.4365  0.59230  0.12157  0.57472 |    1.1429    1.1460 |      0.4707      +0.0176 | 0.4707
+high    0.9300  surface  1.4066  0.55657  0.11201  0.72645 |    1.1502    1.1267 |      0.4446      -0.1699 | 0.4446
+high    0.9380  surface  1.3813  0.52720  0.10394  4.10625 |    1.1875    1.1117 |      0.4233      -3.5790 | 0.4233

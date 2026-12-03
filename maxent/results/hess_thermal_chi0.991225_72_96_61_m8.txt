@@ -1,0 +1,32 @@
+thermal row chi 0.991225 from limit_fine_72_96_61_K30.pkl, grid 72x96x61, K 30 (60 tide modes), N_eq 0.0489, beta 2.6205
+junction residual of the repacked row 3.4e-10, after Newton 2.2e-09  (8 s incl. compile)
+s 3.844251786166  s_gas/s 0.99999996  anisotropy 5.5e-07  tolman spread 3.7e-07  rigidity spread 4.9e-09
+first variation |grad s|/s = 3.85e-02 (all 60 modes; largest component 2.88e-02); in the 4 lowest T and W modes max 1.17e-05  (4 s per gradient)
+gradient components / s (T modes, then W modes):
+  T: +1.3e-07 +2.2e-08 +2.3e-07 +6.4e-08 -1.1e-08 -8.5e-08 +1.2e-07 -1.1e-07 +3.1e-07 -1.0e-07 +3.9e-07 -4.3e-07 +8.4e-07 -7.7e-07 +1.4e-06 -1.7e-06 +2.8e-06 -3.6e-06 +5.4e-06 -7.6e-06 +1.1e-05 -1.6e-05 +2.4e-05 -3.5e-05 +5.3e-05 -7.8e-05 +1.2e-04 -1.7e-04 +2.6e-04 -3.9e-04
+  W: +1.2e-05 -5.8e-06 +2.8e-06 -3.8e-06 +4.0e-06 -3.3e-06 +3.3e-06 -6.5e-06 +8.8e-06 -1.2e-05 +1.7e-05 -2.4e-05 +3.4e-05 -5.1e-05 +7.4e-05 -1.1e-04 +1.6e-04 -2.3e-04 +3.4e-04 -5.0e-04 +7.5e-04 -1.1e-03 +1.7e-03 -2.5e-03 +3.7e-03 -5.6e-03 +8.4e-03 -1.3e-02 +1.9e-02 -2.9e-02
+  thermal tides T: +1.2e+00 -3.5e-01 +7.2e-02 -1.3e-02 +3.1e-04 +8.1e-04 -4.4e-04 +1.3e-04 -2.2e-05 -3.1e-06 +4.1e-06 -1.9e-06 +5.7e-07 -8.7e-08 -2.0e-08 +2.2e-08 -9.7e-09 +2.8e-09 -4.2e-10 -9.4e-11 +8.4e-11 -8.3e-13 -5.1e-11 +9.0e-11 -1.2e-10 +1.6e-10 -2.0e-10 +2.3e-10 -2.1e-10 +1.2e-10
+  column 1/16   T2 done (54 s)
+  column 2/16   T4 done (80 s)
+  column 3/16   T6 done (105 s)
+  column 4/16   T8 done (130 s)
+  column 5/16  T10 done (155 s)
+  column 6/16  T12 done (180 s)
+  column 7/16  T14 done (206 s)
+  column 8/16  T16 done (232 s)
+  column 9/16   W1 done (259 s)
+  column 10/16   W2 done (285 s)
+  column 11/16   W3 done (311 s)
+  column 12/16   W4 done (340 s)
+  column 13/16   W5 done (366 s)
+  column 14/16   W6 done (391 s)
+  column 15/16   W7 done (417 s)
+  column 16/16   W8 done (448 s)
+Hessian of s/s in 16 modes (asymmetry 1.4e-04); eigenvalues, least negative first:
+  [-1.2635e-01 -2.8154e-01 -4.9575e-01 -8.8025e-01 -1.4524e+00 -2.4821e+00 -4.1459e+00 -6.6710e+00 -9.1304e+02
+ -1.8857e+03 -3.6657e+03 -6.6461e+03 -1.0616e+04 -1.5949e+04 -2.3486e+04 -3.5587e+04]
+strict local maximum in these modes: True;  softest direction: T4 -0.66, T6 +0.58, T8 -0.36, T2 +0.22
+restricted m' =  4: largest eigenvalue -0.14431
+restricted m' =  6: largest eigenvalue -0.12727
+restricted m' =  8: largest eigenvalue -0.12635
+done (448 s)

@@ -1,0 +1,93 @@
+
+=== Kerr a = 0.9, i = 60.0 deg, absorbing sphere r_s = 2.0 M (light rings: prograde 1.5579, retrograde 3.9103), camera r = 100 M, 24 angles ===
+  tracer 54 s, analytic 140 s
+  [2] limb arcs: geometric 7/24, analytic limb_test 7, tracer limb_test 7; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 136-226 deg; turning points there |r4 - r_s| <= 2.8e-07; elsewhere r4 - r_s >= 0.003
+  [1] limb arcs (7 angles): rho_c max|tracer - analytic| = 2.5e-06 M
+      n=0: inner 2.2e-06, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 2.5e-06, outer 1.3e-11 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 2.5e-06, outer 4.8e-12 M; nan inner (tracer/analytic) 5/5
+  [1] photon-ring arcs (17 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 1.9e-07, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 9.5e-08, outer 2.4e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 2.5e-09, outer 1.6e-10 M; nan inner (tracer/analytic) 0/0
+--- after quintic Hermite + gap refinement ---
+
+=== Kerr a = 0.9, i = 60.0 deg, absorbing sphere r_s = 2.0 M (light rings: prograde 1.5579, retrograde 3.9103), camera r = 100 M, 24 angles ===
+  tracer 67 s, analytic 127 s
+  [2] limb arcs: geometric 7/24, analytic limb_test 7, tracer limb_test 7; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 136-226 deg; turning points there |r4 - r_s| <= 2.8e-07; elsewhere r4 - r_s >= 0.003
+  [1] limb arcs (7 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 1.5e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.5e-10, outer 1.1e-11 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 2.9e-11, outer 8.8e-12 M; nan inner (tracer/analytic) 5/5
+  [1] photon-ring arcs (17 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.4e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.4e-10, outer 2.4e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.6e-10, outer 1.6e-10 M; nan inner (tracer/analytic) 0/0
+
+=== Kerr a = 0.5, i = 80.0 deg, absorbing sphere r_s = 2.6 M (light rings: prograde 2.3473, retrograde 3.5321), camera r = 100 M, 24 angles ===
+  tracer 64 s, analytic 117 s
+  [2] limb arcs: geometric 8/24, analytic limb_test 7, tracer limb_test 7; mismatches tracer-geometric 1, analytic-geometric 1
+      limb at phi = 121-226 deg; turning points there |r4 - r_s| <= 8.5e-06; elsewhere r4 - r_s >= 0.004
+  [1] limb arcs (8 angles): rho_c max|tracer - analytic| = 5.9e-11 M
+      n=0: inner 1.2e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.1e-10, outer 5.4e-12 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 0.0e+00, outer 1.5e-12 M; nan inner (tracer/analytic) 5/5
+  [1] photon-ring arcs (16 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.6e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 2.2e-10, outer 2.2e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.4e-10, outer 1.3e-10 M; nan inner (tracer/analytic) 0/0
+--- geometric limb criterion (gapmin) ---
+
+=== Kerr a = 0.5, i = 80.0 deg, absorbing sphere r_s = 2.6 M (light rings: prograde 2.3473, retrograde 3.5321), camera r = 100 M, 24 angles ===
+  tracer 63 s, analytic 120 s
+  [2] limb arcs: geometric 8/24, analytic limb_test 8, tracer limb_test 8; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 121-226 deg; turning points there |r4 - r_s| <= 8.5e-06; elsewhere r4 - r_s >= 0.004
+  [1] limb arcs (8 angles): rho_c max|tracer - analytic| = 5.9e-11 M
+      n=0: inner 1.2e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.1e-10, outer 5.4e-12 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 0.0e+00, outer 1.5e-12 M; nan inner (tracer/analytic) 4/4
+  [1] photon-ring arcs (16 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.6e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 2.2e-10, outer 2.2e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.4e-10, outer 1.3e-10 M; nan inner (tracer/analytic) 0/0
+
+=== Kerr a = 0.9, i = 60.0 deg, absorbing sphere r_s = 2.0 M (light rings: prograde 1.5579, retrograde 3.9103), camera r = 100 M, 24 angles ===
+  tracer 66 s, analytic 123 s
+  [2] limb arcs: geometric 7/24, analytic limb_test 7, tracer limb_test 7; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 136-226 deg; turning points there |r4 - r_s| <= 2.8e-07; elsewhere r4 - r_s >= 0.003
+  [1] limb arcs (7 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 1.5e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.5e-10, outer 1.1e-11 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 2.9e-11, outer 8.8e-12 M; nan inner (tracer/analytic) 5/5
+  [1] photon-ring arcs (17 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.4e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.4e-10, outer 2.4e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.6e-10, outer 1.6e-10 M; nan inner (tracer/analytic) 0/0
+
+=== Kerr a = 0.9, i = 60.0 deg, absorbing sphere r_s = 2.0 M (light rings: prograde 1.5579, retrograde 3.9103), camera r = 100 M, 24 angles ===
+  tracer 67 s, analytic 72 s
+  [2] limb arcs: geometric 7/24, analytic limb_test 7, tracer limb_test 7; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 136-226 deg; turning points there |r4 - r_s| <= 2.8e-07; elsewhere r4 - r_s >= 0.003
+  [1] limb arcs (7 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 1.5e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.5e-10, outer 1.1e-11 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 2.9e-11, outer 8.8e-12 M; nan inner (tracer/analytic) 5/5
+  [1] photon-ring arcs (17 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.4e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.4e-10, outer 2.4e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.6e-10, outer 1.6e-10 M; nan inner (tracer/analytic) 0/0
+
+=== Kerr a = 0.5, i = 80.0 deg, absorbing sphere r_s = 2.6 M (light rings: prograde 2.3473, retrograde 3.5321), camera r = 100 M, 24 angles ===
+  tracer 62 s, analytic 67 s
+  [2] limb arcs: geometric 8/24, analytic limb_test 8, tracer limb_test 8; mismatches tracer-geometric 0, analytic-geometric 0
+      limb at phi = 121-226 deg; turning points there |r4 - r_s| <= 8.5e-06; elsewhere r4 - r_s >= 0.004
+  [1] limb arcs (8 angles): rho_c max|tracer - analytic| = 5.9e-11 M
+      n=0: inner 1.2e-09, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 1.1e-10, outer 2.9e-11 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 0.0e+00, outer 1.5e-12 M; nan inner (tracer/analytic) 4/4
+  [1] photon-ring arcs (16 angles): rho_c max|tracer - analytic| = 1.5e-10 M
+      n=0: inner 2.6e-10, outer nan M; nan inner (tracer/analytic) 0/0
+      n=1: inner 2.2e-10, outer 2.2e-10 M; nan inner (tracer/analytic) 0/0
+      n=2: inner 1.4e-10, outer 1.3e-10 M; nan inner (tracer/analytic) 0/0

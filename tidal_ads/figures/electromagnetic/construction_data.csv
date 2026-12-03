@@ -1,0 +1,701 @@
+curve,x_over_M,z_over_M
+black shell surface (right half),0.000000,1.618173
+black shell surface (right half),0.012368,1.618136
+black shell surface (right half),0.024734,1.618024
+black shell surface (right half),0.037107,1.617836
+black shell surface (right half),0.049477,1.617573
+black shell surface (right half),0.061855,1.617236
+black shell surface (right half),0.074236,1.616822
+black shell surface (right half),0.086620,1.616333
+black shell surface (right half),0.099013,1.615769
+black shell surface (right half),0.111410,1.615128
+black shell surface (right half),0.123815,1.614412
+black shell surface (right half),0.136230,1.613618
+black shell surface (right half),0.148651,1.612748
+black shell surface (right half),0.161084,1.611800
+black shell surface (right half),0.173525,1.610775
+black shell surface (right half),0.185977,1.609671
+black shell surface (right half),0.198442,1.608490
+black shell surface (right half),0.210917,1.607229
+black shell surface (right half),0.223406,1.605888
+black shell surface (right half),0.235903,1.604468
+black shell surface (right half),0.248418,1.602967
+black shell surface (right half),0.260945,1.601385
+black shell surface (right half),0.273481,1.599721
+black shell surface (right half),0.286035,1.597976
+black shell surface (right half),0.298600,1.596147
+black shell surface (right half),0.311181,1.594236
+black shell surface (right half),0.323774,1.592240
+black shell surface (right half),0.336382,1.590159
+black shell surface (right half),0.349001,1.587994
+black shell surface (right half),0.361633,1.585743
+black shell surface (right half),0.374281,1.583405
+black shell surface (right half),0.386940,1.580980
+black shell surface (right half),0.399609,1.578468
+black shell surface (right half),0.412292,1.575868
+black shell surface (right half),0.424986,1.573178
+black shell surface (right half),0.437691,1.570398
+black shell surface (right half),0.450407,1.567528
+black shell surface (right half),0.463132,1.564568
+black shell surface (right half),0.475865,1.561517
+black shell surface (right half),0.488606,1.558373
+black shell surface (right half),0.501356,1.555136
+black shell surface (right half),0.514111,1.551807
+black shell surface (right half),0.526871,1.548385
+black shell surface (right half),0.539637,1.544866
+black shell surface (right half),0.552406,1.541254
+black shell surface (right half),0.565176,1.537547
+black shell surface (right half),0.577950,1.533743
+black shell surface (right half),0.590722,1.529843
+black shell surface (right half),0.603493,1.525847
+black shell surface (right half),0.616265,1.521754
+black shell surface (right half),0.629032,1.517562
+black shell surface (right half),0.641794,1.513273
+black shell surface (right half),0.654549,1.508885
+black shell surface (right half),0.667298,1.504399
+black shell surface (right half),0.680035,1.499815
+black shell surface (right half),0.692765,1.495129
+black shell surface (right half),0.705485,1.490344
+black shell surface (right half),0.718190,1.485460
+black shell surface (right half),0.730882,1.480476
+black shell surface (right half),0.743556,1.475391
+black shell surface (right half),0.756215,1.470206
+black shell surface (right half),0.768852,1.464920
+black shell surface (right half),0.781471,1.459534
+black shell surface (right half),0.794068,1.454046
+black shell surface (right half),0.806642,1.448457
+black shell surface (right half),0.819191,1.442766
+black shell surface (right half),0.831712,1.436975
+black shell surface (right half),0.844206,1.431083
+black shell surface (right half),0.856670,1.425091
+black shell surface (right half),0.869104,1.418996
+black shell surface (right half),0.881502,1.412802
+black shell surface (right half),0.893869,1.406506
+black shell surface (right half),0.906197,1.400111
+black shell surface (right half),0.918491,1.393612
+black shell surface (right half),0.930744,1.387015
+black shell surface (right half),0.942955,1.380318
+black shell surface (right half),0.955126,1.373520
+black shell surface (right half),0.967252,1.366624
+black shell surface (right half),0.979332,1.359627
+black shell surface (right half),0.991366,1.352532
+black shell surface (right half),1.003352,1.345338
+black shell surface (right half),1.015288,1.338045
+black shell surface (right half),1.027174,1.330654
+black shell surface (right half),1.039003,1.323167
+black shell surface (right half),1.050782,1.315581
+black shell surface (right half),1.062501,1.307900
+black shell surface (right half),1.074166,1.300121
+black shell surface (right half),1.085771,1.292246
+black shell surface (right half),1.097315,1.284278
+black shell surface (right half),1.108799,1.276213
+black shell surface (right half),1.120219,1.268055
+black shell surface (right half),1.131575,1.259803
+black shell surface (right half),1.142865,1.251458
+black shell surface (right half),1.154089,1.243020
+black shell surface (right half),1.165243,1.234491
+black shell surface (right half),1.176328,1.225872
+black shell surface (right half),1.187342,1.217161
+black shell surface (right half),1.198283,1.208361
+black shell surface (right half),1.209153,1.199470
+black shell surface (right half),1.219946,1.190492
+black shell surface (right half),1.230662,1.181428
+black shell surface (right half),1.241304,1.172274
+black shell surface (right half),1.251864,1.163037
+black shell surface (right half),1.262347,1.153711
+black shell surface (right half),1.272749,1.144302
+black shell surface (right half),1.283069,1.134809
+black shell surface (right half),1.293306,1.125235
+black shell surface (right half),1.303458,1.115578
+black shell surface (right half),1.313528,1.105838
+black shell surface (right half),1.323509,1.096020
+black shell surface (right half),1.333405,1.086120
+black shell surface (right half),1.343212,1.076143
+black shell surface (right half),1.352930,1.066087
+black shell surface (right half),1.362559,1.055954
+black shell surface (right half),1.372096,1.045747
+black shell surface (right half),1.381543,1.035462
+black shell surface (right half),1.390895,1.025105
+black shell surface (right half),1.400155,1.014674
+black shell surface (right half),1.409321,1.004169
+black shell surface (right half),1.418391,0.993594
+black shell surface (right half),1.427365,0.982948
+black shell surface (right half),1.436241,0.972234
+black shell surface (right half),1.445023,0.961450
+black shell surface (right half),1.453703,0.950600
+black shell surface (right half),1.462285,0.939681
+black shell surface (right half),1.470769,0.928697
+black shell surface (right half),1.479151,0.917648
+black shell surface (right half),1.487431,0.906537
+black shell surface (right half),1.495612,0.895361
+black shell surface (right half),1.503688,0.884125
+black shell surface (right half),1.511662,0.872827
+black shell surface (right half),1.519533,0.861469
+black shell surface (right half),1.527298,0.850053
+black shell surface (right half),1.534959,0.838579
+black shell surface (right half),1.542516,0.827047
+black shell surface (right half),1.549966,0.815459
+black shell surface (right half),1.557309,0.803819
+black shell surface (right half),1.564546,0.792122
+black shell surface (right half),1.571674,0.780374
+black shell surface (right half),1.578694,0.768573
+black shell surface (right half),1.585608,0.756721
+black shell surface (right half),1.592412,0.744818
+black shell surface (right half),1.599106,0.732867
+black shell surface (right half),1.605692,0.720868
+black shell surface (right half),1.612166,0.708822
+black shell surface (right half),1.618531,0.696730
+black shell surface (right half),1.624783,0.684592
+black shell surface (right half),1.630926,0.672410
+black shell surface (right half),1.636956,0.660184
+black shell surface (right half),1.642876,0.647915
+black shell surface (right half),1.648681,0.635606
+black shell surface (right half),1.654376,0.623257
+black shell surface (right half),1.659956,0.610866
+black shell surface (right half),1.665424,0.598439
+black shell surface (right half),1.670777,0.585972
+black shell surface (right half),1.676018,0.573470
+black shell surface (right half),1.681142,0.560933
+black shell surface (right half),1.686154,0.548360
+black shell surface (right half),1.691052,0.535751
+black shell surface (right half),1.695833,0.523111
+black shell surface (right half),1.700499,0.510438
+black shell surface (right half),1.705051,0.497733
+black shell surface (right half),1.709487,0.484998
+black shell surface (right half),1.713806,0.472234
+black shell surface (right half),1.718010,0.459441
+black shell surface (right half),1.722098,0.446620
+black shell surface (right half),1.726069,0.433771
+black shell surface (right half),1.729923,0.420899
+black shell surface (right half),1.733661,0.407998
+black shell surface (right half),1.737282,0.395074
+black shell surface (right half),1.740785,0.382126
+black shell surface (right half),1.744171,0.369156
+black shell surface (right half),1.747440,0.356164
+black shell surface (right half),1.750592,0.343149
+black shell surface (right half),1.753625,0.330115
+black shell surface (right half),1.756540,0.317062
+black shell surface (right half),1.759338,0.303989
+black shell surface (right half),1.762017,0.290899
+black shell surface (right half),1.764578,0.277792
+black shell surface (right half),1.767021,0.264670
+black shell surface (right half),1.769344,0.251532
+black shell surface (right half),1.771550,0.238378
+black shell surface (right half),1.773637,0.225212
+black shell surface (right half),1.775606,0.212030
+black shell surface (right half),1.777454,0.198838
+black shell surface (right half),1.779185,0.185634
+black shell surface (right half),1.780797,0.172419
+black shell surface (right half),1.782289,0.159193
+black shell surface (right half),1.783662,0.145960
+black shell surface (right half),1.784916,0.132717
+black shell surface (right half),1.786050,0.119468
+black shell surface (right half),1.787066,0.106211
+black shell surface (right half),1.787962,0.092947
+black shell surface (right half),1.788738,0.079680
+black shell surface (right half),1.789396,0.066408
+black shell surface (right half),1.789934,0.053129
+black shell surface (right half),1.790352,0.039851
+black shell surface (right half),1.790650,0.026568
+black shell surface (right half),1.790830,0.013285
+black shell surface (right half),1.790890,0.000000
+black shell surface (right half),1.790830,-0.013285
+black shell surface (right half),1.790650,-0.026568
+black shell surface (right half),1.790352,-0.039851
+black shell surface (right half),1.789934,-0.053129
+black shell surface (right half),1.789396,-0.066408
+black shell surface (right half),1.788738,-0.079680
+black shell surface (right half),1.787962,-0.092947
+black shell surface (right half),1.787066,-0.106211
+black shell surface (right half),1.786050,-0.119468
+black shell surface (right half),1.784916,-0.132717
+black shell surface (right half),1.783662,-0.145960
+black shell surface (right half),1.782289,-0.159193
+black shell surface (right half),1.780797,-0.172419
+black shell surface (right half),1.779185,-0.185634
+black shell surface (right half),1.777454,-0.198838
+black shell surface (right half),1.775606,-0.212030
+black shell surface (right half),1.773637,-0.225212
+black shell surface (right half),1.771550,-0.238378
+black shell surface (right half),1.769344,-0.251532
+black shell surface (right half),1.767021,-0.264670
+black shell surface (right half),1.764578,-0.277792
+black shell surface (right half),1.762017,-0.290899
+black shell surface (right half),1.759338,-0.303989
+black shell surface (right half),1.756540,-0.317062
+black shell surface (right half),1.753625,-0.330115
+black shell surface (right half),1.750592,-0.343149
+black shell surface (right half),1.747440,-0.356164
+black shell surface (right half),1.744171,-0.369156
+black shell surface (right half),1.740785,-0.382126
+black shell surface (right half),1.737282,-0.395074
+black shell surface (right half),1.733661,-0.407998
+black shell surface (right half),1.729923,-0.420899
+black shell surface (right half),1.726069,-0.433771
+black shell surface (right half),1.722098,-0.446620
+black shell surface (right half),1.718010,-0.459441
+black shell surface (right half),1.713806,-0.472234
+black shell surface (right half),1.709487,-0.484998
+black shell surface (right half),1.705051,-0.497733
+black shell surface (right half),1.700499,-0.510438
+black shell surface (right half),1.695833,-0.523111
+black shell surface (right half),1.691052,-0.535751
+black shell surface (right half),1.686154,-0.548360
+black shell surface (right half),1.681142,-0.560933
+black shell surface (right half),1.676018,-0.573470
+black shell surface (right half),1.670777,-0.585972
+black shell surface (right half),1.665424,-0.598439
+black shell surface (right half),1.659956,-0.610866
+black shell surface (right half),1.654376,-0.623257
+black shell surface (right half),1.648681,-0.635606
+black shell surface (right half),1.642876,-0.647915
+black shell surface (right half),1.636956,-0.660184
+black shell surface (right half),1.630926,-0.672410
+black shell surface (right half),1.624783,-0.684592
+black shell surface (right half),1.618531,-0.696730
+black shell surface (right half),1.612166,-0.708822
+black shell surface (right half),1.605692,-0.720868
+black shell surface (right half),1.599106,-0.732867
+black shell surface (right half),1.592412,-0.744818
+black shell surface (right half),1.585608,-0.756721
+black shell surface (right half),1.578694,-0.768573
+black shell surface (right half),1.571674,-0.780374
+black shell surface (right half),1.564546,-0.792122
+black shell surface (right half),1.557309,-0.803819
+black shell surface (right half),1.549966,-0.815459
+black shell surface (right half),1.542516,-0.827047
+black shell surface (right half),1.534959,-0.838579
+black shell surface (right half),1.527298,-0.850053
+black shell surface (right half),1.519533,-0.861469
+black shell surface (right half),1.511662,-0.872827
+black shell surface (right half),1.503688,-0.884125
+black shell surface (right half),1.495612,-0.895361
+black shell surface (right half),1.487431,-0.906537
+black shell surface (right half),1.479151,-0.917648
+black shell surface (right half),1.470769,-0.928697
+black shell surface (right half),1.462285,-0.939681
+black shell surface (right half),1.453703,-0.950600
+black shell surface (right half),1.445023,-0.961450
+black shell surface (right half),1.436241,-0.972234
+black shell surface (right half),1.427365,-0.982948
+black shell surface (right half),1.418391,-0.993594
+black shell surface (right half),1.409321,-1.004169
+black shell surface (right half),1.400155,-1.014674
+black shell surface (right half),1.390895,-1.025105
+black shell surface (right half),1.381543,-1.035462
+black shell surface (right half),1.372096,-1.045747
+black shell surface (right half),1.362559,-1.055954
+black shell surface (right half),1.352930,-1.066087
+black shell surface (right half),1.343212,-1.076143
+black shell surface (right half),1.333405,-1.086120
+black shell surface (right half),1.323509,-1.096020
+black shell surface (right half),1.313528,-1.105838
+black shell surface (right half),1.303458,-1.115578
+black shell surface (right half),1.293306,-1.125235
+black shell surface (right half),1.283069,-1.134809
+black shell surface (right half),1.272749,-1.144302
+black shell surface (right half),1.262347,-1.153711
+black shell surface (right half),1.251864,-1.163037
+black shell surface (right half),1.241304,-1.172274
+black shell surface (right half),1.230662,-1.181428
+black shell surface (right half),1.219946,-1.190492
+black shell surface (right half),1.209153,-1.199470
+black shell surface (right half),1.198283,-1.208361
+black shell surface (right half),1.187342,-1.217161
+black shell surface (right half),1.176328,-1.225872
+black shell surface (right half),1.165243,-1.234491
+black shell surface (right half),1.154089,-1.243020
+black shell surface (right half),1.142865,-1.251458
+black shell surface (right half),1.131575,-1.259803
+black shell surface (right half),1.120219,-1.268055
+black shell surface (right half),1.108799,-1.276213
+black shell surface (right half),1.097315,-1.284278
+black shell surface (right half),1.085771,-1.292246
+black shell surface (right half),1.074166,-1.300121
+black shell surface (right half),1.062501,-1.307900
+black shell surface (right half),1.050782,-1.315581
+black shell surface (right half),1.039003,-1.323167
+black shell surface (right half),1.027174,-1.330654
+black shell surface (right half),1.015288,-1.338045
+black shell surface (right half),1.003352,-1.345338
+black shell surface (right half),0.991366,-1.352532
+black shell surface (right half),0.979332,-1.359627
+black shell surface (right half),0.967252,-1.366624
+black shell surface (right half),0.955126,-1.373520
+black shell surface (right half),0.942955,-1.380318
+black shell surface (right half),0.930744,-1.387015
+black shell surface (right half),0.918491,-1.393612
+black shell surface (right half),0.906197,-1.400111
+black shell surface (right half),0.893869,-1.406506
+black shell surface (right half),0.881502,-1.412802
+black shell surface (right half),0.869104,-1.418996
+black shell surface (right half),0.856670,-1.425091
+black shell surface (right half),0.844206,-1.431083
+black shell surface (right half),0.831712,-1.436975
+black shell surface (right half),0.819191,-1.442766
+black shell surface (right half),0.806642,-1.448457
+black shell surface (right half),0.794068,-1.454046
+black shell surface (right half),0.781471,-1.459534
+black shell surface (right half),0.768852,-1.464920
+black shell surface (right half),0.756215,-1.470206
+black shell surface (right half),0.743556,-1.475391
+black shell surface (right half),0.730882,-1.480476
+black shell surface (right half),0.718190,-1.485460
+black shell surface (right half),0.705485,-1.490344
+black shell surface (right half),0.692765,-1.495129
+black shell surface (right half),0.680035,-1.499815
+black shell surface (right half),0.667298,-1.504399
+black shell surface (right half),0.654549,-1.508885
+black shell surface (right half),0.641794,-1.513273
+black shell surface (right half),0.629032,-1.517562
+black shell surface (right half),0.616265,-1.521754
+black shell surface (right half),0.603493,-1.525847
+black shell surface (right half),0.590722,-1.529843
+black shell surface (right half),0.577950,-1.533743
+black shell surface (right half),0.565176,-1.537547
+black shell surface (right half),0.552406,-1.541254
+black shell surface (right half),0.539637,-1.544866
+black shell surface (right half),0.526871,-1.548385
+black shell surface (right half),0.514111,-1.551807
+black shell surface (right half),0.501356,-1.555136
+black shell surface (right half),0.488606,-1.558373
+black shell surface (right half),0.475865,-1.561517
+black shell surface (right half),0.463132,-1.564568
+black shell surface (right half),0.450407,-1.567528
+black shell surface (right half),0.437691,-1.570398
+black shell surface (right half),0.424986,-1.573178
+black shell surface (right half),0.412292,-1.575868
+black shell surface (right half),0.399609,-1.578468
+black shell surface (right half),0.386940,-1.580980
+black shell surface (right half),0.374281,-1.583405
+black shell surface (right half),0.361633,-1.585743
+black shell surface (right half),0.349001,-1.587994
+black shell surface (right half),0.336382,-1.590159
+black shell surface (right half),0.323774,-1.592240
+black shell surface (right half),0.311181,-1.594236
+black shell surface (right half),0.298600,-1.596147
+black shell surface (right half),0.286035,-1.597976
+black shell surface (right half),0.273481,-1.599721
+black shell surface (right half),0.260945,-1.601385
+black shell surface (right half),0.248418,-1.602967
+black shell surface (right half),0.235903,-1.604468
+black shell surface (right half),0.223406,-1.605888
+black shell surface (right half),0.210917,-1.607229
+black shell surface (right half),0.198442,-1.608490
+black shell surface (right half),0.185977,-1.609671
+black shell surface (right half),0.173525,-1.610775
+black shell surface (right half),0.161084,-1.611800
+black shell surface (right half),0.148651,-1.612748
+black shell surface (right half),0.136230,-1.613618
+black shell surface (right half),0.123815,-1.614412
+black shell surface (right half),0.111410,-1.615128
+black shell surface (right half),0.099013,-1.615769
+black shell surface (right half),0.086620,-1.616333
+black shell surface (right half),0.074236,-1.616822
+black shell surface (right half),0.061855,-1.617236
+black shell surface (right half),0.049477,-1.617573
+black shell surface (right half),0.037107,-1.617836
+black shell surface (right half),0.024734,-1.618024
+black shell surface (right half),0.012368,-1.618136
+black shell surface (right half),0.000000,-1.618173
+black shell exterior ergosurface,0.956827,1.372561
+black shell exterior ergosurface,0.995005,1.367140
+black shell exterior ergosurface,1.032037,1.360893
+black shell exterior ergosurface,1.068176,1.353855
+black shell exterior ergosurface,1.103592,1.346050
+black shell exterior ergosurface,1.138390,1.337492
+black shell exterior ergosurface,1.172650,1.328194
+black shell exterior ergosurface,1.206421,1.318161
+black shell exterior ergosurface,1.239733,1.307406
+black shell exterior ergosurface,1.272613,1.295927
+black shell exterior ergosurface,1.305073,1.283734
+black shell exterior ergosurface,1.337120,1.270830
+black shell exterior ergosurface,1.368759,1.257220
+black shell exterior ergosurface,1.399988,1.242906
+black shell exterior ergosurface,1.430806,1.227895
+black shell exterior ergosurface,1.461204,1.212192
+black shell exterior ergosurface,1.491174,1.195803
+black shell exterior ergosurface,1.520709,1.178733
+black shell exterior ergosurface,1.549798,1.160986
+black shell exterior ergosurface,1.578426,1.142574
+black shell exterior ergosurface,1.606584,1.123501
+black shell exterior ergosurface,1.634260,1.103774
+black shell exterior ergosurface,1.661436,1.083406
+black shell exterior ergosurface,1.688104,1.062402
+black shell exterior ergosurface,1.714244,1.040773
+black shell exterior ergosurface,1.739847,1.018529
+black shell exterior ergosurface,1.764897,0.995679
+black shell exterior ergosurface,1.789380,0.972235
+black shell exterior ergosurface,1.813280,0.948210
+black shell exterior ergosurface,1.836584,0.923616
+black shell exterior ergosurface,1.859281,0.898464
+black shell exterior ergosurface,1.881351,0.872768
+black shell exterior ergosurface,1.902785,0.846544
+black shell exterior ergosurface,1.923565,0.819805
+black shell exterior ergosurface,1.943683,0.792564
+black shell exterior ergosurface,1.963125,0.764836
+black shell exterior ergosurface,1.981876,0.736639
+black shell exterior ergosurface,1.999925,0.707989
+black shell exterior ergosurface,2.017259,0.678902
+black shell exterior ergosurface,2.033868,0.649395
+black shell exterior ergosurface,2.049740,0.619484
+black shell exterior ergosurface,2.064866,0.589187
+black shell exterior ergosurface,2.079234,0.558524
+black shell exterior ergosurface,2.092835,0.527510
+black shell exterior ergosurface,2.105659,0.496169
+black shell exterior ergosurface,2.117698,0.464516
+black shell exterior ergosurface,2.128944,0.432570
+black shell exterior ergosurface,2.139387,0.400353
+black shell exterior ergosurface,2.149023,0.367887
+black shell exterior ergosurface,2.157843,0.335186
+black shell exterior ergosurface,2.165842,0.302277
+black shell exterior ergosurface,2.173016,0.269171
+black shell exterior ergosurface,2.179357,0.235900
+black shell exterior ergosurface,2.184859,0.202480
+black shell exterior ergosurface,2.189525,0.168927
+black shell exterior ergosurface,2.193344,0.135271
+black shell exterior ergosurface,2.196319,0.101527
+black shell exterior ergosurface,2.198446,0.067720
+black shell exterior ergosurface,2.199721,0.033873
+black shell exterior ergosurface,2.200147,0.000000
+black shell exterior ergosurface,2.199721,-0.033873
+black shell exterior ergosurface,2.198446,-0.067720
+black shell exterior ergosurface,2.196319,-0.101527
+black shell exterior ergosurface,2.193344,-0.135271
+black shell exterior ergosurface,2.189525,-0.168927
+black shell exterior ergosurface,2.184859,-0.202480
+black shell exterior ergosurface,2.179357,-0.235900
+black shell exterior ergosurface,2.173016,-0.269171
+black shell exterior ergosurface,2.165842,-0.302277
+black shell exterior ergosurface,2.157843,-0.335186
+black shell exterior ergosurface,2.149023,-0.367887
+black shell exterior ergosurface,2.139387,-0.400353
+black shell exterior ergosurface,2.128944,-0.432570
+black shell exterior ergosurface,2.117698,-0.464516
+black shell exterior ergosurface,2.105659,-0.496169
+black shell exterior ergosurface,2.092835,-0.527510
+black shell exterior ergosurface,2.079234,-0.558524
+black shell exterior ergosurface,2.064866,-0.589187
+black shell exterior ergosurface,2.049740,-0.619484
+black shell exterior ergosurface,2.033868,-0.649395
+black shell exterior ergosurface,2.017259,-0.678902
+black shell exterior ergosurface,1.999925,-0.707989
+black shell exterior ergosurface,1.981876,-0.736639
+black shell exterior ergosurface,1.963125,-0.764836
+black shell exterior ergosurface,1.943683,-0.792564
+black shell exterior ergosurface,1.923565,-0.819805
+black shell exterior ergosurface,1.902785,-0.846544
+black shell exterior ergosurface,1.881351,-0.872768
+black shell exterior ergosurface,1.859281,-0.898464
+black shell exterior ergosurface,1.836584,-0.923616
+black shell exterior ergosurface,1.813280,-0.948210
+black shell exterior ergosurface,1.789380,-0.972235
+black shell exterior ergosurface,1.764897,-0.995679
+black shell exterior ergosurface,1.739847,-1.018529
+black shell exterior ergosurface,1.714244,-1.040773
+black shell exterior ergosurface,1.688104,-1.062402
+black shell exterior ergosurface,1.661436,-1.083406
+black shell exterior ergosurface,1.634260,-1.103774
+black shell exterior ergosurface,1.606584,-1.123501
+black shell exterior ergosurface,1.578426,-1.142574
+black shell exterior ergosurface,1.549798,-1.160986
+black shell exterior ergosurface,1.520709,-1.178733
+black shell exterior ergosurface,1.491174,-1.195803
+black shell exterior ergosurface,1.461204,-1.212192
+black shell exterior ergosurface,1.430806,-1.227895
+black shell exterior ergosurface,1.399988,-1.242906
+black shell exterior ergosurface,1.368759,-1.257220
+black shell exterior ergosurface,1.337120,-1.270830
+black shell exterior ergosurface,1.305073,-1.283734
+black shell exterior ergosurface,1.272613,-1.295927
+black shell exterior ergosurface,1.239733,-1.307406
+black shell exterior ergosurface,1.206421,-1.318161
+black shell exterior ergosurface,1.172650,-1.328194
+black shell exterior ergosurface,1.138390,-1.337492
+black shell exterior ergosurface,1.103592,-1.346050
+black shell exterior ergosurface,1.068176,-1.353855
+black shell exterior ergosurface,1.032037,-1.360893
+black shell exterior ergosurface,0.995005,-1.367140
+black shell exterior ergosurface,0.956827,-1.372561
+Kerr horizon r_+ (left half),-0.000000,1.435890
+Kerr horizon r_+ (left half),-0.059142,1.435015
+Kerr horizon r_+ (left half),-0.118212,1.432392
+Kerr horizon r_+ (left half),-0.177137,1.428024
+Kerr horizon r_+ (left half),-0.235847,1.421916
+Kerr horizon r_+ (left half),-0.294270,1.414076
+Kerr horizon r_+ (left half),-0.352334,1.404512
+Kerr horizon r_+ (left half),-0.409969,1.393238
+Kerr horizon r_+ (left half),-0.467104,1.380266
+Kerr horizon r_+ (left half),-0.523670,1.365612
+Kerr horizon r_+ (left half),-0.579598,1.349295
+Kerr horizon r_+ (left half),-0.634821,1.331334
+Kerr horizon r_+ (left half),-0.689269,1.311751
+Kerr horizon r_+ (left half),-0.742878,1.290569
+Kerr horizon r_+ (left half),-0.795582,1.267816
+Kerr horizon r_+ (left half),-0.847316,1.243517
+Kerr horizon r_+ (left half),-0.898018,1.217704
+Kerr horizon r_+ (left half),-0.947627,1.190407
+Kerr horizon r_+ (left half),-0.996080,1.161659
+Kerr horizon r_+ (left half),-1.043320,1.131497
+Kerr horizon r_+ (left half),-1.089289,1.099955
+Kerr horizon r_+ (left half),-1.133931,1.067074
+Kerr horizon r_+ (left half),-1.177191,1.032893
+Kerr horizon r_+ (left half),-1.219017,0.997453
+Kerr horizon r_+ (left half),-1.259357,0.960798
+Kerr horizon r_+ (left half),-1.298164,0.922972
+Kerr horizon r_+ (left half),-1.335389,0.884022
+Kerr horizon r_+ (left half),-1.370987,0.843995
+Kerr horizon r_+ (left half),-1.404914,0.802939
+Kerr horizon r_+ (left half),-1.437130,0.760906
+Kerr horizon r_+ (left half),-1.467595,0.717945
+Kerr horizon r_+ (left half),-1.496272,0.674109
+Kerr horizon r_+ (left half),-1.523126,0.629453
+Kerr horizon r_+ (left half),-1.548124,0.584029
+Kerr horizon r_+ (left half),-1.571236,0.537894
+Kerr horizon r_+ (left half),-1.592434,0.491103
+Kerr horizon r_+ (left half),-1.611691,0.443714
+Kerr horizon r_+ (left half),-1.628985,0.395785
+Kerr horizon r_+ (left half),-1.644295,0.347373
+Kerr horizon r_+ (left half),-1.657601,0.298538
+Kerr horizon r_+ (left half),-1.668887,0.249340
+Kerr horizon r_+ (left half),-1.678141,0.199837
+Kerr horizon r_+ (left half),-1.685349,0.150091
+Kerr horizon r_+ (left half),-1.690505,0.100163
+Kerr horizon r_+ (left half),-1.693600,0.050112
+Kerr horizon r_+ (left half),-1.694633,0.000000
+Kerr horizon r_+ (left half),-1.693600,-0.050112
+Kerr horizon r_+ (left half),-1.690505,-0.100163
+Kerr horizon r_+ (left half),-1.685349,-0.150091
+Kerr horizon r_+ (left half),-1.678141,-0.199837
+Kerr horizon r_+ (left half),-1.668887,-0.249340
+Kerr horizon r_+ (left half),-1.657601,-0.298538
+Kerr horizon r_+ (left half),-1.644295,-0.347373
+Kerr horizon r_+ (left half),-1.628985,-0.395785
+Kerr horizon r_+ (left half),-1.611691,-0.443714
+Kerr horizon r_+ (left half),-1.592434,-0.491103
+Kerr horizon r_+ (left half),-1.571236,-0.537894
+Kerr horizon r_+ (left half),-1.548124,-0.584029
+Kerr horizon r_+ (left half),-1.523126,-0.629453
+Kerr horizon r_+ (left half),-1.496272,-0.674109
+Kerr horizon r_+ (left half),-1.467595,-0.717945
+Kerr horizon r_+ (left half),-1.437130,-0.760906
+Kerr horizon r_+ (left half),-1.404914,-0.802939
+Kerr horizon r_+ (left half),-1.370987,-0.843995
+Kerr horizon r_+ (left half),-1.335389,-0.884022
+Kerr horizon r_+ (left half),-1.298164,-0.922972
+Kerr horizon r_+ (left half),-1.259357,-0.960798
+Kerr horizon r_+ (left half),-1.219017,-0.997453
+Kerr horizon r_+ (left half),-1.177191,-1.032893
+Kerr horizon r_+ (left half),-1.133931,-1.067074
+Kerr horizon r_+ (left half),-1.089289,-1.099955
+Kerr horizon r_+ (left half),-1.043320,-1.131497
+Kerr horizon r_+ (left half),-0.996080,-1.161659
+Kerr horizon r_+ (left half),-0.947627,-1.190407
+Kerr horizon r_+ (left half),-0.898018,-1.217704
+Kerr horizon r_+ (left half),-0.847316,-1.243517
+Kerr horizon r_+ (left half),-0.795582,-1.267816
+Kerr horizon r_+ (left half),-0.742878,-1.290569
+Kerr horizon r_+ (left half),-0.689269,-1.311751
+Kerr horizon r_+ (left half),-0.634821,-1.331334
+Kerr horizon r_+ (left half),-0.579598,-1.349295
+Kerr horizon r_+ (left half),-0.523670,-1.365612
+Kerr horizon r_+ (left half),-0.467104,-1.380266
+Kerr horizon r_+ (left half),-0.409969,-1.393238
+Kerr horizon r_+ (left half),-0.352334,-1.404512
+Kerr horizon r_+ (left half),-0.294270,-1.414076
+Kerr horizon r_+ (left half),-0.235847,-1.421916
+Kerr horizon r_+ (left half),-0.177137,-1.428024
+Kerr horizon r_+ (left half),-0.118212,-1.432392
+Kerr horizon r_+ (left half),-0.059142,-1.435015
+Kerr horizon r_+ (left half),-0.000000,-1.435890
+Kerr ergosphere (left half),-0.000000,1.435890
+Kerr ergosphere (left half),-0.059175,1.436145
+Kerr ergosphere (left half),-0.118478,1.436879
+Kerr ergosphere (left half),-0.178027,1.438005
+Kerr ergosphere (left half),-0.237931,1.439384
+Kerr ergosphere (left half),-0.298278,1.440833
+Kerr ergosphere (left half),-0.359136,1.442138
+Kerr ergosphere (left half),-0.420547,1.443066
+Kerr ergosphere (left half),-0.482532,1.443371
+Kerr ergosphere (left half),-0.545086,1.442807
+Kerr ergosphere (left half),-0.608180,1.441133
+Kerr ergosphere (left half),-0.671768,1.438118
+Kerr ergosphere (left half),-0.735780,1.433546
+Kerr ergosphere (left half),-0.800134,1.427219
+Kerr ergosphere (left half),-0.864727,1.418953
+Kerr ergosphere (left half),-0.929448,1.408589
+Kerr ergosphere (left half),-0.994172,1.395981
+Kerr ergosphere (left half),-1.058763,1.381007
+Kerr ergosphere (left half),-1.123079,1.363561
+Kerr ergosphere (left half),-1.186969,1.343556
+Kerr ergosphere (left half),-1.250277,1.320923
+Kerr ergosphere (left half),-1.312843,1.295610
+Kerr ergosphere (left half),-1.374503,1.267581
+Kerr ergosphere (left half),-1.435092,1.236819
+Kerr ergosphere (left half),-1.494442,1.203319
+Kerr ergosphere (left half),-1.552385,1.167094
+Kerr ergosphere (left half),-1.608755,1.128171
+Kerr ergosphere (left half),-1.663388,1.086590
+Kerr ergosphere (left half),-1.716122,1.042407
+Kerr ergosphere (left half),-1.766797,0.995688
+Kerr ergosphere (left half),-1.815260,0.946514
+Kerr ergosphere (left half),-1.861361,0.894978
+Kerr ergosphere (left half),-1.904957,0.841182
+Kerr ergosphere (left half),-1.945911,0.785242
+Kerr ergosphere (left half),-1.984095,0.727281
+Kerr ergosphere (left half),-2.019386,0.667434
+Kerr ergosphere (left half),-2.051671,0.605843
+Kerr ergosphere (left half),-2.080847,0.542659
+Kerr ergosphere (left half),-2.106818,0.478040
+Kerr ergosphere (left half),-2.129502,0.412151
+Kerr ergosphere (left half),-2.148823,0.345163
+Kerr ergosphere (left half),-2.164718,0.277250
+Kerr ergosphere (left half),-2.177135,0.208593
+Kerr ergosphere (left half),-2.186034,0.139375
+Kerr ergosphere (left half),-2.191386,0.069782
+Kerr ergosphere (left half),-2.193171,0.000000
+Kerr ergosphere (left half),-2.191386,-0.069782
+Kerr ergosphere (left half),-2.186034,-0.139375
+Kerr ergosphere (left half),-2.177135,-0.208593
+Kerr ergosphere (left half),-2.164718,-0.277250
+Kerr ergosphere (left half),-2.148823,-0.345163
+Kerr ergosphere (left half),-2.129502,-0.412151
+Kerr ergosphere (left half),-2.106818,-0.478040
+Kerr ergosphere (left half),-2.080847,-0.542659
+Kerr ergosphere (left half),-2.051671,-0.605843
+Kerr ergosphere (left half),-2.019386,-0.667434
+Kerr ergosphere (left half),-1.984095,-0.727281
+Kerr ergosphere (left half),-1.945911,-0.785242
+Kerr ergosphere (left half),-1.904957,-0.841182
+Kerr ergosphere (left half),-1.861361,-0.894978
+Kerr ergosphere (left half),-1.815260,-0.946514
+Kerr ergosphere (left half),-1.766797,-0.995688
+Kerr ergosphere (left half),-1.716122,-1.042407
+Kerr ergosphere (left half),-1.663388,-1.086590
+Kerr ergosphere (left half),-1.608755,-1.128171
+Kerr ergosphere (left half),-1.552385,-1.167094
+Kerr ergosphere (left half),-1.494442,-1.203319
+Kerr ergosphere (left half),-1.435092,-1.236819
+Kerr ergosphere (left half),-1.374503,-1.267581
+Kerr ergosphere (left half),-1.312843,-1.295610
+Kerr ergosphere (left half),-1.250277,-1.320923
+Kerr ergosphere (left half),-1.186969,-1.343556
+Kerr ergosphere (left half),-1.123079,-1.363561
+Kerr ergosphere (left half),-1.058763,-1.381007
+Kerr ergosphere (left half),-0.994172,-1.395981
+Kerr ergosphere (left half),-0.929448,-1.408589
+Kerr ergosphere (left half),-0.864727,-1.418953
+Kerr ergosphere (left half),-0.800134,-1.427219
+Kerr ergosphere (left half),-0.735780,-1.433546
+Kerr ergosphere (left half),-0.671768,-1.438118
+Kerr ergosphere (left half),-0.608180,-1.441133
+Kerr ergosphere (left half),-0.545086,-1.442807
+Kerr ergosphere (left half),-0.482532,-1.443371
+Kerr ergosphere (left half),-0.420547,-1.443066
+Kerr ergosphere (left half),-0.359136,-1.442138
+Kerr ergosphere (left half),-0.298278,-1.440833
+Kerr ergosphere (left half),-0.237931,-1.439384
+Kerr ergosphere (left half),-0.178027,-1.438005
+Kerr ergosphere (left half),-0.118478,-1.436879
+Kerr ergosphere (left half),-0.059175,-1.436145
+Kerr ergosphere (left half),-0.000000,-1.435890

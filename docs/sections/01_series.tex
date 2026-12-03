@@ -1,0 +1,153 @@
+\section{The solution as a series in the spin}\label{sec:series}
+
+The series solver expands the whole problem about the static shell in a parameter $q$, which equals the spin $\chi$ at
+first order. It works in two steps: the vacuum exterior is solved exactly, once, with every multipole moment kept as a
+symbol, and the junction with the conditions of thermal equilibrium then fixes these symbols numerically, in
+30--50-digit arithmetic. The equations are those of App.~A of the \EMP{} (``The series solver''). The code is in
+\code{perturbative/} and \code{tidal_ads/num_mp_thermal.py}, and it shares nothing with the solver of
+Sec.~\ref{sec:nonlinear}.
+Figure~\ref{fig:ser-flow} shows the two steps.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[stage] (a) {order $q^n$ of the Ernst equation:\\linear, source from lower orders};
+  \node[stage,right=of a] (b) {one radial equation per $P_l(y)$, $l\le n$,\\solved by exact row reduction};
+  \node[stage,right=of b] (c) {drop the growing solution;\\keep the decaying amplitude\\as a symbol (free moment)};
+  \node[file,below=of c] (f) {ernst\_N14.pkl};
+  \draw[flow] (a) -- (b); \draw[flow] (b) -- (c); \draw[flow] (c) -- (f);
+  \draw[flow] (c.north) -- ++(0,4mm) -| node[lab,pos=0.25,above] {$n\to n+1$, up to $N$} (a.north);
+  \node[lab,left=1mm of a,anchor=east] {exact,\\rationals};
+  \node[stage,below=13mm of a] (d) {order $q^n$ of the conditions on the shell:\\polynomials in $y$, linear in the\\unknown coefficients of that order};
+  \node[stage,right=of d] (e) {solve for shape, gluing constants,\\tides $T$, $W$ and the free moments};
+  \node[file,right=of e] (g) {nummp\_N14\_thermal\_*.pkl\\[1pt]{\rmfamily then radii and multipoles,}\\{\rmfamily re-expanded in $\chi$}};
+  \draw[flow] (f) -| ([xshift=10mm]d.north);
+  \draw[flow] (d) -- (e); \draw[flow] (e) -- (g);
+  \draw[flow] (e.south) -- ++(0,-4mm) -| node[lab,pos=0.25,below] {$n\to n+1$} (d.south);
+  \node[lab,left=1mm of d,anchor=east] {30--50\\digits};
+\end{tikzpicture}
+\caption{The series solver. Top: the exterior is solved once, exactly, with the multipole moments left free. Bottom:
+the junction conditions and the conditions of equilibrium fix them order by order.}\label{fig:ser-flow}
+\end{figure}
+
+\subsection{The exact exterior}\label{sec:ser-exterior}
+
+\paragraph{What is solved.} The exterior is described by $\xi(x,y)=(1-\mathcal E)/(1+\mathcal E)$, with $\mathcal E$ the
+Ernst potential, in prolate coordinates $(x,y)$ of unit focal length. We expand
+$\xi=1/x+\sum_{n=1}^{N}q^n\,(u_n+iv_n)$ about Schwarzschild, for which the static shell is at $x=5/4$. The even orders are
+real and even in $y$ ($v_n=0$), and the odd orders are imaginary and odd in $y$ ($u_n=0$). At order $q^n$ the Ernst
+equation is a linear equation for $u_n$ or $v_n$ with a source built from the lower orders, and it separates into one
+radial equation for each Legendre polynomial $P_l(y)$ with $l\le n$.
+
+\paragraph{How.} All arithmetic is exact, in the field of rational functions of $x$, $y$,
+$Q\equiv\operatorname{artanh}(1/x)$ and the symbols of the free moments, over the rationals. For each $l$ the radial
+solution is a polynomial in $x$, $1/x$ and $Q$, whose coefficients we find by exact row reduction. Asymptotic flatness
+removes the growing homogeneous solution, and the amplitude of the decaying one stays as a symbol: \code{mq{n}_{l}} for
+even $n$ and even $l\le n$ (mass type) and \code{jc{n}_{l}} for odd $n$ and odd $l\le n$ (current type). Two conventions
+fix the expansion parameter: \code{jc1_1}$\,=-1$, so that $v_1=-y/x^2$ defines $q$, and \code{jc{n}_1}$\,=0$ for $n\ge3$,
+which the junction imposes as one extra equation per stage. The monopoles \code{mq{n}_0} are unknowns of the junction, so
+the mass $M(q)$ is an output, and all results are re-expanded in $\chi=J/M^2$ at the end. To avoid the cost of cancelling common factors, every intermediate
+quantity is stored as a numerator over $x^p(x^2-1)^s$. The exteriors to $q^8$, $q^{10}$, $q^{12}$ and $q^{14}$ are stored as
+\code{perturbative/results/ernst_N{N}.pkl}; the last takes about three hours to recompute, and the junction can be
+rerun without it.
+
+\paragraph{Checks.} With all symbols set to zero the stored exteriors equal the Kerr series exactly at every order
+(\code{results/kerr_limit_check.txt}). \code{decay_test.py} tests the decay at infinity exactly, coefficient by
+coefficient in $1/x$, and \code{ernst_residual_orders.py} substitutes the series with the junction's values back into the
+Ernst equation at random points.
+
+\begin{codemap}
+order loop, source, Legendre projection & \code{perturbative/ernst2.py}: \code{Ernst.run}, \code{ernst_coeff}, \code{legendre_project} \\
+radial solve by exact row reduction; decay & \code{Ernst.solve_l}, \code{Ernst.decaying} \\
+exterior to $q^N$, cached in the working directory & \code{general.py}: \code{exterior_fw(N)} $\to$ \code{ernst_N{N}.pkl}; driver \code{run_order.py} \\
+\end{codemap}
+
+\subsection{The junction with the tides of the AdS interior}\label{sec:ser-junction}
+
+\paragraph{What is solved.} On the shell every unknown is, at each order, a polynomial in $y$ of known parity and degree
+(App.~A of the \EMP): the shape $X(y)$ (coefficients \code{xs}), the radius and the polar cosine of the shell in the
+AdS interior (\code{rA}, \code{dA}) and in the reference (\code{rF}, \code{dF}), the constants $\tilde A$, $\Omega$ and
+$B$ of the two gluings (\code{AA}, \code{OmA}, \code{AF}, \code{OmF}), the amplitudes of the regular harmonics of the
+reference (\code{c}, mass type; \code{w}, current type), and the free moments of the exterior. The solver
+\code{perturbative/num_mp.py} imposes nine conditions at each latitude: the four components of the induced metric
+against the conformal boundary of the AdS interior, the same four against the reference, and
+$K_{\rm out}=K_{\rm ref}$. \code{tidal_ads/num_mp_thermal.py} subclasses it and adds the two tides in the boundary metric
+of the AdS interior, $-\tilde A^2R^2e^{2T}dt^2$ and $d\phi+(\Omega+W)\,dt$, with
+\begin{equation}
+  T(y)=\sum_{m\ge1}q^{2m}\sum_{n=1}^{m}\texttt{tT}_{2m,n}\,y^{2n},\qquad
+  W(y)=\sum_{m\ge0}q^{2m+1}\sum_{n=1}^{m+1}\texttt{tW}_{2m+1,n}\,y^{2n},
+\end{equation}
+and two conditions on the matter. From the full $K_{ab}$ on both sides it forms the stress of the matter, takes the
+timelike eigenvalue $\varepsilon$ and eigenvector of its $(t,\phi)$ block, which give the angular velocity
+$\Omega_{\rm m}(y)$ and the redshift factor $N_{\rm m}(y)$ of the rest frame, and requires
+\begin{equation}
+  \varepsilon^{1/3}N_{\rm m}=\sum_{m\ge0}q^{2m}\,\texttt{CT}_{2m}\quad\text{(Tolman's law)},\qquad
+  \Omega_{\rm m}=\sum_{m\ge0}q^{2m+1}\,\texttt{OL}_{2m+1}\quad\text{(rigid rotation)},
+\end{equation}
+with unknown constants on the right. The fourth argument of the script selects the mode: \code{thermal} (both tides and
+both conditions, the rotating black shell), \code{pure} ($T=W=0$ and no condition on the matter, the shell with a
+pure-AdS interior) and \code{tolman} ($T$ and Tolman's law only).
+
+\paragraph{How.} A function on the shell is stored by its values at $D$ Gauss--Legendre nodes in $y$, as a truncated
+double series in $q$ and $\delta x=x-5/4$ whose coefficients are linear in the unknowns of the current stage. The
+exterior is expanded in this form and evaluated at $\delta x=X(y)-5/4=O(q^2)$; the frame dragging and the conformal
+factor follow by integration in $y$ from the axis. The reference is solved order by order as a polynomial in
+$\tilde\rho^{\,2}$ and $\tilde z$. Stage $m$ collects the orders $q^{2m}$ and $q^{2m+1}$, which are linear in their new
+unknowns ($11m+12$ of them for $1\le m<N/2$), and imposes the eleven conditions at the nodes with $|y|\le0.8$; the nodes
+near the poles are left out to keep the system well conditioned. The overdetermined system is solved by a
+singular-value decomposition with the mpmath library, in which singular values below $10^{6-{\rm dps}}$ of the largest
+are discarded and counted as a loss of rank.
+
+\paragraph{Stored results and checks.} We ran $(N,D,{\rm dps})=(8,20,30)$, $(10,20,30)$, $(12,30,40)$ and $(14,40,50)$;
+the files are \code{tidal_ads/results/nummp_N{N}_thermal_D{D}_p{dps}.pkl} (all unknowns, as decimal strings) with the logs
+\code{run_N{N}_thermal.txt}. Each stage is a test of the formulation, because it has many more equations than unknowns
+(265 against at most 78 at $N=14$). In every stored run every stage has full rank and a residual at the working precision
+(at most $2\times10^{-48}$ at $N=14$). The anisotropy $p_y-p_\phi$, which enters no equation, vanishes at every order and
+node (at most $7\times10^{-42}$ of $\varepsilon$ at $q^{14}$), and the coefficients that two orders share agree to
+$10^{-21}$ or better. In the mode \code{tolman} the matter is anisotropic from $q^4$ and rotates differentially from
+$q^3$, with coefficients of order $0.1$ (\code{run_N10_tolman.txt}), and in the mode \code{pure} it is anisotropic from
+$q^2$ (\code{run_N10_pure.txt}).
+
+The script reads \code{ernst_N{N}.pkl} from the working directory, so it is run inside \code{tidal_ads/results/}, where
+the stored exteriors are linked. The run time grows from 39~s at $N=8$ to 76~min at $N=14$.
+
+\begin{codemap}
+grid, series arithmetic with a linear layer & \code{perturbative/num_mp.py}: \code{GridMP}, \code{TSmp}, \code{LFmp} \\
+exterior on the shell & \code{num_mp.py}: \code{ExteriorSym}, \code{SystemMP.build_exterior} \\
+reference with its harmonics & \code{num_junction.py}: \code{TidalMP} \\
+formulas for $h_{ab}$ and $K_{ab}$ on both sides & \code{blackshell.py}: \code{exterior_formulas}; \code{tidal.py}: \code{interior_weyl_formulas} \\
+tides, stress of the matter, rest frame & \code{tidal_ads/num_mp_thermal.py}: \code{ThermalSystem.tides}, \code{matter}, \code{rest_frame} \\
+stage system; solve, rank, residual; summary & \code{ThermalSystem.system}; \code{SystemMP.stage}; \code{summary} \\
+\end{codemap}
+
+\subsection{Radii, multipole moments and the closed form at second order}\label{sec:ser-observables}
+
+\code{perturbative/areal.py N} gives the areal, equatorial and meridional radii of the shell in units of $M$ as series in
+$\chi^2$, and the spin at which the ergoregion reaches the equator of the shell ($\chi=0.585$ at $N=14$).
+\code{perturbative/multipoles.py N} expands $\xi$ on the axis in powers of $1/x$ and converts the coefficients to
+Geroch--Hansen moments with the relations of Fodor, Hoenselaers and Perj\'es (\code{fhp.py}), as ratios to the moments of
+Kerr with the same $M$ and $J$; for the quadrupole,
+$M_2/M_2^\Kerr=1.166041-0.321010\,\chi^2+0.311892\,\chi^4-\dots$. Both scripts read \code{nummp_N{N}.pkl} and
+\code{ernst_N{N}.pkl} from the working directory, so they are run inside the folders of their stored outputs, where both files are linked under
+these names: \code{tidal_ads/results/areal_thermal/} and \code{mp_thermal/}. The series
+of the moment ratios alternate in sign, and for the figures they are summed by the near-diagonal
+Pad\'e approximant in $\chi^2$, kept only where three neighbouring approximants agree with it to $0.5\%$
+(\code{series_curve} in \code{tidal_ads/figures/fig_multipoles_paper.py}), while the radii are summed directly. The
+truncation error at finite spin is measured against the nonlinear solver in Sec.~\ref{sec:nl-checks}.
+
+The closed form of App.~C of the \EMP{} tests the second order. With $\tau$ the amplitude of the tide,
+$T=\tau P_2$, the stored coefficients at $N=14$ satisfy \code{tT2_1}$\,=3\tau/2$ and \code{c2_2}$\,=2u_2$, and the leading
+quadrupole ratio equals $1+8\gamma/5$, each to $10^{-49}$, with $\tau$, $u_2$ and $\gamma$ the closed-form values of
+App.~C. The first-order rotation of the matter is \code{OL1}$\,=-160/729$ to the same precision (the sign is the
+orientation of the solver). No script prints this comparison. The part of the closed
+form without a tide is derived by computer algebra in \code{stress/analytic/junction2.py}, on the Hartle--Thorne
+exterior of \code{ht.py} (output \code{stress/results/analytic_O2.txt}, with $M_2/M_2^\Kerr=0.7725$ at $\tau=0$), and
+\code{tolman_coeffs.py} gives the violation of Tolman's law and the anisotropy at $\tau=0$. The response of orbits and of
+the critical curve to a quadrupole that differs from Kerr's, the last part of App.~C, is in \code{tidal_ads/analytic/}
+(\code{quadrupole_response.py}, \code{quadrupole_ring.py}, \code{quadrupole_ring3d.py}).
+
+\begin{codemap}
+radii, ergoregion onset & \code{perturbative/areal.py} $\to$ \code{areal_N{N}.pkl}, \code{.txt} \\
+axis coefficients, moments, ratios to Kerr & \code{multipoles.py}, \code{fhp.py} $\to$ \code{multipoles_N{N}.pkl}, \code{.txt} \\
+second order in closed form, $\tau=0$ & \code{stress/analytic/ht.py}, \code{junction2.py}, \code{tolman_coeffs.py} \\
+\end{codemap}

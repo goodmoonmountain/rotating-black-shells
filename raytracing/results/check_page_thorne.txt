@@ -1,0 +1,5 @@
+a = 0.0  : r_ISCO = 6.000000; F_num/F_PT - 1: max 8.9e-07 on r/r_ISCO = 1.2-20 (2313 grid points), 3.0e-06 on 1.01-1000; L_inf/(Mdot (1 - E_in)) - 1 = -2.6e-04 (L_inf/Mdot - (1 - E_in) = -1.5e-05: flux beyond 1e5 M); 1 - E_in = 0.05719096 (BPT 0.05719096)
+a = 0.5  : r_ISCO = 4.233003; F_num/F_PT - 1: max 9.6e-07 on r/r_ISCO = 1.2-20 (2260 grid points), 3.3e-06 on 1.01-1000; L_inf/(Mdot (1 - E_in)) - 1 = -1.8e-04 (L_inf/Mdot - (1 - E_in) = -1.5e-05: flux beyond 1e5 M); 1 - E_in = 0.08211799 (BPT 0.08211799)
+a = 0.9  : r_ISCO = 2.320883; F_num/F_PT - 1: max 1.1e-06 on r/r_ISCO = 1.2-20 (2175 grid points), 4.3e-06 on 1.01-1000; L_inf/(Mdot (1 - E_in)) - 1 = -9.5e-05 (L_inf/Mdot - (1 - E_in) = -1.5e-05: flux beyond 1e5 M); 1 - E_in = 0.15575299 (BPT 0.15575299)
+a = 0.998: r_ISCO = 1.236971; F_num/F_PT - 1: max 1.4e-06 on r/r_ISCO = 1.2-20 (2092 grid points), 9.2e-06 on 1.01-1000; L_inf/(Mdot (1 - E_in)) - 1 = -4.6e-05 (L_inf/Mdot - (1 - E_in) = -1.5e-05: flux beyond 1e5 M); 1 - E_in = 0.32099417 (BPT 0.32099417)
+max |F_num/F_PT - 1| over all spins, r/r_ISCO = 1.2-20: 1.4e-06

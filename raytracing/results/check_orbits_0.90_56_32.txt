@@ -1,0 +1,13 @@
+family 56x32 chi = 0.9000: surface at r_BL = 1.4915 M (M = 1.9885 in solver units)
+
+r = 1.52 M (x = 1.148004): E = 0.724384, L = 1.687670 M, M Omega = 0.359988; V(x0) = -1.000000000000 (-1 expected), V'(x0) = 4.9e-14; predicted stable, |kappa_t| M = 0.075822
+   control (no kick): max |x - x0|/x0 = 6.4e-13 over 28369 M, H(0) = -0.500000000000, y stays 4.3e-17
+   kick 1e-05: stays within |x - x0|/x0 <= 4.1e-06 over 28369 M (342 radial oscillations); measured kappa_t M = 0.075819 vs predicted 0.075822 (rel. diff 3.7e-05)
+
+r = 1.95 M (x = 1.953796): E = 0.815268, L = 1.953988 M, M Omega = 0.273664; V(x0) = -1.000000000000 (-1 expected), V'(x0) = 6.3e-16; predicted stable, |kappa_t| M = 0.030606
+   control (no kick): max |x - x0|/x0 = 3.3e-12 over 29272 M, H(0) = -0.500000000000, y stays 1.2e-15
+   kick 1e-05: stays within |x - x0|/x0 <= 3.9e-05 over 29272 M (143 radial oscillations); measured kappa_t M = 0.030600 vs predicted 0.030606 (rel. diff 1.8e-04)
+
+real	0m21.860s
+user	0m27.036s
+sys	0m2.523s

@@ -1,0 +1,70 @@
+\noindent This document describes the code in this repository: what each part computes, by which numerical method, and
+which file implements which step. It accompanies two papers, which we call the \EMP{} (``A rotating black-hole mimicker
+at all spins: the black shell, its thermodynamics and its electromagnetic observables'') and the \GWP{} (the companion
+paper on gravitational-wave and pulsar tests). The physics, the derivations and the results are in the papers; we do not
+repeat them here and refer to the sections and appendices of the \EMP{} for the equations. \code{README.md} lists the
+commands that reproduce every stored result and every figure, with their run times.
+
+\section{Overview}\label{sec:overview}
+
+A black shell is a thin shell, a brane carrying traceless matter, between an anti-de Sitter (AdS) interior and a vacuum
+exterior. The rotating black shell of the \EMP{} has its matter in thermal equilibrium, which requires a tidally
+deformed AdS interior. The calculation has the following stages, each in its own folder.
+
+\begin{enumerate}
+  \item \emph{The solution.} The exterior is a stationary, axisymmetric vacuum spacetime with all multipole moments
+    free. The junction conditions at the shell, with the conditions of thermal equilibrium (Tolman's law and rigid
+    rotation of the matter), fix it for a given mass $M$ and spin $\chi=J/M^2$. We solve this problem twice: as a series
+    in the spin to $\chi^{14}$ (Sec.~\ref{sec:series}) and as a nonlinear elliptic problem with a free boundary, from
+    $\chi=0.02$ to $0.999$ (Sec.~\ref{sec:nonlinear}). The two agree where the series converges.
+  \item \emph{Thermodynamics.} The entropy of the matter at fixed $M$ and $J$ is computed for shells that are not in
+    equilibrium, which shows that the equilibrium shell is a local maximum (Sec.~\ref{sec:entropy}).
+  \item \emph{The AdS interior.} Only the conformal boundary of the interior enters the junction. We solve the vacuum
+    Einstein equations with negative cosmological constant inside the shell to show that a regular interior with this
+    boundary exists (Sec.~\ref{sec:interior}).
+  \item \emph{Electromagnetic observables.} A ray tracer for stationary axisymmetric metrics gives light rings, images,
+    the photon ring, the light curve of a plunging hot spot and the spectra of thin accretion disks, for the shell and
+    for Kerr; Kerr models are then fitted to the shell's spectra (Sec.~\ref{sec:raytracing}).
+  \item \emph{X-ray data.} The disk spectra are turned into XSPEC table models and fitted to public observations of
+    three X-ray binaries (Sec.~\ref{sec:xray}).
+  \item \emph{Gravitational waves and pulsar timing} (the \GWP; to be added, Sec.~\ref{sec:gw}).
+\end{enumerate}
+
+Figure~\ref{fig:pipeline} shows how the stages are connected.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  \node[stage] (ext) {exact exterior, order by order in $q$\\\texttt{perturbative/}};
+  \node[stage,right=of ext] (ser) {junction + equilibrium, 30--50 digits\\\texttt{tidal\_ads/num\_mp\_thermal.py}};
+  \node[file,right=of ser] (serf) {nummp\_N14\_thermal\_*.pkl\\series to $\chi^{14}$};
+  \node[stage,below=11mm of ext] (nl) {nonlinear solver, Newton + continuation\\\texttt{nonperturbative/}, \texttt{tidal\_ads/nonpert/}};
+  \node[file,right=of nl] (rows) {thermal\_combined\_fine.pkl\\rows, $\chi=0.02\ldots0.999$};
+  \draw[flow] (ext) -- (ser); \draw[flow] (ser) -- (serf); \draw[flow] (nl) -- (rows);
+  \draw[check] (serf.south) |- node[lab,pos=0.25,left] {agree where the\\series converges} (rows.east);
+  \node[stage,below=11mm of nl,xshift=-6mm] (ent) {entropy at fixed $M$, $J$\\\texttt{maxent/}};
+  \node[stage,right=of ent] (int) {AdS interior\\\texttt{bubble/}};
+  \node[stage,right=of int] (rt) {ray tracing: light rings, images,\\photon ring, plunge, disk images\\\texttt{raytracing/}, \texttt{tidal\_ads/raytracing/}};
+  \node[stage,below=7mm of rt] (fit) {Kerr fits to the shell's spectra\\\texttt{raytracing/fit\_disk*.py}};
+  \node[stage,left=of fit] (xs) {XSPEC tables and fits to data\\\texttt{xspec/}, \texttt{tidal\_ads/xspec/}};
+  \coordinate (bus) at ($(rows.south)+(0,-4.5mm)$);
+  \draw[semithick] (rows.south) -- (bus);
+  \draw[flow] (bus) -| (ent.north); \draw[flow] (bus) -| node[lab,pos=0.75,right] {tides $T$, $W$} (int.north);
+  \draw[flow] (bus) -| node[lab,pos=0.75,right] {exterior metric} (rt.north);
+  \draw[flow] (rt) -- (fit); \draw[flow] (rt.south west) -- (xs.north east); \draw[flow] (fit) -- (xs);
+\end{tikzpicture}
+\caption{The stages of the calculation and what passes between them. Blue boxes are computations, with the folder
+that holds the code; grey boxes are stored results. The two solvers are independent and are compared with each other.
+Every later stage starts from the rows of the nonlinear solver.}\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Names and conventions.} Units are $G=c=1$, and the solvers set $M=1$. The spin of the shell is $\chi=J/M^2$
+and $a_*$ is the spin of a Kerr black hole; in X-ray fits $\gof$ is the goodness of fit and never the spin. The
+folder names are those of our working repository: \code{tidal_ads/} holds the rotating black shell of the \EMP{}
+(``tidally deformed AdS interior''), and file names containing \code{thermal} refer to it. Names containing \code{pure}
+refer to the shell with a pure-AdS interior, the subject of App.~G of the \EMP, which the solvers reproduce when the
+tides are switched off. A grid written $N_s\times N_y\times N_u$ has $N_s$ radial and $N_y$ angular nodes in the
+exterior and $N_u$ radial nodes in the interior reference solution; $K$ is the number of tide modes. The nonlinear
+solver stores one \emph{row} per spin: the converged unknowns with the derived quantities (multipoles, radii, lapse on
+the shell). Results are stored next to the code, in the \code{results/} folder of each directory, as text tables for
+reading and as \code{.pkl}/\code{.npz} files for the scripts.

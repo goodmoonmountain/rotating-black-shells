@@ -1,0 +1,32 @@
+thermal row chi 0.020000 from family_thermal_56_32_25.pkl, grid 56x32x25, K 8 (16 tide modes), N_eq 0.3333, beta 0.9700
+junction residual of the repacked row 6.9e-11, after Newton 5.8e-11  (5 s incl. compile)
+s 5.230706891344  s_gas/s 1.00000000  anisotropy 2.9e-11  tolman spread 1.1e-11  rigidity spread 6.1e-12
+first variation |grad s|/s = 9.65e-07 (all 16 modes; largest component 9.19e-07); in the 4 lowest T and W modes max 9.24e-09  (6 s per gradient)
+gradient components / s (T modes, then W modes):
+  T: +5.0e-10 +1.3e-09 +3.3e-09 +9.2e-09 +2.8e-08 +8.6e-08 +2.8e-07 +9.2e-07
+  W: +1.6e-12 -4.2e-11 -6.7e-11 -1.9e-10 -6.6e-10 -2.2e-09 -7.3e-09 -2.5e-08
+  thermal tides T: +2.5e-04 -2.0e-08 -3.6e-09 -1.0e-09 -2.9e-10 -7.9e-11 -2.2e-11 -6.5e-12
+  column 1/16   T2 done (24 s)
+  column 2/16   T4 done (27 s)
+  column 3/16   T6 done (30 s)
+  column 4/16   T8 done (32 s)
+  column 5/16  T10 done (35 s)
+  column 6/16  T12 done (37 s)
+  column 7/16  T14 done (40 s)
+  column 8/16  T16 done (43 s)
+  column 9/16   W1 done (45 s)
+  column 10/16   W2 done (47 s)
+  column 11/16   W3 done (50 s)
+  column 12/16   W4 done (53 s)
+  column 13/16   W5 done (55 s)
+  column 14/16   W6 done (58 s)
+  column 15/16   W7 done (60 s)
+  column 16/16   W8 done (62 s)
+Hessian of s/s in 16 modes (asymmetry 1.2e-05); eigenvalues, least negative first:
+  [ -0.0928  -0.2658  -0.4172  -0.5577  -0.6927  -0.8241  -0.944   -1.0212  -2.1146  -5.7439 -11.0054 -17.9021 -26.7267
+ -38.0802 -52.9291 -73.6968]
+strict local maximum in these modes: True;  softest direction: T2 +1.00, W1 -0.00, T4 +0.00, T10 -0.00
+restricted m' =  4: largest eigenvalue -0.09277
+restricted m' =  6: largest eigenvalue -0.09277
+restricted m' =  8: largest eigenvalue -0.09277
+done (62 s)

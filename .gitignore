@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build files (docs/methods.pdf is kept)
+docs/*.aux
+docs/*.bbl
+docs/*.blg
+docs/*.fdb_latexmk
+docs/*.fls
+docs/*.out
+docs/*.toc
+docs/*.log
+docs/*.synctex.gz
+# the data archive, when unpacked on top of the repository
+tidal_ads/results/disk/kerr_a*.pkl
+tidal_ads/results/disk/shell_*.pkl
+tidal_ads/results/disk_fig15/kerr_a*.pkl
+tidal_ads/results/disk_fig15/shell_*.pkl
+raytracing/results/disk/kerr_a*.pkl
+raytracing/results/disk/shell_*.pkl
+tidal_ads/results/plunge/*.npz
+# written when the figures are redrawn (copied into tidal_ads/figures/electromagnetic/)
+tidal_ads/figures/spectra_thermal.*
+tidal_ads/figures/spectra_thermal_data.*
+tidal_ads/figures/fine/*_thermal*.pdf
+tidal_ads/figures/fine/*_thermal*.png

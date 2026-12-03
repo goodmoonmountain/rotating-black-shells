@@ -1,0 +1,53 @@
+checks/check_kerr_rcam.py --rcam 1000 (check_kerr.py with the camera at 1000 M; one block per case, from results/logs/check_kerr_rcam1000_*.log; runs 16 Nov 2026)
+
+=== Kerr a = 0.45, inclination 17.0 deg, camera at r = 1000.0 M ===
+[1] 1024 random rays (3.2 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 2.6e-10, absorbed 9.2e-07
+[2] critical curve, 14 points: max |rho_c - analytic| = 7.12e-11 M
+[3] bands at 36 angles: tracer 72 s (12090 rays incl. the checks), analytic 64 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 3.5e-10 M, range [2.3264, 3.1795]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 3.3e-10 M, range [4.6816, 5.1839]
+    n=1 outer: defined 36/36 (analytic 36), max |diff| = 4.6e-10 M, range [5.7060, 6.6600]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 1.9e-10 M, range [4.8521, 5.3880]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 3.2e-10 M, range [4.8967, 5.4338]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 4.4e-08 M
+
+=== Kerr a = 0.45, inclination 60.0 deg, camera at r = 1000.0 M ===
+[1] 1024 random rays (4.2 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 3.0e-10, absorbed 1.7e-06
+[2] critical curve, 49 points: max |rho_c - analytic| = 3.18e-10 M
+[3] bands at 36 angles: tracer 53 s (13223 rays incl. the checks), analytic 48 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 3.5e-10 M, range [1.0144, 4.1227]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 2.3e-10 M, range [4.1693, 5.7142]
+    n=1 outer: defined 27/36 (analytic 27), max |diff| = 2.3e-10 M, range [4.8615, 8.8704]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 1.1e-10 M, range [4.3295, 5.9091]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 4.5e-10 M, range [4.3693, 5.9536]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 1.7e-08 M
+
+=== Kerr a = 0.94, inclination 17.0 deg, camera at r = 1000.0 M ===
+[1] 1024 random rays (2.3 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 2.9e-10, absorbed 5.4e-06
+[2] critical curve, 16 points: max |rho_c - analytic| = 2.25e-10 M
+[3] bands at 36 angles: tracer 50 s (12236 rays incl. the checks), analytic 48 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 0.0e+00 M, range [1.9705, 2.7206]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 2.6e-10 M, range [3.9300, 5.0929]
+    n=1 outer: defined 36/36 (analytic 36), max |diff| = 2.8e-10 M, range [5.3277, 6.7458]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 1.6e-10 M, range [4.1921, 5.4706]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 3.8e-10 M, range [4.2984, 5.5496]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 8.2e-08 M
+
+=== Kerr a = 0.94, inclination 80.0 deg, camera at r = 1000.0 M ===
+[1] 1024 random rays (3.0 s): undetermined 0, fate mismatches 0, crossing-count mismatches 0; max |H|: escaping 2.1e-10, absorbed 2.7e-05
+[2] critical curve, 66 points: max |rho_c - analytic| = 2.22e-10 M
+[3] bands at 36 angles: tracer 78 s (13686 rays incl. the checks), analytic 56 s
+    n=0 inner: defined 36/36 (analytic 36), max |diff| = 0.0e+00 M, range [0.2981, 4.6224]
+    n=0 outer: defined 0/36 (analytic 0), -, range [nan, nan]
+    n=1 inner: defined 36/36 (analytic 36), max |diff| = 1.7e-10 M, range [2.5901, 6.6009]
+    n=1 outer: defined 20/36 (analytic 20), max |diff| = 3.3e-10 M, range [3.1805, 7.7779]
+    n=2 inner: defined 36/36 (analytic 36), max |diff| = 1.7e-10 M, range [2.6655, 6.8414]
+    n=2 outer: defined 36/36 (analytic 36), max |diff| = 2.2e-10 M, range [2.7167, 6.9076]
+    rho_c: max |diff| = 3.5e-10 M
+[4] n=1 inner edge with rtol 1e-8 vs 1e-10: max |diff| = 4.1e-08 M

@@ -1,0 +1,17 @@
+family 56x32 chi = 0.8500: surface at r_BL = 1.6090 M (M = 1.6489 in solver units)
+
+r = 1.64 M (x = 1.165826): E = 0.865058, L = 2.208464 M, M Omega = 0.334208; V(x0) = -1.000000000000 (-1 expected), V'(x0) = -3.7e-14; predicted stable, |kappa_t| M = 0.040313
+   control (no kick): max |x - x0|/x0 = 3.2e-12 over 49100 M, H(0) = -0.500000000000, y stays 7.4e-15
+   kick 1e-05: stays within |x - x0|/x0 <= 8.4e-06 over 49100 M (315 radial oscillations); measured kappa_t M = 0.040312 vs predicted 0.040313 (rel. diff 2.8e-05)
+
+r = 1.95 M (x = 1.642934): E = 0.851302, L = 2.159521 M, M Omega = 0.276164; V(x0) = -1.000000000000 (-1 expected), V'(x0) = 3.4e-15; predicted unstable, |kappa_t| M = 0.037217
+   control (no kick): max |x - x0|/x0 = 5.0e-02 over 762 M, H(0) = -0.500000000000, y stays 5.6e-15
+   kick 1e-10: left the orbit (outward) after 530 M; measured e-folding rate M = 0.037230 vs predicted 0.037217 (rel. diff 3.4e-04)
+
+r = 2.6 M (x = 2.684324): E = 0.851630, L = 2.167196 M, M Omega = 0.196843; V(x0) = -1.000000000000 (-1 expected), V'(x0) = 8.9e-16; predicted stable, |kappa_t| M = 0.043959
+   control (no kick): max |x - x0|/x0 = 1.5e-13 over 13452 M, H(0) = -0.500000000000, y stays 2.6e-15
+   kick 1e-05: stays within |x - x0|/x0 <= 3.4e-05 over 13452 M (94 radial oscillations); measured kappa_t M = 0.043955 vs predicted 0.043959 (rel. diff 7.8e-05)
+
+real	0m18.090s
+user	0m23.955s
+sys	0m2.338s

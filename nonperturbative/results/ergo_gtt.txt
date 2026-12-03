@@ -1,0 +1,16 @@
+chi=0.5800: Omega/At = 0.924314  max|gtt_ext - gtt_A| = 7.6e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 8.3e-16  max|N - At R| = 1.1e-16;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+chi=0.5900: Omega/At = 0.952590  max|gtt_ext - gtt_A| = 6.7e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 8.6e-16  max|N - At R| = 5.6e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+chi=0.6000: Omega/At = 0.981922  max|gtt_ext - gtt_A| = 6.9e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 8.8e-16  max|N - At R| = 5.6e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+chi=0.6100: Omega/At = 1.012388  max|gtt_ext - gtt_A| = 6.5e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 8.3e-16  max|N - At R| = 1.1e-16;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+      ergo edge: Y_A from sign change of g_tt = 0.15437;  sqrt(1-(At/Omega)^2) = 0.15596
+chi=0.6200: Omega/At = 1.044072  max|gtt_ext - gtt_A| = 8.0e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 1.1e-15  max|N - At R| = 5.6e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+      ergo edge: Y_A from sign change of g_tt = 0.28665;  sqrt(1-(At/Omega)^2) = 0.28748
+chi=0.6300: Omega/At = 1.077070  max|gtt_ext - gtt_A| = 8.1e-17  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 1.1e-15  max|N - At R| = 5.6e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+      ergo edge: Y_A from sign change of g_tt = 0.37087;  sqrt(1-(At/Omega)^2) = 0.37147
+chi=0.8000: Omega/At = 2.011535  max|gtt_ext - gtt_A| = 1.8e-16  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 4.7e-15  max|N - At R| = 5.6e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+      ergo edge: Y_A from sign change of g_tt = 0.86755;  sqrt(1-(At/Omega)^2) = 0.86767
+chi=0.9000: Omega/At = 3.649520  max|gtt_ext - gtt_A| = 3.6e-16  max|gtt/N^2 - (-1+Om^2(1-YA^2)/At^2)| = 1.8e-14  max|N - At R| = 2.8e-17;  argmax g_tt/N^2 at y = +0.000, argmax g_tt at y = +0.000
+      ergo edge: Y_A from sign change of g_tt = 0.96168;  sqrt(1-(At/Omega)^2) = 0.96173
+
+Omega = At crossing (linear in chi between 0.60 and 0.61): chi = 0.60593
+stored fmin (min of exterior g_tt sign indicator): 0.58: +1.14e-02, 0.59: +7.12e-03, 0.60: +2.71e-03, 0.61: -1.85e-03, 0.62: -6.57e-03, 0.63: -1.15e-02, 0.80: -1.27e-01, 0.90: -2.40e-01

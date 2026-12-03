@@ -1,0 +1,11 @@
+{
+  "title": "Rotating black shells: code, results and figure data",
+  "upload_type": "software",
+  "description": "Code, results and figure data accompanying the papers on the rotating black shell, a horizonless black-hole mimicker: its construction at all spins, its thermodynamics and its electromagnetic observables, and the companion paper on gravitational-wave and pulsar tests.",
+  "creators": [
+    {"name": "Giri, Suvendu", "affiliation": "Uppsala University"},
+    {"name": "Danielsson, Ulf", "affiliation": "Uppsala University"}
+  ],
+  "license": "MIT",
+  "keywords": ["black-hole mimicker", "black shell", "general relativity", "Kerr", "ray tracing", "X-ray spectroscopy"]
+}

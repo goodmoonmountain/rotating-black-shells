@@ -1,0 +1,23 @@
+series N14 M2 coeffs (chi^2k): +0.772510, +0.143498, +0.067483, +0.035415, +0.018402, +0.008179, +0.001638
+56x32(+high) nodes 35 range 0.02 0.938 near: [np.float64(0.6), np.float64(0.65), np.float64(0.7), np.float64(0.75), np.float64(0.8), np.float64(0.85), np.float64(0.86), np.float64(0.87), np.float64(0.88), np.float64(0.89)]
+64x32 nodes 46 range 0.02 0.95 near: [np.float64(0.57), np.float64(0.59), np.float64(0.61), np.float64(0.63), np.float64(0.65), np.float64(0.67), np.float64(0.69), np.float64(0.71), np.float64(0.73), np.float64(0.75), np.float64(0.77), np.float64(0.79), np.float64(0.81), np.float64(0.83), np.float64(0.85), np.float64(0.87), np.float64(0.89)]
+56x40 nodes 46 range 0.02 0.95 near: [np.float64(0.57), np.float64(0.59), np.float64(0.61), np.float64(0.63), np.float64(0.65), np.float64(0.67), np.float64(0.69), np.float64(0.71), np.float64(0.73), np.float64(0.75), np.float64(0.77), np.float64(0.79), np.float64(0.81), np.float64(0.83), np.float64(0.85), np.float64(0.87), np.float64(0.89)]
+ chi  | 56x32   64x32   56x40  | series(N14 full) paper3term
+0.00 | nan  nan  nan | 0.77251  0.77250
+0.30 | 0.78600  0.78600  0.78600 | 0.78600  0.78596
+0.60 | 0.83492  0.83492  0.83492 | 0.83493  0.83291
+0.69 | 0.86107  0.86107  0.86107 | 0.86111  0.85612
+0.78 | 0.89568  0.89568  0.89568 | 0.89605  0.88479
+0.87 | 0.94062  0.94062  0.94062 | 0.94352  0.91979
+chi=0 limit exact 0.7725097; family lowest node chi=0.02: {'56x32(+high)': 0.77257, '64x32': 0.77257, '56x40': 0.77257}
+
+binary: chi1=0.78 kappa1(64x32)=0.89568
+ chi2=0.0 kappa2=0.77251 dkappa_s=-0.16591
+ chi2=0.1 kappa2=0.77395 dkappa_s=-0.16519
+ chi2=0.2 kappa2=0.77836 dkappa_s=-0.16298
+ chi2=0.3 kappa2=0.78600 dkappa_s=-0.15916
+ chi2=0.4 kappa2=0.79735 dkappa_s=-0.15348
+ chi2=0.5 kappa2=0.81324 dkappa_s=-0.14554
+
+family_80_72: kappa(0.69) = 0.86107, kappa(0.78) = 0.89568, kappa(0.87) = 0.94062
+largest absolute deficit (1 - kappa) chi^2 = 0.0666 M^3 at chi = 0.716; at chi = 0.7: 0.0664

@@ -1,0 +1,218 @@
+\section{The solution as a nonlinear elliptic problem}\label{sec:nonlinear}
+
+The series of Sec.~\ref{sec:series} stops converging near $\chi\approx0.8$. The nonlinear solver solves the full problem
+at any spin: the vacuum equations outside the shell and in the reference, the junction conditions and the conditions of
+equilibrium, with the shape of the shell among the unknowns. It is described in App.~A of the \EMP{} (``The
+nonperturbative solver''), which also counts the unknowns and the equations, and its convergence in App.~B.
+The folder \code{nonperturbative/} holds the solver for the shell with a pure-AdS interior, and
+\code{tidal_ads/nonpert/system_thermal.py} extends it to the rotating black shell by subclassing.
+Figure~\ref{fig:nl-flow} summarises the unknowns, the equations and the loop.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[cond,text width=50mm] (U) {\textbf{Unknowns $U$}\\[1pt]
+    exterior: $\nu(s,y)$, $\psi(s,y)$ on $N_s\times N_y$\\
+    shell: $X$, $R$, $D_A$, $\tilde R$, $D_F$ on $N_y$\\
+    reference: $\nu_{\rm ref}$, $\omega_{\rm ref}$ on $N_u\times N_y$\\
+    tides: $t_k$, $w_k$, $k=1\ldots K$\\
+    constants: $\tilde A$, $\Omega$, $B$, $\mathcal C$, $\Omega_{\rm m}$};
+  \node[cond,text width=64mm,right=11mm of U] (F) {\textbf{Residual $F(U)$}\\[1pt]
+    vacuum equations, exterior and reference\\
+    conditions at infinity and at the centre\\
+    induced metric: exterior $=$ AdS side $=$ reference\\
+    traceless matter: $K_{\rm out}=K_{\rm ref}$\\
+    equilibrium: Tolman's law, rigid rotation ($P_0\ldots P_{2K}$)\\
+    scale $X(\text{pole})=5/4$; parameter $\chi$ or $N_{\rm eq}$};
+  \draw[flow] (U) -- node[lab,above] {JAX} (F);
+  \node[stage,below=7mm of F] (N) {Newton step: $J=\partial F/\partial U$ by\\automatic differentiation, dense solve,\\step halved if the residual grows};
+  \draw[flow] (F) -- (N);
+  \draw[flow] (N.west) -| node[lab,pos=0.25,below] {until $\max|F|<10^{-11}$} (U.south);
+  \node[stage,left=7mm of U] (S) {static shell\\($\chi=0$, exact)};
+  \draw[flow] (S) -- (U);
+  \node[stage,below=7mm of N] (R) {store the row: $U$, multipoles, radii, lapse};
+  \draw[flow] (N) -- (R);
+  \node[stage,left=8mm of R] (C) {next value of the parameter:\\$\chi$ up to $0.95$, then $\ln N_{\rm eq}$;\\start from the secant through the last two rows};
+  \draw[flow] (R) -- (C);
+  \draw[flow] (C.west) -- ++(-5mm,0) |- ([yshift=-3mm]U.west);
+\end{tikzpicture}
+\caption{The nonlinear solver: the unknowns, the equations they satisfy, and the loop that produces one row per spin.
+The grids are those of Fig.~20 of the \EMP.}\label{fig:nl-flow}
+\end{figure}
+
+\subsection{Unknowns, coordinates and equations}\label{sec:nl-formulation}
+
+\paragraph{Exterior.} The exterior metric is written with the lapse $e^{\nu}$, the frame dragging $\omega$ and a
+conformal factor $e^{2\mu}$ in prolate coordinates $(x,y)$ of unit focal length (docstring of \code{exterior.py}). The
+shell is the curve $x=X(y)$, and the coordinate $s=X(y)/x$ maps the exterior to the rectangle $0\le s\le1$,
+$-1\le y\le1$, with the shell at $s=1$ and infinity at $s=0$. The unknown fields are $\nu(s,y)$ and
+$\psi(s,y)=\omega/s^3$, which builds in the falloff of $\omega$ and stays smooth across the ergosurface. They obey the
+two vacuum equations of App.~A of the \EMP, coded in flux form; the twist equation is divided analytically by $s^3$ and
+multiplied by $e^{4\nu}$, which avoids a loss of digits where the lapse is small. The third function is not an unknown:
+on the shell $\mu+\nu$ follows from a line integral that starts on the axis. At $s=0$ we impose $\nu=0$, a uniform
+$\psi X^3$, and $\psi X^3/2=J$ with $J$ the Komar flux of the twist equation through the shell.
+
+\paragraph{Shell, AdS interior and reference.} Five functions of $y$ locate the shell: $X$; the radius $R$ and the polar
+cosine $Y_A=y+y(1-y^2)\,D_A(y)$ on the conformal boundary of the AdS interior; and the radius $\tilde R$ and the polar
+cosine $Y_F=y+y(1-y^2)\,D_F(y)$ in the reference. The factor $y(1-y^2)$ keeps the poles and the equator in place. With a
+current-type tide the reference rotates, so \code{ThermalShell} replaces the harmonic expansion of the reference used in
+\code{nonperturbative/reference.py} by fields $\nu_{\rm ref}$ and $\omega_{\rm ref}$ on a grid $\tilde r=u\,\tilde R(y)$,
+$0<u\le1$, which obey the same two vacuum equations in flat Weyl coordinates. The tides are short Legendre series that
+vanish on the equator,
+\begin{equation}
+  T(y)=\sum_{k=1}^{K}t_k\,[P_{2k}(y)-P_{2k}(0)],\qquad W(y)=\sum_{k=1}^{K}w_k\,[P_{2k}(y)-P_{2k}(0)],
+  \label{eq:nl-tides}
+\end{equation}
+so that the equatorial lapse is $N_{\rm eq}=\tilde AR(0)$. The remaining unknowns are the constants $\tilde A$, $\Omega$
+and $B$ of the two gluings and the constants $\mathcal C$ and $\Omega_{\rm m}$ of equilibrium.
+
+\paragraph{Conditions on the shell.} At every node of the shell the induced metric of the exterior must equal that of the
+boundary of the AdS interior, with the tides, and that of the reference: four components each, in a form that stays
+regular at the poles. The $tt$ component is imposed through the norm of the Killing vector that corotates with the AdS
+interior, which avoids a cancellation near extremality. The ninth condition is tracelessness,
+$K_{\rm out}=K_{\rm ref}$. For equilibrium the solver needs the full $K_{ab}$ on both sides. At each node it builds a
+first-order Taylor model of the metric that is exact there and obtains the Christoffel symbols by automatic
+differentiation with JAX. The timelike eigenvalue and eigenvector of the $(t,\phi)$ block of the stress of the matter
+then give $\varepsilon$, $\Omega_{\rm m}(y_j)$ and Tolman's combination $\varepsilon^{1/3}N_{\rm m}$ at all nodes except
+the poles. The residuals $\varepsilon^{1/3}N_{\rm m}-\mathcal C$ and $\Omega_{\rm m}(y_j)-\Omega_{\rm m}$ are projected on
+$P_0,P_2,\dots,P_{2K}$ by least squares over the nodes, and the $K+1$ coefficients of each must vanish. Tides free at every node do not work, because short-wavelength tides hardly change Tolman's combination and
+the solver then fits the discretisation noise with tides of order one (App.~A of the \EMP). Three scalar rows close the
+system: $X=5/4$ at the pole, which fixes the scale; $\nu_{\rm ref}=0$ at the centre; and the parameter of the family,
+either $J/M^2=\chi$ (mode \code{'chi'}) or $\tilde AR(0)=N_{\rm eq}$ (mode \code{'N'}). The mass is an output, read from
+the falloff of $\nu$. The class also has the settings \code{matter='pure'} (no tides, no equilibrium conditions) and
+\code{'fixed'} (prescribed tides, used for the entropy of Sec.~\ref{sec:entropy}).
+
+\begin{codemap}
+vacuum equations in $(s,y)$, radial map & \code{nonperturbative/exterior.py}: \code{field_equations}, \code{radial_map} \\
+induced metric, $K_{\rm out}$, $\mu+\nu$, Komar flux & \code{exterior.py}: \code{shell_quantities}; \code{geometry.py}: \code{trK_ext}, \code{trK_int} \\
+unknown vector, base system & \code{system.py}: \code{BlackShell} (\code{unpack}, \code{junction}, \code{residual}) \\
+reference on its grid, $K_{\rm ref}$ & \code{tidal_ads/nonpert/system_thermal.py}: \code{ThermalShell.reference} \\
+full $K_{ab}$ by automatic differentiation & \code{system_thermal.py}: \code{christoffel}, \code{extrinsic}, \code{ThermalShell.full_K} \\
+rest frame, Tolman's combination & \code{ThermalShell.equilibrium} \\
+tide basis and projection; all rows & \code{ThermalShell._base_init} (\code{_tbasis}, \code{_proj}); \code{junction}, \code{residual} \\
+\end{codemap}
+
+\subsection{Discretisation and Newton's method}\label{sec:nl-newton}
+
+Every field is represented by its values at Chebyshev--Lobatto points (\code{spectral.py}: \code{cheb}), with $N_s$
+intervals in the radial direction, $N_y$ in $y$ and $N_u$ in $u$, and derivatives are taken with the differentiation
+matrices. All fields are even in $y$, so only the nodes from the pole to the equator are unknowns
+($n_h=N_y/2+1$), and the reference fields are even in $u$ with $N_u$ odd, so that no node falls on the centre. The radial
+nodes are at $s=\sinh(\beta\varsigma)/\sinh\beta$ with $\varsigma\in[0,1]$ at Chebyshev points, which resolves the
+steepening of the fields at the shell when $M$ is large in units of the focal length. The parameter $\beta$ enters the
+residual as a run-time argument and is moved toward $\ln(8M/5)+\tfrac12$ in steps of at most $0.05$, with a new solve after
+each step (\code{newton.py}: \code{beta_target}, \code{update_beta}); it is $1.10$ at $\chi=0.5$, $1.86$ at $\chi=0.95$ and
+$3.59$ at $\chi=0.999$. The system is square on every grid, with $2(N_s+1)n_h+5n_h+(N_u+1)n_h+2K+5$ unknowns: $9550$ on
+the grid $96\times72\times57$ with $K=18$ and $13696$ on $80\times112\times71$ with $K=34$.
+
+The residual is a JAX function in double precision, and the Jacobian is its forward-mode derivative
+(\code{jax.jacfwd}), compiled once per grid. Newton's method solves the dense linear system directly and halves a step
+until the largest residual is less than twice the previous one. A solution is accepted when the largest residual is below
+$10^{-11}$, or when it no longer decreases and is below a round-off floor that scales with the size of the unknowns
+(\code{newton.py}: \code{newton}).
+
+\subsection{Continuation in the spin and in the lapse}\label{sec:nl-continuation}
+
+\paragraph{In $\chi$.} \code{run_family_thermal.py Ns Ny Nu} starts from the exact static shell and steps in $\chi$ with
+the driver \code{continuation.py}: \code{chi_stage}. Each solve starts from the extrapolation along the secant through
+the last two solutions, the step is at most $0.01$ above $\chi=0.85$, and it is halved when Newton's method fails. Rows are
+stored at $\chi=0.02,0.04,\dots,0.30$ and then in steps of $0.01$ up to $0.95$ (80 rows). The number of tide modes is
+$K=N_y/4$ unless the environment variable \code{K} is set, and \code{K} then also appears in the file name
+(\code{family_thermal_<Ns>_<Ny>_<Nu>[_K<K>].pkl} and \code{.txt}).
+
+\paragraph{In the lapse.} Above $\chi=0.95$ the spin hardly changes while the lapse on the shell falls by an order of
+magnitude, so \code{run_limit_thermal.py} continues from the last rows of a family in $\ln N_{\rm eq}$, with steps between
+$10^{-4}$ and $0.05$ that grow by $1.3$ after a success and are halved after a failure. A converged step is accepted only
+if the polar lapse follows the equatorial one and the spin continues the trend of the previous step. After every step
+the script records how well the conditions that were not imposed hold: the largest anisotropy
+$|p_y-p_\phi|/\varepsilon$ over the nodes (\code{aniso}) and the relative spread of Tolman's combination and of
+$\Omega_{\rm m}$ (\code{tolman_flat}, \code{OmL_flat}).
+
+\paragraph{Near the extremal limit.} These diagnostics show where a grid stops being adequate. On $80\times56\times33$
+with $K=14$ every equation is still solved, but the anisotropy grows from $2\times10^{-4}$ at $\chi=0.991$ to
+$1.4\times10^{-3}$ at $\chi=0.995$ and $1.3\times10^{-2}$ at $\chi=0.9986$ (\code{limit_thermal_80_56_33.txt}), as an
+oscillation from node to node that is largest on the equator. Raising one resolution at a time does not remove it.
+Tolman's law is imposed only up to the Legendre degree $2K$, so $K$ must grow; the angular grid resolves degree $2K$ only
+if $N_y$ grows with it; and tides of higher degree need more radial points in the reference, so $N_u$ must grow as well
+(App.~B of the \EMP; diagnosed with \code{diag_extremal.py} and \code{resolve_test.py}).
+\code{run_limit_fine.py} therefore takes two neighbouring rows of a coarser run, interpolates them spectrally to a finer
+grid with a given $K$ (\code{extremal_tools.py}: \code{regrid}), solves again and continues in $\ln N_{\rm eq}$. The
+environment variable \code{FINE_SUFFIX} is appended to the output name, and \code{NEQ_TARGETS} names a file of values of
+$N_{\rm eq}$ on which the steps must land, so that two grids can be compared row by row. We used $K\approx0.3N_y$ on the
+grids $64\times80\times51$ ($K=26$), $72\times96\times61$ ($K=30$) and $80\times112\times71$ ($K=34$).
+
+\begin{codemap}
+Newton's method, $\beta$ & \code{nonperturbative/newton.py}: \code{newton}, \code{beta_target}, \code{update_beta} \\
+continuation in $\chi$ & \code{continuation.py}: \code{chi_stage}; \code{tidal_ads/nonpert/run_family_thermal.py} \\
+continuation in $\ln N_{\rm eq}$, diagnostics & \code{run_limit_thermal.py}; \code{run_limit_helpers.py}: \code{invariants}, \code{matter} \\
+fine grids from a coarser run & \code{run_limit_fine.py}; \code{extremal_tools.py}: \code{regrid} \\
+mass, spin, moments, radii, lapse of a row & \code{nonperturbative/observables.py}: \code{invariants}, \code{multipoles} \\
+\end{codemap}
+
+\subsection{The stored rows}\label{sec:nl-rows}
+
+\code{combine_thermal_best.py} assembles the final rows from three runs: the family on $96\times72\times57$ with $K=18$ up
+to $\chi=0.95$ (80 rows) and the two runs on $80\times112\times71$ with $K=34$ above it (48 rows, from $\chi=0.953$ to
+$0.99897$, the solution that the \EMP{} calls $\chi=0.999$). It keeps a row above $0.95$ only if \code{aniso},
+\code{tolman_flat} and \code{OmL_flat} are below $10^{-3}$. It writes \code{thermal_combined_fine_best.pkl} and, cut at
+$\chi=0.9942$, \code{thermal_combined_best.pkl}; the stored \code{thermal_combined_fine.pkl} (128 rows) and
+\code{thermal_combined.pkl} (107 rows) are copies of these two, and the copy is a manual step. A row is a dictionary
+with the spin, the mass in units of the focal length, the moment ratios, the radii and lapses of the shell, \code{beta},
+\code{grid}, \code{K}, the tides \code{T}, \code{W} on the $y$ grid with their coefficients \code{tm}, \code{wm}, and the
+solution twice: \code{U_thermal} in the layout of \code{ThermalShell}, and \code{U} in the layout of
+\code{BlackShell}, which is what the ray tracer and the other codes that need only the exterior read. In \code{U} the
+harmonic amplitudes of the reference are set to zero, so the reference must not be rebuilt from it.
+\code{export_rows.py Ns Ny Nu [K]} makes the same conversion for one family
+(\code{prodlayout_thermal_<Ns>_<Ny>.pkl}).
+
+Two sets of rows appear in the stored results (\code{README.md}, ``Which solution rows were used where'').
+\code{thermal_combined_fine.pkl} holds the final rows, used for all figures of the solution itself.
+\code{thermal_combined_pre26nov.pkl} holds the earlier rows (103 rows up to $\chi=0.9942$), on $56\times32\times25$ up to
+$\chi=0.95$ and almost all on $80\times56\times33$ above, from which the stored ray tracing and the AdS interiors at
+$\chi=0.3$, $0.7$ and $0.9$ were computed (Secs.~\ref{sec:interior} and~\ref{sec:raytracing}). The ray-tracing scripts of
+\code{tidal_ads/raytracing/} take the row file from the environment variable \code{THERMAL_ROWS} (an absolute path),
+and a stored ray-traced file is reproduced exactly only with the earlier rows.
+
+\subsection{Convergence and checks}\label{sec:nl-checks}
+
+\paragraph{Convergence.} We measure convergence by the change of the equatorial circumference, $R_{\rm eq}/M$, under
+refinement (App.~B of the \EMP; \code{tidal_ads/figures/fig_convergence_thermal.py} and its data table
+\code{electromagnetic/conv_data.md}). Up to $\chi=0.95$ we ran 22 families. With all four resolutions raised together the
+change falls exponentially to the rounding level, about $3\times10^{-12}$; the last step, from
+$(80,64,49)_{16}$ to $(96,72,57)_{18}$ in the notation $(N_s,N_y,N_u)_K$, changes $R_{\rm eq}/M$ by $8\times10^{-13}$ at
+$\chi=0.93$ and $2\times10^{-11}$ at $\chi=0.95$. Raising one resolution at a time from $(80,64,49)_{16}$ shows which one
+limits the error (\code{results/sep_conv_80_64_49_K16.md}). Above $\chi=0.95$ the three fine grids were run at the same
+values of $N_{\rm eq}$. Between the two finest the change of $R_{\rm eq}/M$ is below $10^{-10}$ up to $\chi=0.99$, about
+$10^{-8}$ at $0.995$ and $4\times10^{-6}$ at the last row, where the anisotropy on the finest grid is $2.5\times10^{-4}$
+(\code{results/fine_conv_full.md}; \code{table_fine.py} writes the row-by-row comparison \code{fine_rows.md}). Beyond
+that row the anisotropy on the coarser of the two grids exceeds $10^{-3}$, so we keep no row with $\chi>0.99897$.
+
+\paragraph{Quantities that are not imposed.} For every row the spin from the Komar flux is compared with the spin read
+from the Ernst potential on the axis (\code{chi} and \code{chi_axis}), and the matter must be isotropic with uniform
+Tolman combination and $\Omega_{\rm m}$ at every node, as above. \code{first_law.py} differentiates $M$, $J$ and the
+entropy along a family by cubic splines: on $80\times56\times33$ the first law holds to a relative $1.2\times10^{-7}$ for
+$0.14\le\chi\le0.7$, with larger errors of the spline at both ends, and the Smarr relation holds to $2\times10^{-11}$ at
+every spin (\code{results/first_law_80_56_33.txt}). \code{check_causality_thermal.py} evaluates one row on a dense grid
+between the nodes: the signature, $g_{\phi\phi}\ge\rho^2$ and $g^{tt}<0$ (no closed timelike curves), the minimum of the
+lapse, the regularity of the axis, the Kretschmann scalar, the vacuum residual, the lapse and the frame dragging on the
+shell against $\tilde ARe^{T}$ and $\Omega+W$, and the norm of the worldline of the matter. All rows examined pass, up to
+$\chi=0.99937$ on the finest grid (\code{results/causality_thermal_final.txt}; driver
+\code{run_causality_thermal.py}). The multipole extraction, a fit of the axis potential by a ratio of polynomials in $s$,
+is tested on exact Kerr in \code{nonperturbative/checks/check_kerr.py}.
+
+\paragraph{Against the series.} The two solvers share no code. In $R_{\rm eq}/M$ the series to $q^{14}$ and the rows on
+$(96,72,57)_{18}$ agree to $6\times10^{-13}$ at $\chi=0.1$, $2\times10^{-9}$ at $0.3$, $6\times10^{-6}$ at $0.5$ and
+$1\times10^{-3}$ at $0.7$, which is the truncation error of the series. In $M_2/M_2^\Kerr$ they agree to about $10^{-7}$
+up to $\chi=0.3$, which we take as the accuracy of the moments extracted from the numerical field
+(\code{electromagnetic/pertconv_data.md}, written by the same figure script).
+
+\subsection{Memory and run time}\label{sec:nl-cost}
+
+The Jacobian is dense, and forward-mode differentiation holds several arrays of its size, so memory limits the grid: the
+runs on $80\times112\times71$ need about 10~GB, and we never ran two of them at once. The commands and wall-clock times
+are in \code{README.md}: the family on $56\times32\times25$ takes about a minute and a half, the one on
+$96\times72\times57$ with $K=18$ about an hour on three threads, and the two runs on $80\times112\times71$ about one and
+four hours. The launchers \code{results/launch_*.sh} show how the number of threads was set (\code{XLA_FLAGS},
+\code{OMP_NUM_THREADS}). Every run script saves after each accepted step and resumes from that file when started again; to start
+afresh, the checkpoint (\code{family_<tag>_ckpt.pkl}) or the output \code{.pkl} must be moved away first. \code{smoke.py thermal}, run inside \code{tidal_ads/nonpert/}, solves a small grid up
+to $\chi=0.45$ as a quick test of an installation.

@@ -1,0 +1,133 @@
+stage 0: 96 eqs, 5 unknowns, rank 5, cond 2.94, rel. residual 4.5e-50  (3.5s)
+stage 1: 265 eqs, 23 unknowns, rank 23, cond 361.0, rel. residual 6.47e-50  (21.0s)
+stage 2: 265 eqs, 34 unknowns, rank 34, cond 3.49e+3, rel. residual 3.2e-50  (42.3s)
+stage 3: 265 eqs, 45 unknowns, rank 45, cond 3.99e+4, rel. residual 4.72e-50  (68.3s)
+stage 4: 265 eqs, 56 unknowns, rank 56, cond 1.23e+6, rel. residual 6.33e-50  (111.1s)
+stage 5: 265 eqs, 67 unknowns, rank 67, cond 3.4e+7, rel. residual 3.34e-49  (227.8s)
+stage 6: 265 eqs, 78 unknowns, rank 78, cond 2.85e+8, rel. residual 1.86e-48  (734.8s)
+stage 7: 192 eqs, 63 unknowns, rank 63, cond 2.19e+8, rel. residual 2.9e-49  (2006.9s)
+M  = 1 + 0.7075506797 a^2 + -0.2875490565 a^4 + 2.268685362 a^6 + -4.972797759 a^8 + 19.72426901 a^10 + -67.36126063 a^12 + 263.4977173 a^14
+J  = 1.0 a^1 + 0.9132229907 a^3 + 0.9353787881 a^5 + 2.297897704 a^7 + -0.7666408683 a^9 + 13.73718558 a^11 + -34.52153506 a^13
+M2 = -1.166040544 a^2 + -0.9836674114 a^4 + -2.840929186 a^6 + -1.087010421 a^8 + -10.99681113 a^10 + 13.99086418 a^12 + -93.22313236 a^14
+M2/M2Kerr coefficients in chi^2: [1.1660405438, -0.3210098747, 0.3118919655, -0.3699535751, 0.4997705335, -0.7153582928, 1.0737722232]
+   M2/M2Kerr(chi=0.3) partial sums: [1.16604, 1.13715, 1.13968, 1.13941, 1.13944, 1.13943, 1.13944]
+   M2/M2Kerr(chi=0.5) partial sums: [1.16604, 1.08579, 1.10528, 1.0995, 1.10145, 1.10075, 1.10102]
+   M2/M2Kerr(chi=0.7) partial sums: [1.16604, 1.00875, 1.08363, 1.04011, 1.06892, 1.04871, 1.06357]
+  CT0        = 0.279982455532
+  CT10       = -5.48654472899
+  CT12       = 19.5890699127
+  CT14       = -75.2708596252
+  CT2        = -0.147967520241
+  CT4        = 0.130888568437
+  CT6        = -0.554349798026
+  CT8        = 1.52450739166
+  OL1        = -0.219478737997
+  OL11       = 20.3527828333
+  OL13       = -76.4995046406
+  OL3        = 0.216868513907
+  OL5        = -0.564676142612
+  OL7        = 1.71851217067
+  OL9        = -5.67765751464
+  tT10_1     = 37.1367723641
+  tT10_2     = 6.71389956249
+  tT10_3     = 1.35471351205
+  tT10_4     = 0.156809866834
+  tT10_5     = 0.0137086471756
+  tT12_1     = -134.586133309
+  tT12_2     = -25.5532819292
+  tT12_3     = -5.82738234852
+  tT12_4     = -0.855491041137
+  tT12_5     = -0.0904341815559
+  tT12_6     = -0.00527471756239
+  tT14_1     = 522.670016595
+  tT14_2     = 98.4951707071
+  tT14_3     = 25.005218622
+  tT14_4     = 4.09212833505
+  tT14_5     = 0.555956045787
+  tT14_6     = 0.0457612400428
+  tT14_7     = 0.00147783915553
+  tT2_1      = 0.939687655447
+  tT4_1      = -0.834493137265
+  tT4_2      = -0.214815056423
+  tT6_1      = 3.62854229369
+  tT6_2      = 0.465536308001
+  tT6_3      = 0.0705960284347
+  tT8_1      = -10.1645999536
+  tT8_2      = -1.92657618886
+  tT8_3      = -0.288655091845
+  tT8_4      = -0.0300583984511
+  tW11_1     = -5.28244400945
+  tW11_2     = -0.156606036143
+  tW11_3     = 0.0822857537436
+  tW11_4     = 0.00619136418054
+  tW11_5     = 4.64342547996e-6
+  tW11_6     = -2.41287418793e-44
+  tW13_1     = 20.3665146994
+  tW13_2     = 0.779282197109
+  tW13_3     = -0.349301403911
+  tW13_4     = -0.0349388995328
+  tW13_5     = -0.00103053556044
+  tW13_6     = -5.54641103291e-5
+  tW13_7     = 5.63802506294e-42
+  tW1_1      = 1.27193107225e-50
+  tW3_1      = -0.0445164469593
+  tW3_2      = -3.11616992648e-50
+  tW5_1      = 0.111394600117
+  tW5_2      = -0.00337582176662
+  tW5_3      = 4.35709261346e-50
+  tW7_1      = -0.395746434767
+  tW7_2      = -0.00440705964775
+  tW7_3      = 0.00420187097983
+  tW7_4      = -1.26901404634e-47
+  tW9_1      = 1.41673148989
+  tW9_2      = 0.0199599381311
+  tW9_3      = -0.0175163973437
+  tW9_4      = -0.000662434020426
+  tW9_5      = 7.99968444117e-46
+diagnostics (max |coefficient| over |y| <= YMAX_EQ, and value at the equator-most node):
+  OmL     a^0 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^1 : max     0.219479   spread over shell  2.00457e-51   at y~0 -0.21947874
+  OmL     a^2 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^3 : max     0.216869   spread over shell  1.63707e-50   at y~0 0.21686851
+  OmL     a^4 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^5 : max     0.564676   spread over shell  4.14279e-50   at y~0 -0.56467614
+  OmL     a^6 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^7 : max      1.71851   spread over shell  4.00915e-49   at y~0 1.7185122
+  OmL     a^8 : max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^9 : max      5.67766   spread over shell  2.23443e-48   at y~0 -5.6776575
+  OmL     a^10: max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^11: max      20.3528   spread over shell  1.01779e-47   at y~0 20.352783
+  OmL     a^12: max          0.0   spread over shell          0.0   at y~0 0.0
+  OmL     a^13: max      76.4995   spread over shell  2.18611e-46   at y~0 -76.499505
+  OmL     a^14: max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^0 : max  4.84856e-49   spread over shell  7.50963e-49   at y~0 9.8098817e-50
+  aniso   a^1 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^2 : max  5.36798e-49   spread over shell  1.36196e-49   at y~0 5.099724e-49
+  aniso   a^3 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^4 : max  5.94516e-49   spread over shell  8.09263e-49   at y~0 1.0064196e-49
+  aniso   a^5 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^6 : max   7.9738e-48   spread over shell  4.15119e-48   at y~0 4.311392e-48
+  aniso   a^7 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^8 : max  3.14876e-46   spread over shell  1.95984e-46   at y~0 -1.1912181e-46
+  aniso   a^9 : max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^10: max  7.14965e-45   spread over shell  4.11241e-45   at y~0 3.0372356e-45
+  aniso   a^11: max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^12: max  3.30452e-43   spread over shell  2.00425e-43   at y~0 -1.3004397e-43
+  aniso   a^13: max          0.0   spread over shell          0.0   at y~0 0.0
+  aniso   a^14: max  7.40158e-42   spread over shell  4.50787e-42   at y~0 2.8937301e-42
+  tolman  a^0 : max     0.279982   spread over shell  6.94919e-50   at y~0 0.27998246
+  tolman  a^1 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^2 : max     0.147968   spread over shell  3.44118e-50   at y~0 -0.14796752
+  tolman  a^3 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^4 : max     0.130889   spread over shell  6.41464e-50   at y~0 0.13088857
+  tolman  a^5 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^6 : max      0.55435   spread over shell  2.31194e-49   at y~0 -0.5543498
+  tolman  a^7 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^8 : max      1.52451   spread over shell  2.15959e-48   at y~0 1.5245074
+  tolman  a^9 : max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^10: max      5.48654   spread over shell  4.09788e-47   at y~0 -5.4865447
+  tolman  a^11: max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^12: max      19.5891   spread over shell   2.4243e-46   at y~0 19.58907
+  tolman  a^13: max          0.0   spread over shell          0.0   at y~0 0.0
+  tolman  a^14: max      75.2709   spread over shell  4.13958e-46   at y~0 -75.27086
+total 4572 s

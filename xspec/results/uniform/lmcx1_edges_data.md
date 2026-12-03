@@ -1,0 +1,13 @@
+# LMC X-1: data behind the edges figure (lmcx1_edges.pdf)
+
+Uniform comparison (fits: xspec/runs/07_fit_uniform.sh; this table: xspec/runs/plot_edges.py lmc): NICER 5100070106 1-10 keV + NuSTAR 90801324002 FPMA/FPMB 3-30 keV (October 2022), one observation, inclination 36.38 deg, no reflection. Each run moves one of mass, distance, colour correction to its 1-sigma edge, the others at their central values. chi^2 is the goodness-of-fit statistic; chi is the black-shell spin. krdisk is our ray-traced Kerr disk (the reference for Delta chi^2), kerrbb the standard Kerr model, shell the black-shell disk (bsdisk). Each chi^2 is the minimum of the spin profile (parabolic refinement; black shell per branch, never across the jump at chi_2 = 0.8822). Channels: noticed after grouping and removal of bad channels (count_channels.py); free parameters = channels - dof. Rescaled: Delta chi^2 / s2, with s2 the chi^2 per dof of the better of the two fits (krdisk or shell), in both directions (s2 > 1 inflates the errors, s2 < 1 shrinks them); Delta chi^2 = -2 ln(likelihood ratio) only if the errors are right, and s2 = 1 is what right errors give. Gap at 36.4 deg (Kerr spins no black shell mimics, ray-traced): 0.9281-0.9584. All columns, including the per-branch minima and the Kerr spin each best black shell mimics: lmcx1_edges_data.csv.
+
+| run | data | channels (NICER + NuSTAR A + B) | dof | kerrbb a / chi^2 | krdisk a / chi^2 (per dof) | shell chi [branch] / chi^2 (per dof) | other branch chi^2 | Delta chi^2 (rescaled to chi^2/dof = 1) |
+|---|---|---|---|---|---|---|---|---|
+| nominal | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.8567 / 608.6 | 0.8583 / 608.8 (0.954) | 0.8103 [ISCO] / 608.7 (0.954) | 854.3 | -0.1 (-0.1) |
+| M9.50 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.7771 / 611.1 | 0.7815 / 611.3 (0.958) | 0.7407 [ISCO] / 611.1 (0.958) | 1452.4 | -0.2 (-0.2) |
+| M12.32 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.9133 / 608.0 | 0.9144 / 608.1 (0.953) | 0.8684 [ISCO] / 608.0 (0.953) | 640.2 | -0.1 (-0.1) |
+| D45.88 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.8808 / 608.4 | 0.8823 / 608.4 (0.954) | 0.8365 [ISCO] / 608.3 (0.953) | 734.5 | -0.1 (-0.2) |
+| D50.32 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.8321 / 609.0 | 0.8333 / 609.2 (0.955) | 0.7879 [ISCO] / 609.0 (0.955) | 986.6 | -0.2 (-0.2) |
+| f1.6 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.9128 / 608.1 | 0.9146 / 608.1 (0.953) | 0.8682 [ISCO] / 608.0 (0.953) | 654.4 | -0.1 (-0.2) |
+| f1.8 | NICER + NuSTAR | 120 + 270 + 262 = 652 | 638 | 0.7877 / 609.5 | 0.7886 / 609.7 (0.956) | 0.7477 [ISCO] / 609.6 (0.955) | 1308.0 | -0.1 (-0.1) |

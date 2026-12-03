@@ -1,0 +1,195 @@
+
+=== black shell chi = 0.45000 (family 56x32, |mut A-B| = 7.7e-10) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.14087    5.12938  1.46e-02   2.24e-03  10.28883  10.26583  2.24e-03   0.26990   0.26916
+n=0 inner         2.98688    2.76133  2.38e-01   8.17e-02   6.00701   5.55645  8.11e-02   0.06887   0.07165
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.99094    4.92732  7.99e-02   1.29e-02   9.98812   9.86103  1.29e-02   0.24655   0.24524
+n=1 outer         6.17141    6.16742  5.93e-03   6.48e-04  12.36147  12.35346  6.48e-04   0.26433   0.26399
+n=2 inner         5.13368    5.11910  1.86e-02   2.85e-03  10.27439  10.24522  2.85e-03   0.26877   0.26797
+n=2 outer         5.17588    5.16550  1.31e-02   2.01e-03  10.35878  10.33800  2.01e-03   0.26941   0.26870
+band n=1 width: shell 1.18048, Kerr 1.24010 (mean over phi), ratio 0.9519
+band n=2 width: shell 0.04220, Kerr 0.04640 (mean over phi), ratio 0.9095
+
+=== black shell chi = 0.45000 (family 56x32, |mut A-B| = 7.7e-10) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.11830    5.12191  3.68e-02  -7.05e-04  10.30011  10.30541 -5.14e-04   0.80459   0.79315
+n=0 inner         2.77710    2.59718  2.33e-01   6.93e-02   6.15408   5.78666  6.35e-02   0.28571   0.29191
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.92924    4.87097  1.32e-01   1.20e-02   9.91537   9.80094  1.17e-02   0.73806   0.72707
+n=1 outer         7.15302    7.15740  2.48e-02  -6.12e-04  14.98418  14.98665 -1.65e-04   0.60344   0.60309
+n=2 inner         5.10913    5.10891  3.41e-02   4.21e-05  10.28118  10.27889  2.23e-04   0.80126   0.78973
+n=2 outer         5.16476    5.16887  3.59e-02  -7.95e-04  10.39285  10.39906 -5.97e-04   0.80349   0.79253
+band n=1 width: shell 2.22378, Kerr 2.28644 (mean over phi), ratio 0.9726
+band n=2 width: shell 0.05564, Kerr 0.05996 (mean over phi), ratio 0.9279
+
+=== black shell chi = 0.60000 (family 56x32, |mut A-B| = 4.8e-09) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.09569    5.07759  2.32e-02   3.57e-03  10.20470  10.16842  3.57e-03   0.36825   0.36662
+n=0 inner         2.89117    2.69422  2.12e-01   7.31e-02   5.81563   5.42167  7.27e-02   0.09416   0.09589
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.92748    4.85685  8.82e-02   1.45e-02   9.86658   9.72542  1.45e-02   0.33575   0.33276
+n=1 outer         6.14871    6.14265  9.10e-03   9.87e-04  12.32108  12.30892  9.88e-04   0.35543   0.35473
+n=2 inner         5.08705    5.06536  2.79e-02   4.28e-03  10.18733  10.14387  4.28e-03   0.36669   0.36493
+n=2 outer         5.13357    5.11740  2.06e-02   3.16e-03  10.28028  10.24785  3.16e-03   0.36686   0.36530
+band n=1 width: shell 1.22123, Kerr 1.28580 (mean over phi), ratio 0.9498
+band n=2 width: shell 0.04652, Kerr 0.05204 (mean over phi), ratio 0.8940
+
+=== black shell chi = 0.60000 (family 56x32, |mut A-B| = 4.8e-09) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.05285    5.06240  7.90e-02  -1.89e-03  10.22759  10.23975 -1.19e-03   1.10571   1.07573
+n=0 inner         2.69397    2.53669  2.03e-01   6.20e-02   5.98388   5.65944  5.73e-02   0.39038   0.39134
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.84690    4.79477  1.38e-01   1.09e-02   9.79961   9.69416  1.09e-02   1.01186   0.98356
+n=1 outer         7.11607    7.12378  4.58e-02  -1.08e-03  14.96778  14.97133 -2.37e-04   0.80482   0.80414
+n=2 inner         5.04229    5.04764  7.61e-02  -1.06e-03  10.20532  10.20921 -3.81e-04   1.10095   1.07091
+n=2 outer         5.10272    5.11263  7.56e-02  -1.94e-03  10.32624  10.33922 -1.25e-03   1.10226   1.07413
+band n=1 width: shell 2.26917, Kerr 2.32901 (mean over phi), ratio 0.9743
+band n=2 width: shell 0.06043, Kerr 0.06499 (mean over phi), ratio 0.9299
+
+=== black shell chi = 0.60000 (family 56x32, |mut A-B| = 4.8e-09) vs Kerr, i = 80 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.03844    5.05799  1.15e-01  -3.87e-03  10.23671  10.26398 -2.66e-03   1.26249   1.21916
+n=0 inner         2.45501    2.34152  1.89e-01   4.85e-02   6.40545   6.14036  4.32e-02   0.62282   0.61540
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.77330    4.71952  1.63e-01   1.14e-02   9.69454   9.59165  1.07e-02   1.17895   1.13945
+n=1 outer         5.98992    6.00753  7.89e-02  -2.93e-03       nan       nan       nan       nan       nan
+n=2 inner         5.02448    5.03855  1.12e-01  -2.79e-03  10.20676  10.22342 -1.63e-03   1.25721   1.21395
+n=2 outer         5.10655    5.12582  1.11e-01  -3.76e-03  10.37227  10.39900 -2.57e-03   1.25381   1.21495
+band n=1 width: shell 1.10329, Kerr 1.12742 (mean over phi), ratio 0.9786
+band n=2 width: shell 0.08208, Kerr 0.08727 (mean over phi), ratio 0.9405
+
+=== black shell chi = 0.65000 (family 56x32, |mut A-B| = 9.8e-09) vs Kerr, i = 80 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.00648    5.03164  1.46e-01  -5.00e-03  10.20778  10.24062 -3.21e-03   1.38805   1.32999
+n=0 inner         2.42454    2.31809  1.83e-01   4.59e-02   6.33552   6.08672  4.09e-02   0.68169   0.66881
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.73307    4.68534  1.63e-01   1.02e-02   9.64296   9.54846  9.90e-03   1.29473   1.24223
+n=1 outer         5.96314    5.98381  9.48e-02  -3.46e-03       nan       nan       nan       nan       nan
+n=2 inner         4.99172    5.01123  1.43e-01  -3.89e-03  10.17573  10.19774 -2.16e-03   1.38212   1.32424
+n=2 outer         5.07688    5.10112  1.40e-01  -4.75e-03  10.34706  10.37846 -3.03e-03   1.37536   1.32476
+band n=1 width: shell 1.11698, Kerr 1.13717 (mean over phi), ratio 0.9823
+band n=2 width: shell 0.08515, Kerr 0.08990 (mean over phi), ratio 0.9473
+
+=== black shell chi = 0.70000 (family 56x32, |mut A-B| = 2.1e-08) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.99079    5.00813  1.25e-01  -3.46e-03  10.16024  10.18025 -1.97e-03   1.32882   1.27614
+n=0 inner         2.61486    2.47963  1.89e-01   5.45e-02   5.82118   5.53930  5.09e-02   0.46531   0.45905
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.76710    4.72373  1.38e-01   9.18e-03   9.68717   9.59374  9.74e-03   1.21223   1.16389
+n=1 outer         7.08464    7.09457  6.06e-02  -1.40e-03  14.95504  14.95876 -2.49e-04   0.93904   0.93817
+n=2 inner         4.97864    4.99148  1.22e-01  -2.57e-03  10.13417  10.14547 -1.11e-03   1.32283   1.27021
+n=2 outer         5.04514    5.06179  1.16e-01  -3.29e-03  10.26606  10.28565 -1.90e-03   1.32085   1.27320
+band n=1 width: shell 2.31755, Kerr 2.37084 (mean over phi), ratio 0.9775
+band n=2 width: shell 0.06650, Kerr 0.07031 (mean over phi), ratio 0.9458
+
+=== black shell chi = 0.70000 (family 56x32, |mut A-B| = 2.1e-08) vs Kerr, i = 80 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.96929    5.00167  1.86e-01  -6.47e-03  10.17496  10.21411 -3.83e-03   1.52177   1.44411
+n=0 inner         2.38910    2.29106  1.78e-01   4.28e-02   6.25410   6.02468  3.81e-02   0.74253   0.72299
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.68604    4.64611  1.60e-01   8.59e-03   9.58291   9.49859  8.88e-03   1.41684   1.34779
+n=1 outer         5.93404    5.95775  1.11e-01  -3.98e-03       nan       nan       nan       nan       nan
+n=2 inner         4.95354    4.98008  1.82e-01  -5.33e-03  10.14027  10.16843 -2.77e-03   1.51506   1.43776
+n=2 outer         5.04288    5.07317  1.76e-01  -5.97e-03  10.31921  10.35533 -3.49e-03   1.50197   1.43750
+band n=1 width: shell 1.13454, Kerr 1.14904 (mean over phi), ratio 0.9874
+band n=2 width: shell 0.08935, Kerr 0.09309 (mean over phi), ratio 0.9597
+
+=== black shell chi = 0.75000 (family 56x32, |mut A-B| = 4.9e-08) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.95198    4.97519  1.59e-01  -4.66e-03  10.11904  10.14439 -2.50e-03   1.45174   1.38206
+n=0 inner         2.56513    2.44398  1.78e-01   4.96e-02   5.71847   5.46416  4.65e-02   0.50465   0.49360
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.71624    4.67976  1.34e-01   7.80e-03   9.61533   9.53117  8.83e-03   1.32059   1.25849
+n=1 outer         7.06693    7.07760  6.62e-02  -1.51e-03  14.94831  14.95177 -2.31e-04   1.00611   1.00519
+n=2 inner         4.93867    4.95725  1.55e-01  -3.75e-03  10.09020  10.10670 -1.63e-03   1.44488   1.37549
+n=2 outer         5.01012    5.03121  1.42e-01  -4.19e-03  10.23044  10.25374 -2.27e-03   1.43842   1.37802
+band n=1 width: shell 2.35069, Kerr 2.39784 (mean over phi), ratio 0.9803
+band n=2 width: shell 0.07145, Kerr 0.07397 (mean over phi), ratio 0.9660
+
+=== black shell chi = 0.80000 (family 56x32, |mut A-B| = 1.3e-07) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.99483    4.97425  2.70e-02   4.14e-03  10.01630   9.97495  4.15e-03   0.51556   0.51266
+n=0 inner         2.67551    2.54409  1.48e-01   5.17e-02   5.38393   5.12012  5.15e-02   0.13158   0.12905
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.77313    4.70362  8.66e-02   1.48e-02   9.56949   9.43036  1.48e-02   0.46839   0.46219
+n=1 outer         6.10335    6.09701  9.74e-03   1.04e-03  12.23986  12.22711  1.04e-03   0.48105   0.48000
+n=2 inner         4.98117    4.95613  3.28e-02   5.05e-03   9.98884   9.93857  5.06e-03   0.51352   0.51039
+n=2 outer         5.04116    5.02328  2.31e-02   3.56e-03  10.10822  10.07228  3.57e-03   0.51049   0.50776
+band n=1 width: shell 1.33022, Kerr 1.39339 (mean over phi), ratio 0.9547
+band n=2 width: shell 0.05998, Kerr 0.06715 (mean over phi), ratio 0.8933
+
+=== black shell chi = 0.80000 (family 56x32, |mut A-B| = 1.3e-07) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.90607    4.93724  2.03e-01  -6.31e-03  10.07164  10.10337 -3.14e-03   1.58614   1.49353
+n=0 inner         2.50610    2.40178  1.62e-01   4.34e-02   5.59604   5.37516  4.11e-02   0.54522   0.52883
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.65522    4.62814  1.35e-01   5.85e-03   9.52889   9.45732  7.57e-03   1.43664   1.35742
+n=1 outer         7.04803    7.05886  6.85e-02  -1.53e-03  14.94134  14.94438 -2.03e-04   1.07311   1.07222
+n=2 inner         4.89124    4.91762  1.98e-01  -5.36e-03  10.03905  10.06197 -2.28e-03   1.57799   1.48626
+n=2 outer         4.97027    4.99631  1.71e-01  -5.21e-03  10.19102  10.21766 -2.61e-03   1.56223   1.48788
+band n=1 width: shell 2.39281, Kerr 2.43072 (mean over phi), ratio 0.9844
+band n=2 width: shell 0.07903, Kerr 0.07869 (mean over phi), ratio 1.0043
+shell: critical curve limb-bounded (no photon ring) at 7/72 angles, phi = 165-195 deg, crossings just outside N_out = 4-5; inner edges set to rho_c there: n=2: 6
+
+=== black shell chi = 0.90000 (family 56x32, |mut A-B| = 1.3e-06) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.91393    4.90132  1.69e-02   2.57e-03   9.86479   9.83940  2.58e-03   0.60200   0.59965
+n=0 inner         2.49031    2.41406  8.99e-02   3.16e-02   5.01255   4.85897  3.16e-02   0.15142   0.14658
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.62643    4.57640  6.26e-02   1.09e-02   9.28549   9.18517  1.09e-02   0.54618   0.53969
+n=1 outer         6.07183    6.06819  5.67e-03   5.99e-04  12.18297  12.17565  6.01e-04   0.54592   0.54521
+n=2 inner         4.89258    4.87578  2.25e-02   3.45e-03   9.82207   9.78830  3.45e-03   0.60054   0.59798
+n=2 outer         4.96966    4.95901  1.40e-02   2.15e-03   9.97464   9.95317  2.16e-03   0.59180   0.58966
+band n=1 width: shell 1.44539, Kerr 1.49179 (mean over phi), ratio 0.9689
+band n=2 width: shell 0.07708, Kerr 0.08324 (mean over phi), ratio 0.9260
+
+=== black shell chi = 0.90000 (family 56x32, |mut A-B| = 1.3e-06) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.78914    4.83898  2.89e-01  -1.03e-02   9.95956   9.99937 -3.98e-03   1.88413   1.74507
+n=0 inner         2.34472    2.28542  1.06e-01   2.59e-02   5.25816   5.12935  2.51e-02   0.62750   0.60284
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.48692    4.48827  2.13e-01  -3.02e-04   9.28817   9.25492  3.59e-03   1.69525   1.57748
+n=1 outer         7.00758    7.01514  4.97e-02  -1.08e-03  14.92692  14.92835 -9.54e-05   1.20682   1.20627
+n=2 inner         4.76820    4.81375  2.83e-01  -9.46e-03   9.91258   9.94574 -3.33e-03   1.87390   1.73600
+n=2 outer         4.87735    4.90824  2.08e-01  -6.29e-03  10.10432  10.12905 -2.44e-03   1.81131   1.73216
+band n=1 width: shell 2.52067, Kerr 2.52687 (mean over phi), ratio 0.9975
+band n=2 width: shell 0.10915, Kerr 0.09449 (mean over phi), ratio 1.1552
+shell: critical curve limb-bounded (no photon ring) at 15/72 angles, phi = 145-215 deg, crossings just outside N_out = 3-5; inner edges set to rho_c there: n=1: 8, n=2: 14
+
+=== black shell chi = 0.45000 (family 48x28, |mut A-B| = 8.6e-09) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          5.14087    5.12938  1.46e-02   2.24e-03  10.28883  10.26583  2.24e-03   0.26990   0.26916
+n=0 inner         2.98688    2.76133  2.38e-01   8.17e-02   6.00701   5.55645  8.11e-02   0.06887   0.07165
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.99094    4.92732  7.99e-02   1.29e-02   9.98812   9.86103  1.29e-02   0.24655   0.24524
+n=1 outer         6.17141    6.16742  5.93e-03   6.48e-04  12.36147  12.35346  6.48e-04   0.26433   0.26399
+n=2 inner         5.13368    5.11910  1.86e-02   2.85e-03  10.27439  10.24522  2.85e-03   0.26877   0.26797
+n=2 outer         5.17588    5.16550  1.31e-02   2.01e-03  10.35878  10.33800  2.01e-03   0.26941   0.26870
+band n=1 width: shell 1.18048, Kerr 1.24010 (mean over phi), ratio 0.9519
+band n=2 width: shell 0.04220, Kerr 0.04640 (mean over phi), ratio 0.9095
+
+=== black shell chi = 0.90000 (family 48x28, |mut A-B| = 7.5e-06) vs Kerr, i = 17 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.91394    4.90132  1.69e-02   2.58e-03   9.86482   9.83940  2.58e-03   0.60200   0.59965
+n=0 inner         2.49032    2.41406  9.00e-02   3.16e-02   5.01257   4.85897  3.16e-02   0.15142   0.14658
+n=0 outer      (not defined in rho <= 9)
+n=1 inner         4.62644    4.57640  6.25e-02   1.09e-02   9.28552   9.18517  1.09e-02   0.54618   0.53969
+n=1 outer         6.07184    6.06819  5.73e-03   6.01e-04  12.18300  12.17565  6.03e-04   0.54592   0.54521
+n=2 inner         4.89260    4.87578  2.25e-02   3.45e-03   9.82210   9.78830  3.45e-03   0.60053   0.59798
+n=2 outer         4.96968    4.95901  1.40e-02   2.15e-03   9.97467   9.95317  2.16e-03   0.59180   0.58966
+band n=1 width: shell 1.44540, Kerr 1.49179 (mean over phi), ratio 0.9689
+band n=2 width: shell 0.07708, Kerr 0.08324 (mean over phi), ratio 0.9260
+
+=== black shell chi = 0.90000 (family 48x28, |mut A-B| = 7.5e-06) vs Kerr, i = 60 deg, camera r = 1000 M ===
+curve           shell <r>   Kerr <r>   max|dr|   <dr>/<r>   d shell    d Kerr      dd/d  cx shell   cx Kerr
+critical          4.78915    4.83898  2.89e-01  -1.03e-02   9.95959   9.99937 -3.98e-03   1.88413   1.74507
+n=0 inner         2.34479    2.28542  1.06e-01   2.60e-02   5.25822   5.12935  2.51e-02   0.62750   0.60284
+n=0 outer      (not defined in rho <= 12)
+n=1 inner         4.48694    4.48827  2.13e-01  -2.98e-04   9.28821   9.25492  3.60e-03   1.69526   1.57748
+n=1 outer         7.00758    7.01514  4.97e-02  -1.08e-03  14.92694  14.92835 -9.44e-05   1.20683   1.20627
+n=2 inner         4.76822    4.81375  2.83e-01  -9.46e-03   9.91261   9.94574 -3.33e-03   1.87390   1.73600
+n=2 outer         4.87737    4.90824  2.08e-01  -6.29e-03  10.10435  10.12905 -2.44e-03   1.81131   1.73216
+band n=1 width: shell 2.52064, Kerr 2.52687 (mean over phi), ratio 0.9975
+band n=2 width: shell 0.10915, Kerr 0.09449 (mean over phi), ratio 1.1552
+shell: critical curve limb-bounded (no photon ring) at 15/72 angles, phi = 145-215 deg, crossings just outside N_out = 3-5; inner edges set to rho_c there: n=1: 8, n=2: 14

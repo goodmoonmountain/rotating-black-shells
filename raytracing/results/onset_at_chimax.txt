@@ -1,0 +1,6 @@
+i_onset at chi_max = 0.938 (onset_at_chimax.py; inputs results/limb_onset_summary.txt, chi_crit = 0.69872 from light_rings.txt)
+points used (chi, i_onset deg): (0.700000, 86.360), (0.750000, 64.536), (0.800000, 54.855), (0.850000, 47.937), (0.900000, 42.837), (0.952381, 40.671), (0.970406, 40.722), (0.980612, 41.491), (0.990389, 42.201)
+PCHIP (as docs/figures/shared/fig_onset.py)          : i_onset = 40.90 deg
+PCHIP with the 48x28 / 72x36 onsets where available: i_onset = 40.94 deg
+linear between chi = 0.900 and 0.952381         : i_onset = 41.27 deg
+paper: 40.90 deg (quoted as about 41 deg)

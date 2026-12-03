@@ -1,0 +1,23 @@
+Camera-distance bias of the VLBI ring fits (paper Sec. VIII D: "about 0.1% of this is the finite distance of our camera").
+
+M_same_Monly: mass fitted to the finite-distance Kerr curve with the true a and i (M = 1 exactly at infinity);
+M_same_ifix, a_same_ifix: inclination-known fit to that curve; M_shell_ifix: the shell's inclination-known fit
+(vlbi_ring.txt); M_shell_ifix / M_same_ifix: the shell's mass excess with the camera bias divided out.
+
+    chi    i | M_same_Monly | M_same_ifix a_same_ifix | M_shell_ifix    ratio
+ 0.4500   17 |      0.99901 |     0.99901      0.4500 |      1.00907  1.01007
+ 0.4500   30 |      0.99901 |     0.99901      0.4500 |      1.00801  1.00901
+ 0.6000   17 |      0.99901 |     0.99901      0.6000 |      1.01325  1.01425
+ 0.6000   30 |      0.99901 |     0.99901      0.6000 |      1.01194  1.01295
+ 0.7000   17 |      0.99901 |     0.99901      0.7000 |      1.01434  1.01534
+ 0.7000   30 |      0.99901 |     0.99901      0.7000 |      1.01314  1.01414
+ 0.7500   17 |      0.99901 |     0.99901      0.7500 |      1.01394  1.01495
+ 0.7500   30 |      0.99901 |     0.99901      0.7500 |      1.01292  1.01392
+ 0.8000   17 |      0.99901 |     0.99901      0.8000 |      1.01266  1.01367
+ 0.8000   30 |      0.99901 |     0.99901      0.8000 |      1.01190  1.01290
+ 0.8500   17 |      0.99901 |     0.99901      0.8500 |      1.01026  1.01126
+ 0.8500   30 |      0.99901 |     0.99901      0.8500 |      1.00984  1.01084
+ 0.9000   17 |      0.99901 |     0.99901      0.9000 |      1.00661  1.00761
+ 0.9000   30 |      0.99901 |     0.99901      0.9000 |      1.00654  1.00753
+ 0.9380   17 |      0.99901 |     0.99901      0.9380 |      1.00321  1.00420
+ 0.9380   30 |      0.99901 |     0.99901      0.9380 |      1.00331  1.00430

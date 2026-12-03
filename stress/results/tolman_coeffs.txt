@@ -1,0 +1,4 @@
+a_2 = -16*(-460 + 111*log(3))/(243*(-548 + 573*log(3))) = 0.273097
+projected Hessian of B P_2: -64*(-460 + 111*log(3))*sin(Theta)**2/(729*(-548 + 573*log(3)))   ->  c_2 = -64*(-460 + 111*log(3))/(729*(-548 + 573*log(3))) = 0.364129
+a_2 / c_2 = 3/4 (independent of Theta: the anisotropy and the Hessian both go as sin^2 Theta)
+Tolman violation D/chi^2 = 32*(-460 + 111*log(3))/(729*(-548 + 573*log(3))) = -0.1820645;  -(81/8) u_2 = -0.1820645;  difference 0

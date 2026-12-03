@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the papers listed in the README and this software record."
+title: "Rotating black shells: code, results and figure data"
+authors:
+  - family-names: Giri
+    given-names: Suvendu
+    affiliation: Uppsala University
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Danielsson
+    given-names: Ulf
+    affiliation: Uppsala University
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+license: MIT
+version: "1.0"
+date-released: "2026-12-03"
+# doi: added after the first Zenodo release (use the concept DOI, which always points to the latest version)

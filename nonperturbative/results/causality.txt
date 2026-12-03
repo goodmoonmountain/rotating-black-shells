@@ -1,0 +1,19 @@
+# causality/regularity scan (checks/run_causality.py -> checks/check_causality.py); chi = black-shell spin J/M^2
+# min_N = min lapse over the exterior grid; corot_norm_max = max over the shell of the co-rotating Killing norm (<0: timelike)
+# K M^4 = max Kretschmann over the grid in units M^-4 (Schwarzschild at r = 9M/4: 48 (4/9)^6 = 0.3700); 'K at x,y' = prolate (x, y) of that max (shell: x = X(y); X(1) = 1.25, y = 1 pole, y = 0 equator)
+# |Ric|/sqrt(Kmax): largest Ricci component in the ZAMO frame over sqrt of the largest |K| (vacuum residual); vac_res_max: Ricci relative to the local sqrt|K|
+file          chi       N_eq=minN?   min_N     Lor fin  min gpp/rho2  max g^tt   ergo  mut_axis  mut_AB    K M^4 max  K at x,y        |Ric|/sqrt(Kmax)  vac_res_max  omega_spread  N-A~R    corot_norm_max
+family_80_72  0.020000 0.33328 True  0.33328 True True 1.01613 -1.0161     0 7.1e-15 6.5e-14    0.3700 (1.250,0.00) 3.9e-08 3.9e-08 1.7e-12 2.2e-12 -1.11e-01
+family_80_72  0.200000 0.32794 True  0.32794 True True 1.01634 -1.0163     0 4.2e-15 9.3e-14    0.3804 (1.244,0.00) 1.2e-08 1.2e-08 1.7e-12 2.3e-12 -1.08e-01
+family_80_72  0.450000 0.30357 True  0.30357 True True 1.01736 -1.0174     0 7.8e-15 1.2e-13    0.4463 (1.220,0.00) 6.5e-09 7.5e-09 1.7e-12 2.5e-12 -9.22e-02
+family_80_72  0.600000 0.27506 True  0.27506 True True 1.01876 -1.0188     0 4.9e-15 3.8e-14    0.5773 (1.194,0.00) 1.6e-08 1.7e-08 1.7e-12 2.8e-12 -7.57e-02
+family_80_72  0.610000 0.27262 True  0.27262 True True 1.01889 -1.0189     8 4.1e-15 4.5e-14    0.5922 (1.192,0.00) 1.3e-08 1.4e-08 1.8e-12 2.8e-12 -7.43e-02
+family_80_72  0.800000 0.20452 True  0.20452 True True 1.02369 -1.0237  1018 6.5e-15 1.3e-13    1.4174 (1.139,0.00) 9.1e-09 2.1e-08 1.8e-12 3.7e-12 -4.18e-02
+family_80_72  0.900000 0.13915 True  0.13915 True True 1.03233 -1.0323  1336 4.9e-15 6.5e-13    4.9461 (1.249,1.00) 1.2e-08 2.5e-08 1.6e-12 5.0e-12 -1.94e-02
+family_80_72  0.940000 0.10186 True  0.10186 True True 1.04200 -1.0420  1500 3.9e-15 8.2e-12    9.0414 (1.249,1.00) 8.4e-08 1.4e-07 1.4e-12 6.0e-12 -1.04e-02
+family_80_72  0.950000 0.09104 True  0.09104 True True 1.04627 -1.0463  1557 2.3e-15 4.4e-11   10.6187 (1.249,1.00) 1.7e-07 2.6e-07 1.4e-12 6.4e-12 -8.29e-03
+limit_96_64   0.970405 0.06617 True  0.06617 True True 1.06142 -1.0614  1713 5.2e-15 8.5e-10   15.0132 (1.249,1.00) 5.4e-06 9.1e-06 1.1e-12 7.4e-12 -4.38e-03
+limit_96_64   0.990389 0.03454 True  0.03454 True True 1.11336 -1.1134  2060 4.6e-15 1.7e-09   27.3353 (1.045,0.00) 2.0e-05 4.0e-05 7.2e-13 8.9e-12 -1.19e-03
+limit_96_64   0.997034 0.01824 True  0.01824 True True 1.21660 -1.2166  2424 9.9e-15 9.8e-07   39.1120 (1.038,0.00) 4.6e-04 2.5e-03 6.4e-13 9.9e-12 -3.33e-04
+limit_96_64   0.999013 0.01025 True  0.01025 True True 1.40447 -1.4045  2773 1.9e-14 5.0e-06   48.0147 (1.035,0.00) 1.2e-02 9.0e-02 4.2e-13 1.0e-11 -1.05e-04
+limit_96_64   0.999506 0.00717 True  0.00717 True True 1.61015 -1.6102  3004 2.5e-14 3.4e-05   51.5338 (1.034,0.00) 1.3e-01 4.5e+00 1.5e-12 1.1e-11 -5.14e-05
