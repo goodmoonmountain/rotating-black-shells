@@ -1,0 +1,7 @@
+reference: LVK maxL sample (common run): m1,m2 (det) = 22.71, 5.76; a1,a2 = 0.783, 0.702; tilts = 0.497, 1.556; chi_z = 0.689, 0.010; dQuadMonS = 0.1315; black shell dkappa_1,2 = 0.0393, 0.0568
+C. XPHM+TIGER, 32 s, 20-1792 Hz: ln L ratio at injection 607.73 (optimal SNR 34.9); exact (XPHM default) 607.722; relative binning 567.661; multibanding (internal MB off) 607.719
+C. 200 test points: ln L exact -1648.4 to 594.3, dQuadMonS -0.204 to 0.417
+   exact (internal MB off)         : minus exact: median +0.0000, std 0.0000, |max dev from median| 0.0000;  136.5 ms per call
+   exact (XPHM default)            : minus exact: median +0.3327, std 0.6548, |max dev from median| 2.6067;  46.6 ms per call
+   relative binning                : minus exact: median -31.6629, std 142.6457, |max dev from median| 1884.5196;  3.5 ms per call
+   multibanding (internal MB off)  : minus exact: median -0.0095, std 0.0031, |max dev from median| 0.0179;  19.0 ms per call

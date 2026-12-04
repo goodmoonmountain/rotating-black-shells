@@ -1,0 +1,36 @@
+48 samples of LVK common run (same as fit_lvk_branch_scales), dkappa_s -0.072 to +0.264.
+ours - LVK, each maximised over a time shift and an orbital-phase shift; std = scatter over samples;
+slope = linear trend of (ours - LVK) with dkappa_s^2 (0 for a correct model).
+
+model                             s     mean     std      min     max  slope/dk^2
+2PN+3PN all f                   0.8   -21.62   10.77    -76.2    -9.8        -716
+2PN+3PN all f, 22 only          0.8   -31.96   17.26    -92.4    -9.7       -1163
+2PN+3PN all f                   1.0   -17.57    4.90    -39.6    -9.9        -290
+2PN+3PN all f, 22 only          1.0   -32.80   14.63    -64.5    -9.6        -835
+2PN+3PN all f                   1.2   -16.13    3.03    -23.9   -10.0        -131
+2PN+3PN all f, 22 only          1.2   -34.13   13.89    -55.2    -9.5        -598
+2PN+3PN all f                   1.5   -17.52    4.34    -26.3   -10.2        -237
+2PN+3PN all f, 22 only          1.5   -35.80   13.54    -56.3    -9.4        -552
+2PN+3PN all f                   1.8   -21.39    8.39    -53.0   -10.2        -585
+2PN+3PN all f, 22 only          1.8   -40.17   15.01    -68.9    -9.3        -764
+2PN+3PN to 300 Hz               1.0   -19.12    7.44    -55.8    -9.9        -467
+2PN+3PN to 300 Hz               1.2   -16.76    3.73    -29.5   -10.0        -182
+2PN+3PN to 300 Hz               1.5   -16.60    3.60    -24.0   -10.1        -157
+2PN+3PN to 300 Hz               2.0   -22.58    9.69    -58.6   -10.1        -660
++3.5PN all to 300 Hz            1.0   -24.35   14.97   -101.2   -10.1       -1035
++3.5PN all to 300 Hz            1.5   -18.68    6.76    -49.8    -9.9        -440
++3.5PN all to 300 Hz            2.0   -17.10    4.25    -28.6   -10.2        -200
+2PN+3PN to 458 Hz               1.0   -17.79    5.21    -41.8    -9.9        -308
+2PN+3PN to 458 Hz               1.2   -16.14    3.06    -24.0   -10.0        -129
+2PN+3PN to 458 Hz               1.5   -17.14    3.97    -25.5   -10.2        -188
+2PN+3PN to 458 Hz               2.0   -26.65   14.24    -84.8   -10.1       -1030
++3.5PN all to 458 Hz            1.0   -23.15   13.56    -92.9   -10.1        -935
++3.5PN all to 458 Hz            1.5   -17.49    5.63    -42.6    -9.9        -354
++3.5PN all to 458 Hz            2.0   -16.68    3.73    -25.3   -10.2        -169
+2PN+3PN to 700 Hz               1.0   -17.58    4.91    -39.7    -9.9        -291
+2PN+3PN to 700 Hz               1.2   -16.14    3.04    -23.9   -10.0        -131
+2PN+3PN to 700 Hz               1.5   -17.53    4.35    -26.3   -10.2        -237
+2PN+3PN to 700 Hz               2.0   -28.28   16.14    -95.6   -10.1       -1181
++3.5PN all to 700 Hz            1.0   -22.89   13.28    -91.4   -10.1        -913
++3.5PN all to 700 Hz            1.5   -17.34    5.36    -40.3    -9.9        -336
++3.5PN all to 700 Hz            2.0   -16.79    3.88    -25.8   -10.1        -175

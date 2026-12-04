@@ -1,0 +1,26 @@
+O4 injection-recovery of the black-shell amplitude A (GW241011 max-L, zero noise, H1+V1, LVK PSDs; XPHM PV320 + textbook
+quadrupole via TIGER; A ~ U(-50, 50); dynesty nlive 500, acceptance-walk, naccept 60). B = p(A=1|d)/p(A=0|d) (Savage-Dickey).
+chi^2 does not appear here; chi (a_1) is the spin.
+
+black-shell injection (A = 1), full band, 20-1792 Hz: 3056 samples
+  A median +4.23, mean +5.09, std 10.66 (Fisher 10.95), 90% [-10.39, +24.24]  -> sigma(dkappa_1) = 0.419
+  B(shell/Kerr) = 1.031 (bootstrap 16-84% 1.020-1.044; KDE width 0.5/1/2/4: 0.967/0.996/1.030/1.031); corr(A, a_1) = +0.50
+  90%-equivalent widths: chirp_mass 0.0177, mass_ratio 0.0266, a_1 0.0380;  (median - injected)/std: chirp_mass +0.29, mass_ratio +0.07, a_1 +0.65
+  ln Z = -46.53 +- 0.32, max ln L = 589.09, H = 35.7 nats, 22264 iterations, 3.79e+07 likelihood calls, 16.8 h wall (24 workers, half node)
+Kerr injection (A = 0), full band, 20-1792 Hz: 3287 samples
+  A median +3.32, mean +4.35, std 10.71 (Fisher 10.95), 90% [-11.44, +23.42]  -> sigma(dkappa_1) = 0.421
+  B(shell/Kerr) = 1.010 (bootstrap 16-84% 0.999-1.022; KDE width 0.5/1/2/4: 0.951/0.989/1.009/1.015); corr(A, a_1) = +0.51
+  90%-equivalent widths: chirp_mass 0.0178, mass_ratio 0.0277, a_1 0.0377;  (median - injected)/std: chirp_mass +0.29, mass_ratio +0.10, a_1 +0.68
+  ln Z = -47.13 +- 0.31, max ln L = 589.37, H = 36.2 nats, 22743 iterations, 3.94e+07 likelihood calls, 17.1 h wall (24 workers, half node)
+black-shell injection (A = 1), inspiral only, f < 458 Hz: 3194 samples
+  A median +1.93, mean +1.91, std 18.02 (Fisher 15.34), 90% [-28.10, +33.46]  -> sigma(dkappa_1) = 0.708
+  B(shell/Kerr) = 1.011 (bootstrap 16-84% 1.005-1.016; KDE width 0.5/1/2/4: 1.141/1.069/1.030/1.010); corr(A, a_1) = +0.41
+  90%-equivalent widths: chirp_mass 0.0261, mass_ratio 0.0645, a_1 0.0605;  (median - injected)/std: chirp_mass -0.22, mass_ratio +0.66, a_1 +0.59
+  ln Z = -43.60 +- 0.29, max ln L = 565.25, H = 32.8 nats, 21061 iterations, 3.34e+07 likelihood calls, 8.2 h wall (24 workers, half node)
+Kerr injection (A = 0), inspiral only, f < 458 Hz: 3115 samples
+  A median +0.23, mean +0.42, std 18.03 (Fisher 15.34), 90% [-30.42, +30.77]  -> sigma(dkappa_1) = 0.709
+  B(shell/Kerr) = 0.996 (bootstrap 16-84% 0.991-1.003; KDE width 0.5/1/2/4: 1.084/1.000/0.992/0.996); corr(A, a_1) = +0.44
+  90%-equivalent widths: chirp_mass 0.0249, mass_ratio 0.0652, a_1 0.0627;  (median - injected)/std: chirp_mass -0.26, mass_ratio +0.67, a_1 +0.56
+  ln Z = -43.80 +- 0.30, max ln L = 565.14, H = 33.0 nats, 20991 iterations, 3.27e+07 likelihood calls, 8.9 h wall (24 workers, half node)
+
+Real data (LVK public posteriors, LVK's own quadrupole implementation, common run): A median 2.82, 90% [-0.08, 8.20] (Gaussian-equivalent sigma 2.52), B = 2.50.

@@ -1,0 +1,14 @@
+1. TaylorF2 phasing change for dQuadMon = (0.05, 0.1): Delta v[k] = [0.0, 0.0, 0.0, 0.0, -0.10133, 0.0, 1.73105, 0.0]; max |Delta vlogv| = 0.0e+00
+2. TaylorF2: unit dchi4 adds 5.4151 v^-1 (pure-shape fit residual 1.8e-10 rad)
+2. TaylorF2: unit dchi6 adds -114.1665 v^1 (pure-shape fit residual 1.9e-10 rad)
+2. IMRPhenomXAS: unit dchi4 adds 5.4151 v^-1 (pure-shape fit residual 4.5e-12 rad)
+2. IMRPhenomXAS: unit dchi6 adds -130.5952 v^1 (pure-shape fit residual 4.6e-12 rad)
+   non-spinning 2PN coefficient (incl. 3/(128 eta)) = 5.4151
+3. TaylorF2: dchi4 = -0.01871, dchi6 = -0.01516; SIQM phase 0.538 rad over 15-100 Hz, residual (dQuadMon vs mapped TIGER, after time/phase alignment) 2.2e-12 rad
+   XAS needs dchi6 = -0.01326 for the same physics (different c6)
+4. XHM mode (2, 2): unit dchi4 adds 5.4151 v^-1, expected (m/2) c4 = 5.4151 (residual 2.4e-06)
+4. XHM mode (2, 1): unit dchi4 adds 2.7076 v^-1, expected (m/2) c4 = 2.7076 (residual 6.9e-07)
+4. XHM mode (3, 3): unit dchi4 adds 8.1227 v^-1, expected (m/2) c4 = 8.1227 (residual 7.4e-07)
+4. XHM mode (4, 4): unit dchi4 adds 10.8303 v^-1, expected (m/2) c4 = 10.8303 (residual 3.7e-07)
+5. XPHM full grid: max|dh|/max|h| = 0.295; sequence interface: 0.227  (0 would mean ignored)
+   for comparison, XPHM response to dQuadMon1 = 0.1: 0.0e+00

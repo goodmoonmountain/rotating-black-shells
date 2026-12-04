@@ -14,3 +14,16 @@ license: MIT
 version: "1.0"
 date-released: "2026-12-03"
 # doi: added after the first Zenodo release (use the concept DOI, which always points to the latest version)
+references:
+  - type: article
+    title: "A rotating black-hole mimicker at all spins: the black shell, its thermodynamics and its electromagnetic observables"
+    authors:
+      - family-names: Danielsson
+        given-names: Ulf
+      - family-names: Giri
+        given-names: Suvendu
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.06195"
+    url: "https://arxiv.org/abs/2612.06195"

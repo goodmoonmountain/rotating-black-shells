@@ -1,0 +1,15 @@
+GW241011 max-L (aligned projection): m1 22.7124, m2 5.7581 Msun (detector), chi1z 0.689, chi2z 0.010
+
+A = 1 (NonGRDChi4 -0.0148, NonGRDChi6 -0.0111)
+  mode (2, 2): deviation ends at 207 Hz (M f = 0.0290; x 2/m = 207 Hz); above: time shift +0.00000 ms, phase -0.1210 rad = (m/2) x -0.1210
+  mode (2, 1): deviation ends at 108 Hz (M f = 0.0151; x 2/m = 216 Hz); above: time shift +0.00000 ms, phase -0.0621 rad = (m/2) x -0.1243
+  mode (3, 3): deviation ends at 321 Hz (M f = 0.0450; x 2/m = 214 Hz); above: time shift +0.00000 ms, phase -0.1864 rad = (m/2) x -0.1243
+  mode (3, 2): deviation ends at 662 Hz (M f = 0.0928; x 2/m = 662 Hz); above: time shift -0.00000 ms, phase -0.1242 rad = (m/2) x -0.1242
+  mode (4, 4): deviation ends at 428 Hz (M f = 0.0600; x 2/m = 214 Hz); above: time shift +0.00000 ms, phase -0.2485 rad = (m/2) x -0.1243
+
+A = 10 (NonGRDChi4 -0.1485, NonGRDChi6 -0.1107)
+  mode (2, 2): deviation ends at 207 Hz (M f = 0.0290; x 2/m = 207 Hz); above: time shift -0.00000 ms, phase -1.2103 rad = (m/2) x -1.2103
+  mode (2, 1): deviation ends at 108 Hz (M f = 0.0151; x 2/m = 216 Hz); above: time shift +0.00000 ms, phase -0.6214 rad = (m/2) x -1.2427
+  mode (3, 3): deviation ends at 322 Hz (M f = 0.0452; x 2/m = 215 Hz); above: time shift -0.00000 ms, phase -1.8641 rad = (m/2) x -1.2427
+  mode (3, 2): deviation ends at 646 Hz (M f = 0.0906; x 2/m = 646 Hz); above: time shift -0.00000 ms, phase -1.2428 rad = (m/2) x -1.2428
+  mode (4, 4): deviation ends at 429 Hz (M f = 0.0602; x 2/m = 214 Hz); above: time shift +0.00000 ms, phase -2.4855 rad = (m/2) x -1.2427

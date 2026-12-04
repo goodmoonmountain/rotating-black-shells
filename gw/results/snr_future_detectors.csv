@@ -1,0 +1,8 @@
+network,snr,separation_sigma,separation_sigma_if_2.2x,per_detector
+"O4 as observed (H1+V1, LVK PSDs)",34.5,0.60,0.27,"H1 33, V1 8"
+"A+ (O5): H1, L1 A+; V1 AdV design",133.3,2.31,1.05,"H1 85, L1 100, V1 23"
+"A#: H1, L1 A#; V1 AdV design",235.1,4.07,1.85,"H1 151, L1 179, V1 23"
+"ET (ET-D triangle)",573.8,9.92,4.51,"ET1 369, ET2 211, ET3 385"
+"CE 40 km",1594.2,27.57,12.53,"CE 1594"
+"CE 40 km + CE 20 km (at L1 site)",1931.2,33.39,15.18,"CE 1594, CE20 1090"
+"ET + CE 40 km",1694.4,29.30,13.32,"ET1 369, ET2 211, ET3 385, CE 1594"

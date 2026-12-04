@@ -1,0 +1,513 @@
+16:50 bilby INFO    : Waveform generator instantiated: WaveformGenerator(duration=32.0, sampling_frequency=4096.0, start_time=1412725102.9554443, frequency_domain_source_model=tiger_siqm.tiger_full, time_domain_source_model=None, parameter_conversion=tiger_siqm.convert_blackshell_tiger, waveform_arguments={'waveform_approximant': 'IMRPhenomXPHM', 'reference_frequency': 60.0, 'PhenomXHMThresholdMband': 0, 'PhenomXPHMThresholdMband': 0, 'PhenomXPrecVersion': 320, 'minimum_frequency': 20.0, 'maximum_frequency': 1792.0})
+16:50 bilby INFO    : Injected signal in H1:
+16:50 bilby INFO    :   optimal SNR = 32.77
+16:50 bilby INFO    :   matched filter SNR = 32.77+0.00j
+16:50 bilby INFO    :   chirp_mass = 9.52900729197977
+16:50 bilby INFO    :   mass_ratio = 0.2535237197601251
+16:50 bilby INFO    :   a_1 = 0.7832692876280758
+16:50 bilby INFO    :   a_2 = 0.7018236237815993
+16:50 bilby INFO    :   tilt_1 = 0.4968147476849232
+16:50 bilby INFO    :   tilt_2 = 1.55643120771255
+16:50 bilby INFO    :   phi_12 = 1.959263232118609
+16:50 bilby INFO    :   phi_jl = 6.0496304469987905
+16:50 bilby INFO    :   theta_jn = 0.6744403435364048
+16:50 bilby INFO    :   luminosity_distance = 231.15036535842407
+16:50 bilby INFO    :   phase = 2.1524843326552854
+16:50 bilby INFO    :   ra = 4.75464707265408
+16:50 bilby INFO    :   dec = 0.0350766264729816
+16:50 bilby INFO    :   psi = 3.1019220340663933
+16:50 bilby INFO    :   geocent_time = 1412725132.9696236
+16:50 bilby INFO    :   zenith = 0.7298837721941598
+16:50 bilby INFO    :   azimuth = 4.7535968841605625
+16:50 bilby INFO    :   H1_time = 1412725132.9549894
+16:50 bilby INFO    :   A = 1.0
+16:50 bilby INFO    : Injected signal in V1:
+16:50 bilby INFO    :   optimal SNR = 8.13
+16:50 bilby INFO    :   matched filter SNR = 8.13-0.00j
+16:50 bilby INFO    :   chirp_mass = 9.52900729197977
+16:50 bilby INFO    :   mass_ratio = 0.2535237197601251
+16:50 bilby INFO    :   a_1 = 0.7832692876280758
+16:50 bilby INFO    :   a_2 = 0.7018236237815993
+16:50 bilby INFO    :   tilt_1 = 0.4968147476849232
+16:50 bilby INFO    :   tilt_2 = 1.55643120771255
+16:50 bilby INFO    :   phi_12 = 1.959263232118609
+16:50 bilby INFO    :   phi_jl = 6.0496304469987905
+16:50 bilby INFO    :   theta_jn = 0.6744403435364048
+16:50 bilby INFO    :   luminosity_distance = 231.15036535842407
+16:50 bilby INFO    :   phase = 2.1524843326552854
+16:50 bilby INFO    :   ra = 4.75464707265408
+16:50 bilby INFO    :   dec = 0.0350766264729816
+16:50 bilby INFO    :   psi = 3.1019220340663933
+16:50 bilby INFO    :   geocent_time = 1412725132.9696236
+16:50 bilby INFO    :   zenith = 0.7298837721941598
+16:50 bilby INFO    :   azimuth = 4.7535968841605625
+16:50 bilby INFO    :   H1_time = 1412725132.9549894
+16:50 bilby INFO    :   A = 1.0
+16:50 bilby INFO    : Waveform generator instantiated: WaveformGenerator(duration=32.0, sampling_frequency=4096.0, start_time=1412725102.9554443, frequency_domain_source_model=tiger_siqm.tiger_sequence, time_domain_source_model=None, parameter_conversion=tiger_siqm.convert_blackshell_tiger, waveform_arguments={'waveform_approximant': 'IMRPhenomXPHM', 'reference_frequency': 60.0, 'PhenomXHMThresholdMband': 0, 'PhenomXPHMThresholdMband': 0, 'PhenomXPrecVersion': 320})
+16:50 bilby INFO    : Loaded distance marginalisation lookup table from gw/runs/inj_A50/A1_fcut458_np24/distance_lookup.npz.
+16:50 bilby INFO    : The total frequency range is divided into 4 bands with frequency intervals of 1/32.0 Hz, 1/16.0 Hz, 1/8.0 Hz, 1/4.0 Hz.
+16:50 bilby INFO    : The number of frequency points where waveforms are evaluated is 2594.
+16:50 bilby INFO    : The speed-up gain of multi-banding is 5.403238242097148.
+16:50 bilby INFO    : Pre-computing linear coefficients for H1
+16:50 bilby INFO    : Pre-computing linear coefficients for V1
+16:50 bilby INFO    : Linear-interpolation algorithm is used for (h, h).
+16:50 bilby INFO    : Pre-computing quadratic coefficients for the 0-th band
+16:50 bilby INFO    : Pre-computing quadratic coefficients for the 1-th band
+16:50 bilby INFO    : Pre-computing quadratic coefficients for the 2-th band
+16:50 bilby INFO    : Pre-computing quadratic coefficients for the 3-th band
+16:50 bilby INFO    : Running for label 'inj_timing', output will be saved to 'gw/runs/inj_A50/A1_fcut458_np24'
+16:50 bilby INFO    : Using lal version 8.0.1.1
+16:50 bilby INFO    : Using lal git version Branch: lalsuite-v8.0.2;Tag: lalsuite-v8.0.2;Id: 50d5e070c8ba5fa649121580df53e734cb6223c4;;Builder: Karl Wette <karl.wette@ligo.org>;Repository status: CLEAN: All modifications committed
+16:50 bilby INFO    : Using lalsimulation version 7.0.1.1
+16:50 bilby INFO    : Using lalsimulation git version Branch: lalsuite-v8.0.2;Tag: lalsuite-v8.0.2;Id: 50d5e070c8ba5fa649121580df53e734cb6223c4;;Builder: Karl Wette <karl.wette@ligo.org>;Repository status: CLEAN: All modifications committed
+16:50 bilby INFO    : Analysis priors:
+16:50 bilby INFO    : H1_time=Uniform(minimum=1412725132.8554444, maximum=1412725133.0554442, name='H1_time', latex_label='$t_H$', unit='$s$', boundary=None)
+16:50 bilby INFO    : a_1=Uniform(minimum=0, maximum=0.99, name='a_1', latex_label='$a_1$', unit=None, boundary=None)
+16:50 bilby INFO    : a_2=Uniform(minimum=0, maximum=0.99, name='a_2', latex_label='$a_2$', unit=None, boundary=None)
+16:50 bilby INFO    : azimuth=Uniform(minimum=0, maximum=6.283185307179586, name='azimuth', latex_label='$\\epsilon$', unit=None, boundary='periodic')
+16:50 bilby INFO    : chirp_mass=bilby.gw.prior.UniformInComponentsChirpMass(minimum=9.4071, maximum=9.6105, name='chirp_mass', latex_label='$\\mathcal{M}$', unit='$M_{\\odot}$', boundary=None)
+16:50 bilby INFO    : mass_ratio=bilby.gw.prior.UniformInComponentsMassRatio(minimum=0.1, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None, equal_mass=False)
+16:50 bilby INFO    : phase=Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic')
+16:50 bilby INFO    : phi_12=Uniform(minimum=0, maximum=6.283185307179586, name='phi_12', latex_label='$\\Delta\\phi$', unit=None, boundary='periodic')
+16:50 bilby INFO    : phi_jl=Uniform(minimum=0, maximum=6.283185307179586, name='phi_jl', latex_label='$\\phi_{JL}$', unit=None, boundary='periodic')
+16:50 bilby INFO    : psi=Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic')
+16:50 bilby INFO    : theta_jn=Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None)
+16:50 bilby INFO    : tilt_1=Sine(minimum=0, maximum=3.141592653589793, name='tilt_1', latex_label='$\\theta_1$', unit=None, boundary=None)
+16:50 bilby INFO    : tilt_2=Sine(minimum=0, maximum=3.141592653589793, name='tilt_2', latex_label='$\\theta_2$', unit=None, boundary=None)
+16:50 bilby INFO    : zenith=Sine(minimum=0, maximum=3.141592653589793, name='zenith', latex_label='$\\kappa$', unit=None, boundary=None)
+16:50 bilby INFO    : A=Uniform(minimum=-50.0, maximum=50.0, name='A', latex_label='A', unit=None, boundary=None)
+16:50 bilby INFO    : luminosity_distance=386.7438873647719
+16:50 bilby INFO    : Analysis likelihood class: <class 'bilby.gw.likelihood.multiband.MBGravitationalWaveTransient'>
+16:50 bilby INFO    : Analysis likelihood noise evidence: -570.047617282432
+16:50 bilby INFO    : Single likelihood evaluation took 1.211e-02 s
+16:50 bilby INFO    : Using sampler Dynesty with kwargs {'nlive': 500, 'bound': 'live', 'sample': 'acceptance-walk', 'periodic': None, 'reflective': None, 'update_interval': 600, 'first_update': None, 'rstate': None, 'queue_size': 24, 'pool': None, 'use_pool': None, 'live_points': None, 'logl_args': None, 'logl_kwargs': None, 'ptform_args': None, 'ptform_kwargs': None, 'enlarge': None, 'bootstrap': None, 'walks': 100, 'facc': 0.2, 'slices': None, 'ncdim': None, 'blob': False, 'save_evaluation_history': False, 'history_filename': None, 'maxiter': None, 'maxcall': None, 'dlogz': 0.1, 'logl_max': inf, 'add_live': True, 'print_progress': True, 'print_func': <bound method Dynesty._print_func of <bilby.core.sampler.dynesty.Dynesty object at 0x1463c527c0b0>>, 'save_bounds': False, 'checkpoint_file': None, 'checkpoint_every': 60, 'resume': False, 'seed': None}
+16:50 bilby INFO    : Global meta data was removed from the result object for compatibility. Use the `BILBY_INCLUDE_GLOBAL_METADATA` environment variable to include it. This behaviour will be removed in a future release. For more details see: https://bilby-dev.github.io/bilby/faq.html#global-meta-data
+16:50 bilby INFO    : Checkpoint every check_point_delta_t = 600s
+16:50 bilby INFO    : Using dynesty version 3.1.0
+16:50 bilby INFO    : Setting up multiproccesing pool with 24 processes
+16:50 bilby INFO    : Generating initial points from the prior
+16:50 bilby INFO    : Using the bilby-implemented ensemble rwalk sampling method with an average of 60 accepted steps up to chain length 5000.
+1846it [0:01:10 bound:2 nc:833 ncall:4.2e+04 eff:4.4% logz-ratio=12.42+/-0.10 dlogz:362>0.1]
+1942it [0:02:14 bound:6 nc:850 ncall:1.3e+05 eff:1.5% logz-ratio=15.61+/-0.11 dlogz:358>0.1]
+2059it [0:03:25 bound:11 nc:408 ncall:2.2e+05 eff:0.9% logz-ratio=19.72+/-0.11 dlogz:354>0.1]
+2199it [0:04:38 bound:17 nc:599 ncall:3.0e+05 eff:0.7% logz-ratio=24.67+/-0.11 dlogz:349>0.1]
+2338it [0:05:46 bound:23 nc:589 ncall:3.7e+05 eff:0.6% logz-ratio=29.89+/-0.12 dlogz:343>0.1]
+2457it [0:06:50 bound:28 nc:546 ncall:4.4e+05 eff:0.6% logz-ratio=34.20+/-0.12 dlogz:339>0.1]
+2577it [0:07:51 bound:33 nc:470 ncall:5.1e+05 eff:0.5% logz-ratio=39.12+/-0.12 dlogz:334>0.1]
+2696it [0:08:55 bound:38 nc:736 ncall:5.8e+05 eff:0.5% logz-ratio=43.76+/-0.12 dlogz:329>0.1]
+2838it [0:10:12 bound:44 nc:673 ncall:6.7e+05 eff:0.4% logz-ratio=50.40+/-0.12 dlogz:392>0.1]
+17:00 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+2934it [0:11:19 bound:48 nc:720 ncall:7.4e+05 eff:0.4% logz-ratio=55.01+/-0.13 dlogz:387>0.1]
+3049it [0:12:27 bound:53 nc:547 ncall:8.2e+05 eff:0.4% logz-ratio=60.54+/-0.13 dlogz:381>0.1]
+3165it [0:13:38 bound:58 nc:663 ncall:9.0e+05 eff:0.4% logz-ratio=65.85+/-0.13 dlogz:376>0.1]
+3258it [0:14:45 bound:62 nc:735 ncall:9.7e+05 eff:0.3% logz-ratio=70.41+/-0.13 dlogz:371>0.1]
+3377it [0:15:57 bound:67 nc:1511 ncall:1.0e+06 eff:0.3% logz-ratio=76.68+/-0.13 dlogz:364>0.1]
+3491it [0:17:06 bound:72 nc:777 ncall:1.1e+06 eff:0.3% logz-ratio=83.29+/-0.14 dlogz:358>0.1]
+3587it [0:18:09 bound:76 nc:795 ncall:1.2e+06 eff:0.3% logz-ratio=89.78+/-0.14 dlogz:373>0.1]
+3705it [0:19:17 bound:81 nc:567 ncall:1.3e+06 eff:0.3% logz-ratio=96.84+/-0.14 dlogz:366>0.1]
+3823it [0:20:30 bound:86 nc:630 ncall:1.3e+06 eff:0.3% logz-ratio=108.15+/-0.14 dlogz:354>0.1]
+17:10 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+3917it [0:21:34 bound:90 nc:742 ncall:1.4e+06 eff:0.3% logz-ratio=116.28+/-0.15 dlogz:346>0.1]
+4036it [0:22:46 bound:95 nc:524 ncall:1.5e+06 eff:0.3% logz-ratio=128.41+/-0.15 dlogz:333>0.1]
+4132it [0:23:47 bound:99 nc:659 ncall:1.5e+06 eff:0.3% logz-ratio=138.66+/-0.15 dlogz:326>0.1]
+4226it [0:24:58 bound:103 nc:733 ncall:1.6e+06 eff:0.3% logz-ratio=148.14+/-0.15 dlogz:316>0.1]
+4320it [0:26:03 bound:107 nc:646 ncall:1.7e+06 eff:0.3% logz-ratio=158.85+/-0.15 dlogz:305>0.1]
+4412it [0:27:04 bound:111 nc:769 ncall:1.7e+06 eff:0.3% logz-ratio=168.79+/-0.15 dlogz:295>0.1]
+4506it [0:28:07 bound:115 nc:506 ncall:1.8e+06 eff:0.2% logz-ratio=179.28+/-0.15 dlogz:285>0.1]
+4601it [0:29:16 bound:119 nc:472 ncall:1.9e+06 eff:0.2% logz-ratio=189.96+/-0.16 dlogz:274>0.1]
+4695it [0:30:18 bound:123 nc:638 ncall:1.9e+06 eff:0.2% logz-ratio=199.22+/-0.16 dlogz:264>0.1]
+17:21 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+4765it [0:31:25 bound:126 nc:581 ncall:2.0e+06 eff:0.2% logz-ratio=207.24+/-0.16 dlogz:256>0.1]
+4859it [0:32:35 bound:130 nc:802 ncall:2.1e+06 eff:0.2% logz-ratio=216.10+/-0.16 dlogz:247>0.1]
+4950it [0:33:52 bound:134 nc:782 ncall:2.1e+06 eff:0.2% logz-ratio=227.23+/-0.16 dlogz:236>0.1]
+5042it [0:35:07 bound:138 nc:889 ncall:2.2e+06 eff:0.2% logz-ratio=238.15+/-0.16 dlogz:225>0.1]
+5136it [0:36:19 bound:142 nc:729 ncall:2.3e+06 eff:0.2% logz-ratio=250.47+/-0.16 dlogz:212>0.1]
+5231it [0:37:21 bound:146 nc:739 ncall:2.4e+06 eff:0.2% logz-ratio=261.29+/-0.16 dlogz:201>0.1]
+5326it [0:38:35 bound:150 nc:637 ncall:2.4e+06 eff:0.2% logz-ratio=273.10+/-0.17 dlogz:189>0.1]
+5397it [0:39:36 bound:153 nc:274 ncall:2.5e+06 eff:0.2% logz-ratio=280.63+/-0.17 dlogz:182>0.1]
+5489it [0:40:45 bound:157 nc:1053 ncall:2.6e+06 eff:0.2% logz-ratio=290.50+/-0.17 dlogz:179>0.1]
+17:31 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+5561it [0:41:57 bound:160 nc:962 ncall:2.7e+06 eff:0.2% logz-ratio=297.64+/-0.17 dlogz:184>0.1]
+5631it [0:42:58 bound:163 nc:955 ncall:2.7e+06 eff:0.2% logz-ratio=306.64+/-0.17 dlogz:175>0.1]
+5702it [0:44:06 bound:166 nc:811 ncall:2.8e+06 eff:0.2% logz-ratio=312.69+/-0.17 dlogz:168>0.1]
+5771it [0:45:11 bound:169 nc:910 ncall:2.8e+06 eff:0.2% logz-ratio=319.57+/-0.17 dlogz:163>0.1]
+5840it [0:46:22 bound:172 nc:802 ncall:2.9e+06 eff:0.2% logz-ratio=326.66+/-0.17 dlogz:155>0.1]
+5911it [0:47:26 bound:175 nc:865 ncall:3.0e+06 eff:0.2% logz-ratio=334.16+/-0.17 dlogz:148>0.1]
+6004it [0:48:46 bound:179 nc:1097 ncall:3.1e+06 eff:0.2% logz-ratio=342.94+/-0.17 dlogz:139>0.1]
+6097it [0:50:03 bound:183 nc:1379 ncall:3.2e+06 eff:0.2% logz-ratio=352.39+/-0.17 dlogz:129>0.1]
+6167it [0:51:05 bound:186 nc:942 ncall:3.2e+06 eff:0.2% logz-ratio=358.51+/-0.17 dlogz:123>0.1]
+17:42 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+6239it [0:52:23 bound:189 nc:802 ncall:3.3e+06 eff:0.2% logz-ratio=364.52+/-0.17 dlogz:117>0.1]
+6309it [0:53:23 bound:192 nc:892 ncall:3.3e+06 eff:0.2% logz-ratio=370.36+/-0.18 dlogz:111>0.1]
+6379it [0:54:35 bound:195 nc:939 ncall:3.4e+06 eff:0.2% logz-ratio=375.20+/-0.17 dlogz:106>0.1]
+6449it [0:55:36 bound:198 nc:1205 ncall:3.5e+06 eff:0.2% logz-ratio=380.12+/-0.18 dlogz:101>0.1]
+6520it [0:56:44 bound:201 nc:826 ncall:3.5e+06 eff:0.2% logz-ratio=385.27+/-0.18 dlogz:95.3>0.1]
+6611it [0:58:02 bound:205 nc:1142 ncall:3.6e+06 eff:0.2% logz-ratio=391.17+/-0.18 dlogz:89.3>0.1]
+6681it [0:59:04 bound:208 nc:762 ncall:3.7e+06 eff:0.2% logz-ratio=395.18+/-0.18 dlogz:85.1>0.1]
+6773it [1:00:22 bound:212 nc:1160 ncall:3.8e+06 eff:0.2% logz-ratio=400.90+/-0.18 dlogz:79.2>0.1]
+6844it [1:01:27 bound:215 nc:939 ncall:3.8e+06 eff:0.2% logz-ratio=404.32+/-0.18 dlogz:75.6>0.1]
+17:52 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+6914it [1:02:43 bound:218 nc:801 ncall:3.9e+06 eff:0.2% logz-ratio=407.68+/-0.18 dlogz:97.3>0.1]
+7009it [1:04:02 bound:222 nc:927 ncall:4.0e+06 eff:0.2% logz-ratio=412.71+/-0.18 dlogz:92.1>0.1]
+7080it [1:05:04 bound:225 nc:613 ncall:4.1e+06 eff:0.2% logz-ratio=416.16+/-0.18 dlogz:88.5>0.1]
+7151it [1:06:06 bound:228 nc:688 ncall:4.1e+06 eff:0.2% logz-ratio=418.93+/-0.18 dlogz:85.6>0.1]
+7222it [1:07:09 bound:231 nc:939 ncall:4.2e+06 eff:0.2% logz-ratio=421.80+/-0.18 dlogz:82.6>0.1]
+7292it [1:08:20 bound:234 nc:858 ncall:4.3e+06 eff:0.2% logz-ratio=424.74+/-0.18 dlogz:79.5>0.1]
+7360it [1:09:23 bound:237 nc:945 ncall:4.3e+06 eff:0.2% logz-ratio=426.93+/-0.18 dlogz:77.2>0.1]
+7432it [1:10:25 bound:240 nc:553 ncall:4.4e+06 eff:0.2% logz-ratio=429.11+/-0.18 dlogz:74.9>0.1]
+7503it [1:11:30 bound:243 nc:1303 ncall:4.5e+06 eff:0.2% logz-ratio=431.47+/-0.18 dlogz:72.4>0.1]
+18:03 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+7576it [1:12:44 bound:246 nc:570 ncall:4.5e+06 eff:0.2% logz-ratio=433.93+/-0.18 dlogz:69.8>0.1]
+7665it [1:14:09 bound:250 nc:1079 ncall:4.6e+06 eff:0.2% logz-ratio=436.82+/-0.18 dlogz:66.7>0.1]
+7735it [1:15:13 bound:253 nc:1366 ncall:4.7e+06 eff:0.2% logz-ratio=439.04+/-0.18 dlogz:64.3>0.1]
+7804it [1:16:25 bound:256 nc:732 ncall:4.8e+06 eff:0.2% logz-ratio=441.07+/-0.19 dlogz:62.2>0.1]
+7875it [1:17:29 bound:259 nc:1324 ncall:4.8e+06 eff:0.2% logz-ratio=443.20+/-0.19 dlogz:59.9>0.1]
+7945it [1:18:32 bound:262 nc:666 ncall:4.9e+06 eff:0.2% logz-ratio=445.05+/-0.19 dlogz:57.9>0.1]
+8017it [1:19:42 bound:265 nc:933 ncall:5.0e+06 eff:0.2% logz-ratio=446.59+/-0.19 dlogz:56.2>0.1]
+8088it [1:20:50 bound:268 nc:820 ncall:5.0e+06 eff:0.2% logz-ratio=448.12+/-0.19 dlogz:54.5>0.1]
+8160it [1:22:01 bound:271 nc:636 ncall:5.1e+06 eff:0.2% logz-ratio=449.86+/-0.19 dlogz:52.7>0.1]
+18:13 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+8229it [1:23:21 bound:274 nc:863 ncall:5.2e+06 eff:0.2% logz-ratio=451.69+/-0.19 dlogz:50.7>0.1]
+8299it [1:24:29 bound:277 nc:1487 ncall:5.2e+06 eff:0.2% logz-ratio=453.38+/-0.19 dlogz:50.2>0.1]
+8369it [1:25:40 bound:280 nc:878 ncall:5.3e+06 eff:0.2% logz-ratio=455.12+/-0.19 dlogz:48.3>0.1]
+8440it [1:26:54 bound:283 nc:1444 ncall:5.4e+06 eff:0.2% logz-ratio=456.71+/-0.19 dlogz:50.5>0.1]
+8509it [1:28:10 bound:286 nc:1160 ncall:5.5e+06 eff:0.2% logz-ratio=458.15+/-0.19 dlogz:48.9>0.1]
+8581it [1:29:31 bound:289 nc:1159 ncall:5.6e+06 eff:0.2% logz-ratio=459.71+/-0.19 dlogz:47.2>0.1]
+8651it [1:30:53 bound:292 nc:1883 ncall:5.6e+06 eff:0.2% logz-ratio=461.32+/-0.19 dlogz:49.5>0.1]
+8721it [1:32:15 bound:295 nc:1340 ncall:5.7e+06 eff:0.2% logz-ratio=462.76+/-0.19 dlogz:48>0.1]
+18:23 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+8769it [1:33:24 bound:297 nc:1067 ncall:5.8e+06 eff:0.2% logz-ratio=463.64+/-0.19 dlogz:47>0.1]
+8838it [1:34:33 bound:300 nc:1200 ncall:5.9e+06 eff:0.2% logz-ratio=464.79+/-0.19 dlogz:45.7>0.1]
+8909it [1:35:50 bound:303 nc:1014 ncall:5.9e+06 eff:0.2% logz-ratio=466.00+/-0.19 dlogz:44.3>0.1]
+8978it [1:37:01 bound:306 nc:1043 ncall:6.0e+06 eff:0.1% logz-ratio=467.41+/-0.20 dlogz:42.8>0.1]
+9049it [1:38:15 bound:309 nc:1569 ncall:6.1e+06 eff:0.1% logz-ratio=468.69+/-0.20 dlogz:41.4>0.1]
+9121it [1:39:32 bound:312 nc:1503 ncall:6.2e+06 eff:0.1% logz-ratio=470.00+/-0.20 dlogz:47.3>0.1]
+9190it [1:40:49 bound:315 nc:1455 ncall:6.3e+06 eff:0.1% logz-ratio=471.21+/-0.20 dlogz:45.9>0.1]
+9261it [1:42:13 bound:318 nc:999 ncall:6.4e+06 eff:0.1% logz-ratio=472.46+/-0.20 dlogz:44.5>0.1]
+9332it [1:43:37 bound:321 nc:1292 ncall:6.4e+06 eff:0.1% logz-ratio=473.56+/-0.20 dlogz:43.3>0.1]
+18:34 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+9378it [1:44:57 bound:323 nc:1669 ncall:6.5e+06 eff:0.1% logz-ratio=474.30+/-0.20 dlogz:42.5>0.1]
+9447it [1:46:20 bound:326 nc:821 ncall:6.6e+06 eff:0.1% logz-ratio=475.44+/-0.20 dlogz:41.2>0.1]
+9517it [1:47:38 bound:329 nc:660 ncall:6.7e+06 eff:0.1% logz-ratio=476.53+/-0.20 dlogz:40>0.1]
+9589it [1:48:57 bound:332 nc:1184 ncall:6.8e+06 eff:0.1% logz-ratio=477.71+/-0.20 dlogz:38.6>0.1]
+9661it [1:50:12 bound:335 nc:1030 ncall:6.8e+06 eff:0.1% logz-ratio=478.91+/-0.20 dlogz:37.3>0.1]
+9731it [1:51:33 bound:338 nc:1040 ncall:6.9e+06 eff:0.1% logz-ratio=480.15+/-0.20 dlogz:35.9>0.1]
+9803it [1:52:45 bound:341 nc:1444 ncall:7.0e+06 eff:0.1% logz-ratio=481.16+/-0.20 dlogz:48.1>0.1]
+9873it [1:54:07 bound:344 nc:2324 ncall:7.1e+06 eff:0.1% logz-ratio=482.15+/-0.20 dlogz:47>0.1]
+18:44 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+9921it [1:55:21 bound:346 nc:1824 ncall:7.2e+06 eff:0.1% logz-ratio=482.78+/-0.20 dlogz:46.2>0.1]
+9989it [1:56:40 bound:349 nc:2035 ncall:7.3e+06 eff:0.1% logz-ratio=483.70+/-0.20 dlogz:45.2>0.1]
+10061it [1:58:04 bound:352 nc:1499 ncall:7.4e+06 eff:0.1% logz-ratio=484.64+/-0.20 dlogz:44.1>0.1]
+10107it [1:59:04 bound:354 nc:1119 ncall:7.4e+06 eff:0.1% logz-ratio=485.27+/-0.20 dlogz:43.4>0.1]
+10155it [2:00:07 bound:356 nc:1192 ncall:7.5e+06 eff:0.1% logz-ratio=485.87+/-0.20 dlogz:42.7>0.1]
+10225it [2:01:38 bound:359 nc:1871 ncall:7.6e+06 eff:0.1% logz-ratio=486.75+/-0.21 dlogz:41.6>0.1]
+10273it [2:02:46 bound:361 nc:1620 ncall:7.7e+06 eff:0.1% logz-ratio=487.37+/-0.21 dlogz:40.9>0.1]
+10344it [2:04:10 bound:364 nc:1557 ncall:7.8e+06 eff:0.1% logz-ratio=488.31+/-0.21 dlogz:39.8>0.1]
+18:55 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+10391it [2:05:37 bound:366 nc:1287 ncall:7.8e+06 eff:0.1% logz-ratio=488.91+/-0.21 dlogz:39.2>0.1]
+10462it [2:07:01 bound:369 nc:1643 ncall:7.9e+06 eff:0.1% logz-ratio=489.80+/-0.21 dlogz:38.1>0.1]
+10508it [2:08:03 bound:371 nc:1309 ncall:8.0e+06 eff:0.1% logz-ratio=490.37+/-0.21 dlogz:37.5>0.1]
+10554it [2:09:05 bound:373 nc:1330 ncall:8.1e+06 eff:0.1% logz-ratio=490.91+/-0.21 dlogz:36.8>0.1]
+10623it [2:10:36 bound:376 nc:1382 ncall:8.2e+06 eff:0.1% logz-ratio=491.75+/-0.21 dlogz:35.9>0.1]
+10695it [2:11:59 bound:379 nc:1376 ncall:8.3e+06 eff:0.1% logz-ratio=492.63+/-0.21 dlogz:34.8>0.1]
+10741it [2:13:02 bound:381 nc:1119 ncall:8.3e+06 eff:0.1% logz-ratio=493.21+/-0.21 dlogz:34.2>0.1]
+10786it [2:14:06 bound:383 nc:2946 ncall:8.4e+06 eff:0.1% logz-ratio=493.74+/-0.21 dlogz:33.5>0.1]
+10856it [2:15:37 bound:386 nc:1421 ncall:8.5e+06 eff:0.1% logz-ratio=494.55+/-0.21 dlogz:32.6>0.1]
+19:06 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+10902it [2:17:07 bound:388 nc:1341 ncall:8.6e+06 eff:0.1% logz-ratio=495.07+/-0.21 dlogz:32>0.1]
+10948it [2:18:11 bound:390 nc:1190 ncall:8.6e+06 eff:0.1% logz-ratio=495.53+/-0.21 dlogz:31.4>0.1]
+11020it [2:19:44 bound:393 nc:1410 ncall:8.8e+06 eff:0.1% logz-ratio=496.24+/-0.21 dlogz:30.6>0.1]
+11066it [2:20:51 bound:395 nc:1553 ncall:8.8e+06 eff:0.1% logz-ratio=496.68+/-0.21 dlogz:30>0.1]
+11137it [2:22:13 bound:398 nc:3691 ncall:8.9e+06 eff:0.1% logz-ratio=497.38+/-0.21 dlogz:29.2>0.1]
+11206it [2:23:51 bound:401 nc:4130 ncall:9.0e+06 eff:0.1% logz-ratio=498.11+/-0.21 dlogz:28.3>0.1]
+11276it [2:25:20 bound:404 nc:1391 ncall:9.1e+06 eff:0.1% logz-ratio=498.85+/-0.21 dlogz:27.4>0.1]
+19:17 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+11324it [2:26:43 bound:406 nc:1289 ncall:9.2e+06 eff:0.1% logz-ratio=499.35+/-0.21 dlogz:26.9>0.1]
+11393it [2:28:17 bound:409 nc:1259 ncall:9.3e+06 eff:0.1% logz-ratio=500.08+/-0.22 dlogz:26>0.1]
+11440it [2:29:23 bound:411 nc:1903 ncall:9.4e+06 eff:0.1% logz-ratio=500.51+/-0.22 dlogz:25.5>0.1]
+11487it [2:30:28 bound:413 nc:1641 ncall:9.5e+06 eff:0.1% logz-ratio=500.92+/-0.22 dlogz:25>0.1]
+11534it [2:31:34 bound:415 nc:1824 ncall:9.5e+06 eff:0.1% logz-ratio=501.34+/-0.22 dlogz:25.2>0.1]
+11581it [2:32:35 bound:417 nc:1314 ncall:9.6e+06 eff:0.1% logz-ratio=501.79+/-0.22 dlogz:24.6>0.1]
+11629it [2:33:39 bound:419 nc:948 ncall:9.7e+06 eff:0.1% logz-ratio=502.22+/-0.22 dlogz:24.4>0.1]
+11675it [2:34:43 bound:421 nc:1528 ncall:9.7e+06 eff:0.1% logz-ratio=502.63+/-0.22 dlogz:23.9>0.1]
+11722it [2:35:50 bound:423 nc:1082 ncall:9.8e+06 eff:0.1% logz-ratio=503.04+/-0.22 dlogz:24.9>0.1]
+11769it [2:36:50 bound:425 nc:1645 ncall:9.9e+06 eff:0.1% logz-ratio=503.49+/-0.22 dlogz:24.3>0.1]
+19:27 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+11815it [2:38:17 bound:427 nc:1701 ncall:1.0e+07 eff:0.1% logz-ratio=503.93+/-0.22 dlogz:23.8>0.1]
+11862it [2:39:18 bound:429 nc:2136 ncall:1.0e+07 eff:0.1% logz-ratio=504.42+/-0.22 dlogz:23.2>0.1]
+11933it [2:41:06 bound:432 nc:1926 ncall:1.0e+07 eff:0.1% logz-ratio=505.09+/-0.22 dlogz:22.4>0.1]
+11980it [2:42:18 bound:434 nc:1959 ncall:1.0e+07 eff:0.1% logz-ratio=505.53+/-0.22 dlogz:21.9>0.1]
+12028it [2:43:28 bound:436 nc:1527 ncall:1.0e+07 eff:0.1% logz-ratio=505.98+/-0.22 dlogz:21.3>0.1]
+12075it [2:44:39 bound:438 nc:2473 ncall:1.0e+07 eff:0.1% logz-ratio=506.40+/-0.22 dlogz:20.8>0.1]
+12121it [2:45:47 bound:440 nc:1524 ncall:1.0e+07 eff:0.1% logz-ratio=506.80+/-0.22 dlogz:20.3>0.1]
+12168it [2:46:52 bound:442 nc:1134 ncall:1.1e+07 eff:0.1% logz-ratio=507.20+/-0.22 dlogz:21.6>0.1]
+19:38 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+12215it [2:48:31 bound:444 nc:2055 ncall:1.1e+07 eff:0.1% logz-ratio=507.57+/-0.22 dlogz:21.1>0.1]
+12263it [2:49:34 bound:446 nc:1240 ncall:1.1e+07 eff:0.1% logz-ratio=507.91+/-0.22 dlogz:20.7>0.1]
+12307it [2:50:34 bound:448 nc:1448 ncall:1.1e+07 eff:0.1% logz-ratio=508.23+/-0.22 dlogz:21>0.1]
+12352it [2:51:43 bound:450 nc:1602 ncall:1.1e+07 eff:0.1% logz-ratio=508.56+/-0.22 dlogz:20.6>0.1]
+12399it [2:52:44 bound:452 nc:1620 ncall:1.1e+07 eff:0.1% logz-ratio=508.91+/-0.22 dlogz:20.1>0.1]
+12442it [2:53:51 bound:454 nc:3412 ncall:1.1e+07 eff:0.1% logz-ratio=509.22+/-0.22 dlogz:19.7>0.1]
+12490it [2:55:02 bound:456 nc:2215 ncall:1.1e+07 eff:0.1% logz-ratio=509.56+/-0.22 dlogz:19.3>0.1]
+12537it [2:56:03 bound:458 nc:1806 ncall:1.1e+07 eff:0.1% logz-ratio=509.87+/-0.22 dlogz:18.9>0.1]
+12582it [2:57:10 bound:460 nc:2020 ncall:1.1e+07 eff:0.1% logz-ratio=510.16+/-0.22 dlogz:19.4>0.1]
+12630it [2:58:16 bound:462 nc:1971 ncall:1.1e+07 eff:0.1% logz-ratio=510.46+/-0.22 dlogz:19>0.1]
+19:49 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+12652it [2:59:19 bound:463 nc:2065 ncall:1.1e+07 eff:0.1% logz-ratio=510.60+/-0.22 dlogz:18.8>0.1]
+12700it [3:00:28 bound:465 nc:1862 ncall:1.1e+07 eff:0.1% logz-ratio=510.90+/-0.22 dlogz:18.4>0.1]
+12747it [3:01:33 bound:467 nc:1214 ncall:1.2e+07 eff:0.1% logz-ratio=511.20+/-0.23 dlogz:18>0.1]
+12794it [3:02:36 bound:469 nc:3398 ncall:1.2e+07 eff:0.1% logz-ratio=511.51+/-0.23 dlogz:17.6>0.1]
+12841it [3:03:49 bound:471 nc:2014 ncall:1.2e+07 eff:0.1% logz-ratio=511.82+/-0.23 dlogz:19.3>0.1]
+12888it [3:04:59 bound:473 nc:1422 ncall:1.2e+07 eff:0.1% logz-ratio=512.14+/-0.23 dlogz:18.9>0.1]
+12936it [3:06:09 bound:475 nc:1643 ncall:1.2e+07 eff:0.1% logz-ratio=512.49+/-0.23 dlogz:18.4>0.1]
+12982it [3:07:25 bound:477 nc:2077 ncall:1.2e+07 eff:0.1% logz-ratio=512.81+/-0.23 dlogz:18>0.1]
+13030it [3:08:38 bound:479 nc:2296 ncall:1.2e+07 eff:0.1% logz-ratio=513.12+/-0.23 dlogz:18.1>0.1]
+20:00 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+13057it [3:09:46 bound:480 nc:2144 ncall:1.2e+07 eff:0.1% logz-ratio=513.30+/-0.23 dlogz:17.9>0.1]
+13101it [3:10:59 bound:482 nc:1785 ncall:1.2e+07 eff:0.1% logz-ratio=513.59+/-0.23 dlogz:17.5>0.1]
+13148it [3:12:11 bound:484 nc:2482 ncall:1.2e+07 eff:0.1% logz-ratio=513.90+/-0.23 dlogz:17.1>0.1]
+13193it [3:13:21 bound:486 nc:1320 ncall:1.2e+07 eff:0.1% logz-ratio=514.19+/-0.23 dlogz:17.7>0.1]
+13237it [3:14:40 bound:488 nc:2105 ncall:1.3e+07 eff:0.1% logz-ratio=514.47+/-0.23 dlogz:17.4>0.1]
+13279it [3:15:54 bound:490 nc:6885 ncall:1.3e+07 eff:0.1% logz-ratio=514.73+/-0.23 dlogz:17>0.1]
+13326it [3:17:11 bound:492 nc:2168 ncall:1.3e+07 eff:0.1% logz-ratio=515.02+/-0.23 dlogz:16.7>0.1]
+13373it [3:18:24 bound:494 nc:1978 ncall:1.3e+07 eff:0.1% logz-ratio=515.30+/-0.23 dlogz:16.3>0.1]
+13421it [3:19:41 bound:496 nc:2156 ncall:1.3e+07 eff:0.1% logz-ratio=515.59+/-0.23 dlogz:15.9>0.1]
+20:11 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+13448it [3:20:46 bound:497 nc:2141 ncall:1.3e+07 eff:0.1% logz-ratio=515.73+/-0.23 dlogz:15.7>0.1]
+13490it [3:22:03 bound:499 nc:2650 ncall:1.3e+07 eff:0.1% logz-ratio=515.97+/-0.23 dlogz:15.4>0.1]
+13538it [3:23:19 bound:501 nc:2038 ncall:1.3e+07 eff:0.1% logz-ratio=516.22+/-0.23 dlogz:15>0.1]
+13586it [3:24:39 bound:503 nc:1946 ncall:1.3e+07 eff:0.1% logz-ratio=516.46+/-0.23 dlogz:14.7>0.1]
+13633it [3:26:01 bound:505 nc:2171 ncall:1.3e+07 eff:0.1% logz-ratio=516.68+/-0.23 dlogz:14.4>0.1]
+13678it [3:27:16 bound:507 nc:2536 ncall:1.3e+07 eff:0.1% logz-ratio=516.91+/-0.23 dlogz:14.1>0.1]
+13726it [3:28:33 bound:509 nc:2057 ncall:1.4e+07 eff:0.1% logz-ratio=517.15+/-0.23 dlogz:13.7>0.1]
+13774it [3:29:50 bound:511 nc:2012 ncall:1.4e+07 eff:0.1% logz-ratio=517.40+/-0.23 dlogz:13.4>0.1]
+13821it [3:31:07 bound:513 nc:2116 ncall:1.4e+07 eff:0.1% logz-ratio=517.64+/-0.23 dlogz:13>0.1]
+20:21 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+13845it [3:32:13 bound:514 nc:2166 ncall:1.4e+07 eff:0.1% logz-ratio=517.77+/-0.23 dlogz:12.9>0.1]
+13893it [3:33:29 bound:516 nc:1674 ncall:1.4e+07 eff:0.1% logz-ratio=518.00+/-0.23 dlogz:12.5>0.1]
+13937it [3:34:50 bound:518 nc:2322 ncall:1.4e+07 eff:0.1% logz-ratio=518.21+/-0.23 dlogz:12.2>0.1]
+13985it [3:36:12 bound:520 nc:2248 ncall:1.4e+07 eff:0.1% logz-ratio=518.43+/-0.23 dlogz:11.9>0.1]
+14033it [3:37:39 bound:522 nc:1684 ncall:1.4e+07 eff:0.1% logz-ratio=518.64+/-0.23 dlogz:11.6>0.1]
+14081it [3:39:03 bound:524 nc:2397 ncall:1.4e+07 eff:0.1% logz-ratio=518.85+/-0.23 dlogz:11.3>0.1]
+14127it [3:40:25 bound:526 nc:2027 ncall:1.4e+07 eff:0.1% logz-ratio=519.06+/-0.24 dlogz:11>0.1]
+14174it [3:41:47 bound:528 nc:2192 ncall:1.4e+07 eff:0.1% logz-ratio=519.26+/-0.24 dlogz:10.7>0.1]
+20:32 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+14198it [3:43:04 bound:529 nc:2129 ncall:1.5e+07 eff:0.1% logz-ratio=519.37+/-0.24 dlogz:10.6>0.1]
+14246it [3:44:25 bound:531 nc:2294 ncall:1.5e+07 eff:0.1% logz-ratio=519.57+/-0.24 dlogz:10.3>0.1]
+14293it [3:45:55 bound:533 nc:4439 ncall:1.5e+07 eff:0.1% logz-ratio=519.76+/-0.24 dlogz:9.98>0.1]
+14338it [3:47:17 bound:535 nc:2418 ncall:1.5e+07 eff:0.1% logz-ratio=519.94+/-0.24 dlogz:9.7>0.1]
+14386it [3:48:41 bound:537 nc:1805 ncall:1.5e+07 eff:0.1% logz-ratio=520.13+/-0.24 dlogz:9.42>0.1]
+14430it [3:50:00 bound:539 nc:2198 ncall:1.5e+07 eff:0.1% logz-ratio=520.29+/-0.24 dlogz:9.16>0.1]
+14476it [3:51:23 bound:541 nc:2221 ncall:1.5e+07 eff:0.1% logz-ratio=520.47+/-0.24 dlogz:8.9>0.1]
+14523it [3:52:49 bound:543 nc:2247 ncall:1.5e+07 eff:0.1% logz-ratio=520.64+/-0.24 dlogz:8.63>0.1]
+20:43 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+14546it [3:54:02 bound:544 nc:1530 ncall:1.5e+07 eff:0.1% logz-ratio=520.72+/-0.24 dlogz:8.5>0.1]
+14593it [3:55:27 bound:546 nc:2514 ncall:1.5e+07 eff:0.1% logz-ratio=520.88+/-0.24 dlogz:8.75>0.1]
+14640it [3:56:55 bound:548 nc:2468 ncall:1.6e+07 eff:0.1% logz-ratio=521.03+/-0.24 dlogz:11>0.1]
+14688it [3:58:21 bound:550 nc:2655 ncall:1.6e+07 eff:0.1% logz-ratio=521.17+/-0.24 dlogz:10.7>0.1]
+14735it [3:59:47 bound:552 nc:1487 ncall:1.6e+07 eff:0.1% logz-ratio=521.31+/-0.24 dlogz:10.5>0.1]
+14782it [4:01:12 bound:554 nc:2535 ncall:1.6e+07 eff:0.1% logz-ratio=521.44+/-0.24 dlogz:10.3>0.1]
+14830it [4:02:39 bound:556 nc:2401 ncall:1.6e+07 eff:0.1% logz-ratio=521.58+/-0.24 dlogz:10>0.1]
+20:54 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+14856it [4:04:02 bound:557 nc:2696 ncall:1.6e+07 eff:0.1% logz-ratio=521.65+/-0.24 dlogz:9.91>0.1]
+14902it [4:05:26 bound:559 nc:2834 ncall:1.6e+07 eff:0.1% logz-ratio=521.78+/-0.24 dlogz:9.69>0.1]
+14948it [4:06:54 bound:561 nc:2034 ncall:1.6e+07 eff:0.1% logz-ratio=521.90+/-0.24 dlogz:9.48>0.1]
+14995it [4:08:28 bound:563 nc:2605 ncall:1.6e+07 eff:0.1% logz-ratio=522.02+/-0.24 dlogz:9.26>0.1]
+15041it [4:09:53 bound:565 nc:2184 ncall:1.6e+07 eff:0.1% logz-ratio=522.14+/-0.24 dlogz:9.05>0.1]
+15089it [4:11:29 bound:567 nc:2750 ncall:1.7e+07 eff:0.1% logz-ratio=522.26+/-0.24 dlogz:8.84>0.1]
+15136it [4:12:58 bound:569 nc:2636 ncall:1.7e+07 eff:0.1% logz-ratio=522.37+/-0.24 dlogz:8.62>0.1]
+15182it [4:14:32 bound:571 nc:2603 ncall:1.7e+07 eff:0.1% logz-ratio=522.49+/-0.24 dlogz:8.42>0.1]
+21:05 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+15206it [4:15:59 bound:572 nc:2889 ncall:1.7e+07 eff:0.1% logz-ratio=522.55+/-0.24 dlogz:8.31>0.1]
+15254it [4:17:28 bound:574 nc:2580 ncall:1.7e+07 eff:0.1% logz-ratio=522.66+/-0.24 dlogz:8.11>0.1]
+15299it [4:19:05 bound:576 nc:1875 ncall:1.7e+07 eff:0.1% logz-ratio=522.76+/-0.24 dlogz:7.91>0.1]
+15346it [4:20:36 bound:578 nc:2601 ncall:1.7e+07 eff:0.1% logz-ratio=522.87+/-0.24 dlogz:7.71>0.1]
+15393it [4:22:07 bound:580 nc:1869 ncall:1.7e+07 eff:0.1% logz-ratio=522.97+/-0.24 dlogz:7.51>0.1]
+15441it [4:23:47 bound:582 nc:2804 ncall:1.7e+07 eff:0.1% logz-ratio=523.08+/-0.24 dlogz:7.31>0.1]
+15488it [4:25:21 bound:584 nc:2700 ncall:1.8e+07 eff:0.1% logz-ratio=523.18+/-0.24 dlogz:7.84>0.1]
+21:16 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+15512it [4:26:52 bound:585 nc:2980 ncall:1.8e+07 eff:0.1% logz-ratio=523.23+/-0.24 dlogz:7.74>0.1]
+15558it [4:28:37 bound:587 nc:2797 ncall:1.8e+07 eff:0.1% logz-ratio=523.33+/-0.24 dlogz:7.55>0.1]
+15606it [4:30:17 bound:589 nc:3041 ncall:1.8e+07 eff:0.1% logz-ratio=523.43+/-0.24 dlogz:7.35>0.1]
+15653it [4:31:51 bound:591 nc:2618 ncall:1.8e+07 eff:0.1% logz-ratio=523.53+/-0.24 dlogz:7.16>0.1]
+15699it [4:33:19 bound:593 nc:5682 ncall:1.8e+07 eff:0.1% logz-ratio=523.62+/-0.24 dlogz:6.98>0.1]
+15744it [4:34:57 bound:595 nc:2659 ncall:1.8e+07 eff:0.1% logz-ratio=523.70+/-0.24 dlogz:6.8>0.1]
+15791it [4:36:32 bound:597 nc:3036 ncall:1.8e+07 eff:0.1% logz-ratio=523.79+/-0.24 dlogz:6.62>0.1]
+21:27 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+15815it [4:38:01 bound:598 nc:2511 ncall:1.8e+07 eff:0.1% logz-ratio=523.84+/-0.24 dlogz:6.67>0.1]
+15863it [4:39:36 bound:600 nc:2579 ncall:1.9e+07 eff:0.1% logz-ratio=523.92+/-0.24 dlogz:6.95>0.1]
+15911it [4:41:16 bound:602 nc:1919 ncall:1.9e+07 eff:0.1% logz-ratio=524.00+/-0.24 dlogz:6.77>0.1]
+15958it [4:42:53 bound:604 nc:2437 ncall:1.9e+07 eff:0.1% logz-ratio=524.08+/-0.24 dlogz:6.6>0.1]
+16005it [4:44:20 bound:606 nc:3054 ncall:1.9e+07 eff:0.1% logz-ratio=524.16+/-0.25 dlogz:6.42>0.1]
+16051it [4:45:52 bound:608 nc:2501 ncall:1.9e+07 eff:0.1% logz-ratio=524.24+/-0.25 dlogz:6.73>0.1]
+16097it [4:47:39 bound:610 nc:2750 ncall:1.9e+07 eff:0.1% logz-ratio=524.31+/-0.25 dlogz:6.57>0.1]
+21:38 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+16121it [4:49:13 bound:611 nc:2628 ncall:1.9e+07 eff:0.1% logz-ratio=524.35+/-0.25 dlogz:6.48>0.1]
+16168it [4:50:57 bound:613 nc:2981 ncall:1.9e+07 eff:0.1% logz-ratio=524.42+/-0.25 dlogz:6.32>0.1]
+16215it [4:52:41 bound:615 nc:2551 ncall:1.9e+07 eff:0.1% logz-ratio=524.48+/-0.25 dlogz:6.16>0.1]
+16261it [4:54:11 bound:617 nc:2159 ncall:2.0e+07 eff:0.1% logz-ratio=524.55+/-0.25 dlogz:6>0.1]
+16307it [4:56:02 bound:619 nc:3067 ncall:2.0e+07 eff:0.1% logz-ratio=524.61+/-0.25 dlogz:5.85>0.1]
+16354it [4:57:40 bound:621 nc:2534 ncall:2.0e+07 eff:0.1% logz-ratio=524.68+/-0.25 dlogz:5.69>0.1]
+21:49 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+16380it [4:59:11 bound:622 nc:3140 ncall:2.0e+07 eff:0.1% logz-ratio=524.71+/-0.25 dlogz:5.6>0.1]
+16426it [5:00:46 bound:624 nc:2671 ncall:2.0e+07 eff:0.1% logz-ratio=524.77+/-0.25 dlogz:5.46>0.1]
+16474it [5:02:38 bound:626 nc:2978 ncall:2.0e+07 eff:0.1% logz-ratio=524.82+/-0.25 dlogz:5.3>0.1]
+16522it [5:04:23 bound:628 nc:1974 ncall:2.0e+07 eff:0.1% logz-ratio=524.88+/-0.25 dlogz:5.15>0.1]
+16570it [5:06:08 bound:630 nc:2464 ncall:2.0e+07 eff:0.1% logz-ratio=524.94+/-0.25 dlogz:5>0.1]
+16618it [5:07:38 bound:632 nc:1598 ncall:2.1e+07 eff:0.1% logz-ratio=524.99+/-0.25 dlogz:4.85>0.1]
+16664it [5:09:27 bound:634 nc:2509 ncall:2.1e+07 eff:0.1% logz-ratio=525.04+/-0.25 dlogz:4.71>0.1]
+22:00 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+16688it [5:11:00 bound:635 nc:2630 ncall:2.1e+07 eff:0.1% logz-ratio=525.07+/-0.25 dlogz:4.64>0.1]
+16733it [5:12:45 bound:637 nc:2804 ncall:2.1e+07 eff:0.1% logz-ratio=525.11+/-0.25 dlogz:4.5>0.1]
+16781it [5:14:32 bound:639 nc:2935 ncall:2.1e+07 eff:0.1% logz-ratio=525.16+/-0.25 dlogz:4.36>0.1]
+16804it [5:15:35 bound:640 nc:2856 ncall:2.1e+07 eff:0.1% logz-ratio=525.19+/-0.25 dlogz:4.29>0.1]
+16852it [5:17:27 bound:642 nc:3047 ncall:2.1e+07 eff:0.1% logz-ratio=525.23+/-0.25 dlogz:4.15>0.1]
+16899it [5:19:12 bound:644 nc:2618 ncall:2.1e+07 eff:0.1% logz-ratio=525.28+/-0.25 dlogz:4.01>0.1]
+16946it [5:21:00 bound:646 nc:2112 ncall:2.1e+07 eff:0.1% logz-ratio=525.32+/-0.25 dlogz:3.88>0.1]
+22:12 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+16970it [5:22:42 bound:647 nc:3254 ncall:2.2e+07 eff:0.1% logz-ratio=525.35+/-0.25 dlogz:3.81>0.1]
+17016it [5:24:33 bound:649 nc:3197 ncall:2.2e+07 eff:0.1% logz-ratio=525.39+/-0.25 dlogz:3.68>0.1]
+17063it [5:26:24 bound:651 nc:2377 ncall:2.2e+07 eff:0.1% logz-ratio=525.43+/-0.25 dlogz:3.54>0.1]
+17111it [5:28:14 bound:653 nc:2955 ncall:2.2e+07 eff:0.1% logz-ratio=525.47+/-0.25 dlogz:3.41>0.1]
+17158it [5:30:04 bound:655 nc:3257 ncall:2.2e+07 eff:0.1% logz-ratio=525.51+/-0.25 dlogz:3.28>0.1]
+17206it [5:31:55 bound:657 nc:2497 ncall:2.2e+07 eff:0.1% logz-ratio=525.55+/-0.25 dlogz:3.16>0.1]
+22:23 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+17228it [5:33:35 bound:658 nc:3020 ncall:2.2e+07 eff:0.1% logz-ratio=525.56+/-0.25 dlogz:3.1>0.1]
+17275it [5:35:28 bound:660 nc:2764 ncall:2.2e+07 eff:0.1% logz-ratio=525.60+/-0.25 dlogz:2.98>0.1]
+17299it [5:36:31 bound:661 nc:3423 ncall:2.3e+07 eff:0.1% logz-ratio=525.61+/-0.25 dlogz:2.91>0.1]
+17347it [5:38:25 bound:663 nc:2941 ncall:2.3e+07 eff:0.1% logz-ratio=525.65+/-0.25 dlogz:2.79>0.1]
+17394it [5:40:07 bound:665 nc:2801 ncall:2.3e+07 eff:0.1% logz-ratio=525.68+/-0.25 dlogz:2.68>0.1]
+17441it [5:42:00 bound:667 nc:3647 ncall:2.3e+07 eff:0.1% logz-ratio=525.71+/-0.25 dlogz:2.56>0.1]
+22:34 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+17464it [5:43:42 bound:668 nc:2931 ncall:2.3e+07 eff:0.1% logz-ratio=525.72+/-0.25 dlogz:2.5>0.1]
+17511it [5:45:38 bound:670 nc:2620 ncall:2.3e+07 eff:0.1% logz-ratio=525.75+/-0.25 dlogz:2.39>0.1]
+17558it [5:47:21 bound:672 nc:2915 ncall:2.3e+07 eff:0.1% logz-ratio=525.78+/-0.25 dlogz:2.28>0.1]
+17604it [5:49:16 bound:674 nc:2194 ncall:2.3e+07 eff:0.1% logz-ratio=525.81+/-0.25 dlogz:2.18>0.1]
+17652it [5:51:09 bound:676 nc:2886 ncall:2.4e+07 eff:0.1% logz-ratio=525.83+/-0.25 dlogz:2.07>0.1]
+17675it [5:52:09 bound:677 nc:3306 ncall:2.4e+07 eff:0.1% logz-ratio=525.85+/-0.25 dlogz:2.02>0.1]
+17722it [5:54:07 bound:679 nc:3492 ncall:2.4e+07 eff:0.1% logz-ratio=525.87+/-0.25 dlogz:1.92>0.1]
+22:45 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+17745it [5:55:56 bound:680 nc:3262 ncall:2.4e+07 eff:0.1% logz-ratio=525.88+/-0.25 dlogz:1.87>0.1]
+17793it [5:57:54 bound:682 nc:2845 ncall:2.4e+07 eff:0.1% logz-ratio=525.91+/-0.25 dlogz:1.77>0.1]
+17841it [5:59:46 bound:684 nc:3184 ncall:2.4e+07 eff:0.1% logz-ratio=525.93+/-0.25 dlogz:1.67>0.1]
+17865it [6:00:49 bound:685 nc:3308 ncall:2.4e+07 eff:0.1% logz-ratio=525.94+/-0.25 dlogz:2.16>0.1]
+17912it [6:02:46 bound:687 nc:3128 ncall:2.4e+07 eff:0.1% logz-ratio=525.96+/-0.25 dlogz:2.06>0.1]
+17958it [6:04:31 bound:689 nc:3393 ncall:2.5e+07 eff:0.1% logz-ratio=525.98+/-0.25 dlogz:1.97>0.1]
+17982it [6:05:33 bound:690 nc:3489 ncall:2.5e+07 eff:0.1% logz-ratio=525.99+/-0.25 dlogz:1.92>0.1]
+22:56 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+18005it [6:07:17 bound:691 nc:2545 ncall:2.5e+07 eff:0.1% logz-ratio=526.00+/-0.25 dlogz:1.87>0.1]
+18053it [6:09:23 bound:693 nc:2916 ncall:2.5e+07 eff:0.1% logz-ratio=526.02+/-0.25 dlogz:1.77>0.1]
+18077it [6:10:33 bound:694 nc:3013 ncall:2.5e+07 eff:0.1% logz-ratio=526.03+/-0.25 dlogz:1.72>0.1]
+18101it [6:11:44 bound:695 nc:3566 ncall:2.5e+07 eff:0.1% logz-ratio=526.04+/-0.25 dlogz:1.68>0.1]
+18123it [6:12:52 bound:696 nc:3425 ncall:2.5e+07 eff:0.1% logz-ratio=526.05+/-0.25 dlogz:1.64>0.1]
+18147it [6:13:58 bound:697 nc:3137 ncall:2.5e+07 eff:0.1% logz-ratio=526.06+/-0.25 dlogz:1.59>0.1]
+18171it [6:15:07 bound:698 nc:3533 ncall:2.5e+07 eff:0.1% logz-ratio=526.07+/-0.25 dlogz:1.54>0.1]
+18194it [6:16:17 bound:699 nc:3068 ncall:2.5e+07 eff:0.1% logz-ratio=526.08+/-0.25 dlogz:1.5>0.1]
+18218it [6:17:25 bound:700 nc:3138 ncall:2.5e+07 eff:0.1% logz-ratio=526.08+/-0.25 dlogz:1.46>0.1]
+23:08 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+18242it [6:19:24 bound:701 nc:3142 ncall:2.5e+07 eff:0.1% logz-ratio=526.09+/-0.25 dlogz:1.42>0.1]
+18265it [6:20:33 bound:702 nc:5475 ncall:2.6e+07 eff:0.1% logz-ratio=526.10+/-0.25 dlogz:1.38>0.1]
+18313it [6:22:32 bound:704 nc:3010 ncall:2.6e+07 eff:0.1% logz-ratio=526.12+/-0.25 dlogz:1.29>0.1]
+18359it [6:24:25 bound:706 nc:6323 ncall:2.6e+07 eff:0.1% logz-ratio=526.13+/-0.25 dlogz:1.22>0.1]
+18406it [6:26:21 bound:708 nc:6195 ncall:2.6e+07 eff:0.1% logz-ratio=526.14+/-0.25 dlogz:1.14>0.1]
+18430it [6:27:30 bound:709 nc:3242 ncall:2.6e+07 eff:0.1% logz-ratio=526.15+/-0.25 dlogz:1.27>0.1]
+18453it [6:28:35 bound:710 nc:2524 ncall:2.6e+07 eff:0.1% logz-ratio=526.16+/-0.25 dlogz:1.23>0.1]
+23:19 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+18477it [6:30:23 bound:711 nc:3494 ncall:2.6e+07 eff:0.1% logz-ratio=526.17+/-0.25 dlogz:1.19>0.1]
+18525it [6:32:33 bound:713 nc:3079 ncall:2.6e+07 eff:0.1% logz-ratio=526.18+/-0.25 dlogz:1.12>0.1]
+18548it [6:33:40 bound:714 nc:3152 ncall:2.6e+07 eff:0.1% logz-ratio=526.18+/-0.25 dlogz:1.08>0.1]
+18572it [6:34:47 bound:715 nc:2909 ncall:2.6e+07 eff:0.1% logz-ratio=526.19+/-0.25 dlogz:1.05>0.1]
+18595it [6:35:49 bound:716 nc:6131 ncall:2.7e+07 eff:0.1% logz-ratio=526.20+/-0.25 dlogz:1.1>0.1]
+18643it [6:37:45 bound:718 nc:2988 ncall:2.7e+07 eff:0.1% logz-ratio=526.21+/-0.25 dlogz:1.03>0.1]
+18690it [6:39:26 bound:720 nc:2534 ncall:2.7e+07 eff:0.1% logz-ratio=526.22+/-0.25 dlogz:0.968>0.1]
+23:30 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+18714it [6:41:08 bound:721 nc:3517 ncall:2.7e+07 eff:0.1% logz-ratio=526.22+/-0.25 dlogz:0.935>0.1]
+18737it [6:42:14 bound:722 nc:3689 ncall:2.7e+07 eff:0.1% logz-ratio=526.23+/-0.25 dlogz:0.904>0.1]
+18761it [6:43:25 bound:723 nc:3243 ncall:2.7e+07 eff:0.1% logz-ratio=526.24+/-0.25 dlogz:0.952>0.1]
+18784it [6:44:38 bound:724 nc:3582 ncall:2.7e+07 eff:0.1% logz-ratio=526.24+/-0.25 dlogz:0.921>0.1]
+18808it [6:45:49 bound:725 nc:3077 ncall:2.7e+07 eff:0.1% logz-ratio=526.25+/-0.25 dlogz:0.889>0.1]
+18831it [6:46:56 bound:726 nc:3760 ncall:2.7e+07 eff:0.1% logz-ratio=526.25+/-0.25 dlogz:0.86>0.1]
+18854it [6:48:02 bound:727 nc:3108 ncall:2.7e+07 eff:0.1% logz-ratio=526.25+/-0.25 dlogz:0.831>0.1]
+18877it [6:49:13 bound:728 nc:2847 ncall:2.7e+07 eff:0.1% logz-ratio=526.26+/-0.25 dlogz:0.803>0.1]
+18901it [6:50:19 bound:729 nc:3579 ncall:2.8e+07 eff:0.1% logz-ratio=526.26+/-0.25 dlogz:0.774>0.1]
+23:41 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+18923it [6:52:15 bound:730 nc:2662 ncall:2.8e+07 eff:0.1% logz-ratio=526.27+/-0.25 dlogz:0.748>0.1]
+18947it [6:53:15 bound:731 nc:2646 ncall:2.8e+07 eff:0.1% logz-ratio=526.27+/-0.25 dlogz:0.721>0.1]
+18971it [6:54:23 bound:732 nc:3150 ncall:2.8e+07 eff:0.1% logz-ratio=526.28+/-0.25 dlogz:0.695>0.1]
+19017it [6:56:35 bound:734 nc:2936 ncall:2.8e+07 eff:0.1% logz-ratio=526.28+/-0.25 dlogz:0.646>0.1]
+19039it [6:57:43 bound:735 nc:2955 ncall:2.8e+07 eff:0.1% logz-ratio=526.29+/-0.25 dlogz:0.623>0.1]
+19063it [6:58:46 bound:736 nc:3391 ncall:2.8e+07 eff:0.1% logz-ratio=526.29+/-0.25 dlogz:0.6>0.1]
+19111it [7:00:49 bound:738 nc:2832 ncall:2.8e+07 eff:0.1% logz-ratio=526.30+/-0.25 dlogz:0.554>0.1]
+23:53 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+19135it [7:02:45 bound:739 nc:3627 ncall:2.8e+07 eff:0.1% logz-ratio=526.30+/-0.25 dlogz:0.533>0.1]
+19181it [7:04:25 bound:741 nc:4619 ncall:2.8e+07 eff:0.1% logz-ratio=526.31+/-0.25 dlogz:0.493>0.1]
+19228it [7:06:06 bound:743 nc:3371 ncall:2.9e+07 eff:0.1% logz-ratio=526.32+/-0.25 dlogz:0.455>0.1]
+19275it [7:07:54 bound:745 nc:3500 ncall:2.9e+07 eff:0.1% logz-ratio=526.32+/-0.25 dlogz:0.419>0.1]
+19322it [7:09:45 bound:747 nc:3270 ncall:2.9e+07 eff:0.1% logz-ratio=526.33+/-0.25 dlogz:0.386>0.1]
+19345it [7:10:48 bound:748 nc:3542 ncall:2.9e+07 eff:0.1% logz-ratio=526.33+/-0.25 dlogz:0.371>0.1]
+19369it [7:11:51 bound:749 nc:3965 ncall:2.9e+07 eff:0.1% logz-ratio=526.34+/-0.25 dlogz:0.355>0.1]
+19417it [7:13:45 bound:751 nc:3740 ncall:2.9e+07 eff:0.1% logz-ratio=526.34+/-0.25 dlogz:0.326>0.1]
+00:05 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+19440it [7:15:34 bound:752 nc:3709 ncall:2.9e+07 eff:0.1% logz-ratio=526.34+/-0.25 dlogz:0.313>0.1]
+19488it [7:17:31 bound:754 nc:3832 ncall:3.0e+07 eff:0.1% logz-ratio=526.35+/-0.25 dlogz:0.286>0.1]
+19511it [7:18:42 bound:755 nc:3090 ncall:3.0e+07 eff:0.1% logz-ratio=526.35+/-0.25 dlogz:0.275>0.1]
+19535it [7:19:50 bound:756 nc:3240 ncall:3.0e+07 eff:0.1% logz-ratio=526.36+/-0.25 dlogz:0.263>0.1]
+19559it [7:21:03 bound:757 nc:3675 ncall:3.0e+07 eff:0.1% logz-ratio=526.36+/-0.26 dlogz:0.336>0.1]
+19583it [7:22:17 bound:758 nc:3408 ncall:3.0e+07 eff:0.1% logz-ratio=526.36+/-0.26 dlogz:0.322>0.1]
+19606it [7:23:33 bound:759 nc:3701 ncall:3.0e+07 eff:0.1% logz-ratio=526.36+/-0.26 dlogz:0.309>0.1]
+19630it [7:24:45 bound:760 nc:2781 ncall:3.0e+07 eff:0.1% logz-ratio=526.36+/-0.26 dlogz:0.355>0.1]
+00:15 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+19651it [7:26:48 bound:761 nc:3314 ncall:3.0e+07 eff:0.1% logz-ratio=526.37+/-0.26 dlogz:0.342>0.1]
+19675it [7:27:56 bound:762 nc:3340 ncall:3.0e+07 eff:0.1% logz-ratio=526.37+/-0.26 dlogz:0.328>0.1]
+19699it [7:29:03 bound:763 nc:3563 ncall:3.0e+07 eff:0.1% logz-ratio=526.37+/-0.26 dlogz:0.314>0.1]
+19723it [7:30:06 bound:764 nc:3354 ncall:3.0e+07 eff:0.1% logz-ratio=526.37+/-0.26 dlogz:0.301>0.1]
+19746it [7:31:21 bound:765 nc:2558 ncall:3.0e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.288>0.1]
+19770it [7:32:29 bound:766 nc:4001 ncall:3.0e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.276>0.1]
+19794it [7:33:39 bound:767 nc:3508 ncall:3.1e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.264>0.1]
+19817it [7:34:45 bound:768 nc:3136 ncall:3.1e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.254>0.1]
+19839it [7:35:58 bound:769 nc:7451 ncall:3.1e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.243>0.1]
+00:27 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+19862it [7:38:10 bound:770 nc:3211 ncall:3.1e+07 eff:0.1% logz-ratio=526.38+/-0.26 dlogz:0.233>0.1]
+19885it [7:39:24 bound:771 nc:3558 ncall:3.1e+07 eff:0.1% logz-ratio=526.39+/-0.26 dlogz:0.224>0.1]
+19908it [7:40:25 bound:772 nc:3655 ncall:3.1e+07 eff:0.1% logz-ratio=526.39+/-0.26 dlogz:0.214>0.1]
+19955it [7:42:22 bound:774 nc:3521 ncall:3.1e+07 eff:0.1% logz-ratio=526.39+/-0.26 dlogz:0.196>0.1]
+20002it [7:44:21 bound:776 nc:3291 ncall:3.1e+07 eff:0.1% logz-ratio=526.39+/-0.26 dlogz:0.18>0.1]
+20048it [7:46:15 bound:778 nc:3112 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.165>0.1]
+20072it [7:47:16 bound:779 nc:3112 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.157>0.1]
+00:38 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+20094it [7:49:18 bound:780 nc:6859 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.151>0.1]
+20117it [7:50:23 bound:781 nc:3381 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.144>0.1]
+20140it [7:51:24 bound:782 nc:3879 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.138>0.1]
+20164it [7:52:25 bound:783 nc:3422 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.212>0.1]
+20188it [7:53:26 bound:784 nc:3875 ncall:3.2e+07 eff:0.1% logz-ratio=526.40+/-0.26 dlogz:0.203>0.1]
+20212it [7:54:28 bound:785 nc:2700 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.194>0.1]
+20235it [7:55:33 bound:786 nc:3693 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.186>0.1]
+20259it [7:56:46 bound:787 nc:3876 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.178>0.1]
+20283it [7:57:51 bound:788 nc:4047 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.17>0.1]
+20307it [7:59:00 bound:789 nc:4057 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.162>0.1]
+00:50 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+20308it [8:00:01 bound:789 nc:3583 ncall:3.2e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.162>0.1]
+20330it [8:01:06 bound:790 nc:3895 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.156>0.1]
+20350it [8:02:12 bound:791 nc:3569 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.15>0.1]
+20373it [8:03:25 bound:792 nc:3884 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.143>0.1]
+20396it [8:04:33 bound:793 nc:3557 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.137>0.1]
+20419it [8:05:40 bound:794 nc:4077 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.131>0.1]
+20442it [8:06:46 bound:795 nc:3826 ncall:3.3e+07 eff:0.1% logz-ratio=526.41+/-0.26 dlogz:0.126>0.1]
+20489it [8:08:52 bound:797 nc:4047 ncall:3.3e+07 eff:0.1% logz-ratio=526.42+/-0.26 dlogz:0.115>0.1]
+20513it [8:10:01 bound:798 nc:2453 ncall:3.3e+07 eff:0.1% logz-ratio=526.42+/-0.26 dlogz:0.11>0.1]
+01:01 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+20537it [8:12:10 bound:799 nc:3858 ncall:3.3e+07 eff:0.1% logz-ratio=526.42+/-0.26 dlogz:0.105>0.1]
+20561it [8:13:15 bound:800 nc:3991 ncall:3.3e+07 eff:0.1% logz-ratio=526.42+/-0.26 dlogz:0.1>0.1]
+01:04 bilby INFO    : Written checkpoint file gw/runs/inj_A50/A1_fcut458_np24/inj_timing_resume.pickle
+01:04 bilby INFO    : Starting to close worker pool.
+01:04 bilby INFO    : Finished closing worker pool.
+01:04 bilby INFO    : Rejection sampling nested samples to obtain 3194 posterior samples
+01:04 bilby INFO    : Sampling time: 8:14:14.809130
+01:04 bilby WARNING : Result.save_to_file called with extension=True. This will default to json, and ignore the extension from the filename. This behaviour is deprecated and will be removed. 
+01:04 bilby WARNING : Result.save_to_file called with extension=True. This will default to json, and ignore the extension from the filename. This behaviour is deprecated and will be removed. 
+01:04 bilby INFO    : Summary of results:
+nsamples: 3194
+ln_noise_evidence: -570.048
+ln_evidence: -43.605 +/-  0.291
+ln_bayes_factor: 526.443 +/-  0.291
+

@@ -1,11 +1,35 @@
 {
   "title": "Rotating black shells: code, results and figure data",
   "upload_type": "software",
-  "description": "Code, results and figure data accompanying the papers on the rotating black shell, a horizonless black-hole mimicker: its construction at all spins, its thermodynamics and its electromagnetic observables, and the companion paper on gravitational-wave and pulsar tests.",
+  "description": "Code, results and figure data accompanying the papers on the rotating black shell, a horizonless black-hole mimicker: its construction at all spins, its thermodynamics and its electromagnetic observables, and its tests with gravitational waves (GW241011, Fisher forecasts, simulated signals) and pulsar timing around Sgr A*.",
   "creators": [
-    {"name": "Giri, Suvendu", "affiliation": "Uppsala University"},
-    {"name": "Danielsson, Ulf", "affiliation": "Uppsala University"}
+    {
+      "name": "Giri, Suvendu",
+      "affiliation": "Uppsala University"
+    },
+    {
+      "name": "Danielsson, Ulf",
+      "affiliation": "Uppsala University"
+    }
   ],
   "license": "MIT",
-  "keywords": ["black-hole mimicker", "black shell", "general relativity", "Kerr", "ray tracing", "X-ray spectroscopy"]
+  "keywords": [
+    "black-hole mimicker",
+    "black shell",
+    "general relativity",
+    "Kerr",
+    "ray tracing",
+    "X-ray spectroscopy",
+    "gravitational waves",
+    "spin-induced quadrupole",
+    "pulsar timing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.06195",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    }
+  ]
 }

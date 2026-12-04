@@ -1,3 +1,373 @@
 \section{Gravitational waves and pulsar timing}\label{sec:gw}
-The code of the \GWP{} will be added to this repository, in the folder \code{gw/}, when that paper appears, and this section
-will then describe it.
+
+The \GWP{} asks whether the spin-induced quadrupole of the rotating black shell can be told apart from that of a Kerr
+black hole. It compares the shell's prediction with the public LVK posteriors of GW241011, forecasts the separation for
+future detectors with Fisher matrices and simulated signals, and forecasts the same test with a pulsar around Sgr~A*.
+The code is in \code{gw/}; the physics and the results are in the Methods section of the \GWP{}. Two Python
+environments are used: the one of \code{requirements.txt} for the reanalysis of the posteriors, the pulsar forecast and
+Figs.~1--4, and the one of \code{gw/requirements_gw.txt} (Python~3.12 with bilby~2.8.2, dynesty~3.1.0 and
+LALSuite~8.0.2) for everything that generates waveforms. Figure~\ref{fig:gwpipe} shows how the parts are connected.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm]
+  \node[file] (rows) {thermal\_combined\_fine.pkl\\$\kappa(\chi)$, $J_3$ ratio};
+  \node[file,below=of rows] (lvk) {LVK release (Zenodo)\\posteriors, PSDs, priors};
+  \node[stage,right=of rows] (wf) {quadrupole in the waveform\\\texttt{tiger\_siqm.py}, \texttt{shell\_phase.py}};
+  \node[stage,right=of lvk] (rw) {reanalysis of the posteriors\\\texttt{siqm\_reweight.py}, Fig.~2};
+  \node[stage,right=of wf,yshift=4mm] (fi) {Fisher forecasts\\\texttt{fisher\_*.py}, Fig.~3};
+  \node[stage,below=2mm of fi] (inj) {simulated signals\\\texttt{run\_injection.sh}};
+  \node[stage,below=2mm of inj] (cmp) {LVK likelihoods\\\texttt{fit\_lvk\_branch\_*.py}};
+  \node[stage,below=7mm of rw] (pt) {pulsar timing around Sgr~A*\\\texttt{pulsar\_forecast/}, Fig.~4};
+  \draw[flow] (rows) -- (wf); \draw[flow] (lvk) -- (rw); \draw[flow] (rows.south east) -- (rw.north west);
+  \draw[flow] (wf.east) -- (fi.west); \draw[flow] (wf.east) -- (inj.west); \draw[flow] (wf.east) -- (cmp.west);
+  \draw[flow] (rows.west) -- ++(-3mm,0) |- (pt.west);
+\end{tikzpicture}
+\caption{The gravitational-wave and pulsar code. Grey boxes are inputs, blue boxes computations with their files in
+\code{gw/}. The LVK data release also supplies the source, the noise curves and the priors of the forecasts, the
+simulated signals and the likelihood comparison.}\label{fig:gwpipe}
+\end{figure}
+
+\subsection{The multipoles of the black shell}\label{g-kappa}
+
+Every script reads the quadrupole ratio $\kappa(\chi)=M_2/M_2^\Kerr$ from the rows of the nonlinear solver,
+\code{tidal_ads/nonpert/results/thermal_combined_fine.pkl} (column \code{M2_ratio}; $128$ rows up to $\chi=0.99897$),
+with the series value $\kappa(0)=1.1660405$ added as the first node. Between the nodes we interpolate with a monotone
+piecewise-cubic (PCHIP) interpolant, which follows the rows smoothly and does not overshoot between them; above the last
+row the spin is clipped, where $\kappa$ is already within $10^{-4}$ of one. The ratio of the current octupole,
+$J_3/J_3^\Kerr$ (column \code{J3_ratio}, $1.2881$ at $\chi=0$), is interpolated in the same way and enters only the
+3.5PN variant of the waveform. The deviation from Kerr is written as an amplitude $A$ times the shell's own deviation for
+each body,
+\begin{equation}
+  \delta\kappa_i=A\,[\kappa(a_i)-1],\qquad i=1,2,
+  \label{g-amp}
+\end{equation}
+with $a_i$ the spin magnitude of body $i$, so that $A=0$ is Kerr and $A=1$ the black shell. The phase terms below use
+the spin component along the orbital angular momentum, $\chi_i=a_i\cos(\text{tilt}_i)$, as in the textbook 2PN term.
+
+Fig.~2 of the \GWP{} reads \code{thermal_combined.pkl} instead, which holds the same rows up to $\chi=0.9942$, and
+interpolates linearly; at the spin of GW241011's primary the two interpolants differ by about $10^{-6}$ in $\kappa$. The
+pulsar forecast takes $\kappa$ from \code{tidal_ads/figures/electromagnetic/multipoles_data.csv}, the table of the
+multipole figure of the \EMP{}.
+
+\begin{codemap}
+$\kappa(\chi)$ and $\delta\kappa_i$ of Eq.~\eqref{g-amp} & \code{gw/tiger_siqm.py}: \code{_kappa_table}, \code{DKAPPA_BS}, \code{convert_blackshell_tiger} \\
+$J_3/J_3^\Kerr$ & \code{gw/shell_phase.py}, \code{gw/fisher_inspiral_phase.py}: \code{DLAMBDA_BS} \\
+\end{codemap}
+
+\subsection{The LVK data}\label{g-data}
+
+The LVK data release of GW241011 (Zenodo, doi:10.5281/zenodo.17343574, CC~BY~4.0; $4.1$\,GB) is not in the repository.
+The scripts expect it unpacked in \code{~/gw241011} (\code{extract_siqm_columns.py} also reads the variable
+\code{GW241011_DIR}). We use the two posterior files of the spin-induced-quadrupole test in
+\code{data/spin_induced_quadrupole/}: \code{GW241011_1param_posterior_samples.h5}, the run of the symmetric deviation
+$\delta\kappa_s$ with $\delta\kappa_a=0$, and \code{GW241011_2params_posterior_samples.h5}, the run with $\delta\kappa_1$
+and $\delta\kappa_2$ independent. From the first file we read, besides the samples, the stored log-likelihood of each
+sample (its maximum is the source of all forecasts and simulated signals), the noise power spectral densities of H1 and
+V1, the configuration of the run (trigger time, band $20$--$1792$\,Hz, reference frequency $60$\,Hz) and the priors,
+which are stored as bilby expressions and evaluated as such. The release also holds the posterior of GW190412 from the
+same test (\code{GW190412_2311.05506.h5}).
+
+Two small tables derived from the release are in \code{gw/data/}, so that the reanalysis and Fig.~2 run without it.
+\code{siqm_columns.npz} (\code{extract_siqm_columns.py}) holds the columns we need of the resampled posteriors of the two
+runs ($7342$ and $4116$ samples): the spins and their tilts, the mass ratio, $\chi_{\rm eff}$, $\chi_p$ and the
+deviations. \code{siqm_gw190412.npz} (\code{extract_gw190412.py}) holds the same for GW190412 ($21612$ samples). The
+strain is needed only to recompute LVK's likelihoods (Sec.~\ref{g-lvk}). We take the public O4b strain from GWOSC
+(16\,kHz files of $4096$\,s for H1 and V1, in \code{~/gw241011/strain/}) and resample it to $4096$\,Hz.
+
+\begin{codemap}
+posterior columns of GW241011; of GW190412 & \code{gw/extract_siqm_columns.py}; \code{gw/extract_gw190412.py} \\
+LVK's configuration, noise curves, priors; strain & \code{gw/run_gw241011_dks.py}: \code{g}, \code{priors}, \code{interferometers} \\
+\end{codemap}
+
+\subsection{Reanalysis of the public posteriors}\label{g-reweight}
+
+No new parameter estimation is needed to compare the prediction with LVK's result. \code{gw/figures/fig2_quadrupole.py}
+evaluates $\kappa(\chi_1)-1$ at the 5th, 50th and 95th percentiles of the primary's spin, which gives the band and line
+of Fig.~2c,d. Because $\delta\kappa_s$ and $\chi_1$ are correlated, the script also forms for every posterior sample the
+residual $r=\delta\kappa-[\kappa(\chi_1)-1]$, with the prediction at that sample's own spin, and writes its percentiles,
+the correlation coefficient and the posterior mass beyond the prediction and beyond Kerr to
+\code{fig2_quadrupole_data.md}.
+
+The Bayes factor of the black shell relative to Kerr is computed in \code{gw/siqm_reweight.py}. With a prior on
+$\delta\kappa$ that is uniform and independent of the other parameters $\theta$, the marginal likelihood of the
+hypothesis $\delta\kappa=A\,\delta\kappa_{\rm sh}(\theta)$ is, up to a constant, the posterior density of
+$r_A=\delta\kappa-A\,\delta\kappa_{\rm sh}(\theta)$ at $r_A=0$ (a generalized Savage--Dickey ratio), and
+$B=L(1)/L(0)$. For the symmetric run the script maps the two bodies onto the single parameter through the 2PN weights,
+\begin{equation}
+  \delta\kappa_{\rm eff}(\theta)=\frac{\sum_iw_i\,[\kappa(a_i)-1]}{\sum_iw_i},\qquad
+  w_i=X_i^2a_i^2\,(3\cos^2\text{tilt}_i-1)\quad\text{or}\quad w_i=X_i^2a_i^2,
+  \label{g-eff}
+\end{equation}
+with $X_i=m_i/M$; the first is the orbit-averaged form, the second the aligned-spin form, and both are computed. For the
+independent run only the primary is compared, through the one-dimensional density of $\delta\kappa_1-A[\kappa(a_1)-1]$,
+with $\delta\kappa_2$ marginalized; $\delta\kappa_2$ is constrained only by its prior, so the two-dimensional density
+near the prediction is not determined by the samples.
+
+The densities are Gaussian kernel estimates evaluated on a grid of $A$ from $-6$ to $15$ in steps of $0.05$. The
+posterior of $\delta\kappa_s$ has a narrow core on broad wings, and the default kernel width (Scott's rule, about $0.12$)
+smooths the core away, so we use fixed absolute widths: $0.01$ for the quoted values, with a scan from $0.005$ to $0.03$
+written next to them. The statistical error comes from $100$ bootstrap resamplings of the posterior samples. The script
+also treats GW190412 and the product of the likelihoods of the two events, since $A$ is common to all events. The
+output is \code{gw/results/siqm_reweight.txt}, with the curves $\ln L(A)$ in \code{siqm_reweight.json}.
+
+\begin{codemap}
+prediction band, per-sample residual (Fig.~2) & \code{gw/figures/fig2_quadrupole.py} \\
+$\delta\kappa_{\rm eff}$ of Eq.~\eqref{g-eff}; Savage--Dickey ratio & \code{gw/siqm_reweight.py}: \code{weights}, \code{dk_eff}; \code{logL_1d}, \code{width_scan} \\
+bootstrap, summary & \code{gw/siqm_reweight.py}: \code{boot}, \code{summary} \\
+\end{codemap}
+
+\subsection{The quadrupole in the waveform}\label{g-waveform}
+
+Public LALSuite does not include the spin-induced quadrupole in IMRPhenomXPHM, the model of the LVK analysis: XPHM
+ignores the parameters \code{dQuadMon1} and \code{dQuadMon2}. We put it in by two routes.
+
+\paragraph{The TIGER parametrization.} XPHM accepts the parameters of LVK's public TIGER test, \code{NonGRDChi4} and
+\code{NonGRDChi6}, which rescale the 2PN and 3PN coefficients of its inspiral phase. In the TaylorF2 phase the
+quadrupole changes exactly these two coefficients and no other (\code{validate_tiger_siqm.py}, check~1), so
+\begin{equation}
+  \texttt{NonGRDChi4}=\Delta\varphi_4^{\rm Q}/c_4(\eta),\qquad \texttt{NonGRDChi6}=\Delta\varphi_6^{\rm Q}/c_6(\eta)
+\end{equation}
+reproduces it. Here $\Delta\varphi_k^{\rm Q}$ is the change of the TaylorF2 coefficient that LALSimulation's function
+\code{SimInspiralTaylorF2AlignedPhasing} returns with and without \code{dQuadMon}, $c_4$ is the non-spinning 2PN coefficient,
+which a unit \code{NonGRDChi4} multiplies, and $c_6$ is the coefficient that a unit \code{NonGRDChi6} adds in XPHM. The
+latter differs from TaylorF2's by $11$--$15\%$, so we measure it: for each symmetric mass ratio $\eta$ the script
+generates IMRPhenomXAS with $\texttt{NonGRDChi6}=0.01$ and fits the phase difference from $15$ to $60$\,Hz with $v$, a
+constant and a term linear in $f$. The values at $44$ mass ratios from $0.04$ to $0.25$ are stored in
+\code{gw/results/tiger_c6_table.npz} and interpolated with PCHIP. With the mapped coefficients TaylorF2 reproduces the
+quadrupole phase to $2\times10^{-12}$\,rad, and in each higher harmonic the shift is $m/2$ times that of the dominant
+one. XPHM applies the TIGER coefficients only in its inspiral region. \code{check_tiger_postinspiral.py} computes,
+harmonic by harmonic, the phase difference between $A=1$ (or $10$) and $A=0$; for GW241011 it becomes linear in $f$, a
+time and phase shift without information, above $207$\,Hz in the dominant harmonic and above the same orbital frequency
+in the others (\code{gw/results/tiger_postinspiral.txt}).
+
+For the likelihood we use bilby's multibanding likelihood with the frequency-sequence interface of XPHM
+(\code{tiger_sequence}), with XPHM's own multibanding switched off (\code{PhenomXHMThresholdMband} and
+\code{PhenomXPHMThresholdMband} set to $0$), since it adds noise of a few tenths in $\ln L$; bilby's relative binning
+does not work with XPHM. The conversion functions turn $(\delta\kappa_s,\delta\kappa_a)$ or $A$ into the two TIGER
+parameters at every likelihood call.
+
+\paragraph{The analytic phase.} As an independent implementation, \code{gw/shell_phase.py} adds the post-Newtonian phase
+of the spin-induced moments to the finished Kerr waveform,
+\begin{equation}
+  \phi_Q(f)=\frac{3}{128X_1X_2}\big[c_2v^{-1}+c_3v+c_{3.5}v^2\big],\qquad v=(\pi Mf)^{1/3},
+\end{equation}
+with $c_2=-50\sum_i\delta\kappa_iX_i^2\chi_i^2$, $c_3=\sum_i(4703.5/8.4+2935X_i/6-120X_i^2)\,\delta\kappa_iX_i^2\chi_i^2$
+and $c_{3.5}$ the 3.5PN spin--spin tail and cubic-in-spin terms, in which the octupole enters. These are the
+expressions of the public PhenomX tidal models, and \code{gw/SIQM_PHASE_EXPLAINED.md} explains where they come from.
+Model \code{phase23} sets $c_{3.5}=0$; \code{phase235} includes it. XPHM is called once per co-precessing harmonic,
+$(\ell,m)=(2,2),(2,1),(3,3),(3,2),(4,4)$ (option \code{mode_array}); the five calls sum to the full waveform to
+$4\times10^{-16}$. Each harmonic is multiplied by $\exp[-i(m/2)\,\phi_Q(2f/m)]$, the orbital-phase shift at its orbital
+frequency. Above $f_{\rm stop}=458$\,Hz in the dominant harmonic $\phi_Q$ is continued linearly, so the deviation stops
+growing there, and the value and slope of $\phi_Q$ at $60$\,Hz are subtracted, so that $A$ is not degenerate with the
+time and phase of coalescence in the sampler. At rare points the numerical precession angles of a single harmonic cannot
+be built; there all five harmonics are rebuilt with the analytic angles (precession version 223), and the point is
+rejected if that fails too (two such points in $4000$ prior draws). \code{gw/shell_phase_waveform.md} describes the
+construction step by step.
+
+\begin{codemap}
+TIGER map, $c_6$ table, bilby models & \code{gw/tiger_siqm.py}: \code{dchi_from_dquadmon}, \code{_c6_table}, \code{tiger_sequence}, \code{tiger_full} \\
+checks of the map; post-inspiral & \code{gw/validate_tiger_siqm.py}, \code{gw/check_tiger_siqm.py}; \code{gw/check_tiger_postinspiral.py} \\
+analytic phase on every harmonic & \code{gw/shell_phase.py}: \code{phase22}, \code{shell_sequence}, \code{shell_full} \\
+\end{codemap}
+
+\subsection{Fisher forecasts}\label{g-fisher}
+
+The Fisher matrix is $\Gamma_{jk}=\sum_d(\partial_jh_d|\partial_kh_d)$ with $(a|b)=4\,{\rm Re}\int ab^*/S_d\,df$, summed
+over the detectors $d$ of a network, and $\sigma(A)=[(\Gamma^{-1})_{AA}]^{1/2}$. The source is LVK's maximum-likelihood
+sample of the symmetric run, at its distance of $231$\,Mpc and with its sky position and orientation, and the matrix is
+evaluated at Kerr ($A=0$). The $16$ parameters are the chirp mass, the mass ratio, the two spin magnitudes and tilts,
+$\phi_{12}$, $\phi_{JL}$, $\theta_{JN}$, the phase, the polarization angle, the time, $\ln d_L$, the right ascension, the
+declination and $A$ (or $\delta\kappa_s$). The derivatives are central differences with fixed steps (the dictionary
+\code{STEP}: $2\times10^{-3}$ for spins and angles, a relative $2\times10^{-4}$ for the chirp mass, $2\times10^{-5}$\,s
+for the time, $0.2$ for $A$), all multiplied by the environment variable \code{STEP_SCALE}; the derivative with respect
+to $\ln d_L$ is $-h$. The waveforms are computed on a logarithmic grid of $20000$ frequencies from the lower cutoff to
+$2048$\,Hz, or to $458$\,Hz for the inspiral band, and the integrals are done with the trapezoidal rule. Gaussian priors
+as wide as the bounded priors of the real analysis (uniform spins and mass ratio, isotropic angles) are added to the
+diagonal. The outputs also give widths with all steps halved and, in \code{fisher_forecast.py}, with the frequency grid
+doubled.
+
+The precession version of XPHM is set by \code{PHENOMX_PV}. The default of LALSuite, 320, integrates the precession
+angles numerically, and the waveform then has small jumps at isolated values of the spins, so that a finite difference
+across one of them gives a spurious derivative. \code{diag_tiger_spin_jumps.py} finds them by scanning the step sizes
+(\code{SCAN=1}, for chosen parameters with \code{ONLY}) and the version (\code{PV}). All stored forecasts use version
+223, whose analytic angles are smooth in the spins, and steps halved (\code{STEP_SCALE=0.5}), which the Einstein
+Telescope needed for converged derivatives. The noise curves are LVK's for GW241011 (O4: H1 and V1 from $20$\,Hz); A+
+(bilby's \code{Aplus_asd.txt}) or A$\#$ (\code{gw/noise_curves/Asharp_strain.txt}, LIGO-T2300041) for H1 and L1, with
+Virgo at design sensitivity (bilby's \code{AdV_asd.txt}), from $10$\,Hz; and the Einstein Telescope (bilby's
+\code{ET_D_psd.txt}, three interferometers in a triangle) and a 40-km Cosmic Explorer
+(\code{gw/noise_curves/cosmic_explorer_40km_strain.txt}), from $5$\,Hz. The stored results were made, in the environment
+of \code{gw/requirements_gw.txt}, with
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+\code{PHENOMX_PV=223 STEP_SCALE=0.5 python gw/fisher_forecast.py}\\
+\code{PHENOMX_PV=223 STEP_SCALE=0.5 python gw/fisher_inspiral_phase.py}\\
+\code{PHENOMX_PV=223 STEP_SCALE=0.5 OMP_NUM_THREADS=1 python gw/fisher_spin_scan.py}\\
+\hspace{2em}\code{--model TIGER --band full 0.3 0.4 0.5 0.6}\\
+\code{python gw/fisher_spin_scan.py --collect _TIGER_full_pv223}
+\end{tabular}
+\end{center}
+and the same scan for the spins $0.7$, $0.8$, $0.9$, $0.95$ and for \code{--band cut}; their console output is in
+\code{gw/results/pv223_logs/}. The six processes together take about six minutes. \code{fisher_forecast.py} gives the
+TIGER widths over the full band, for $\delta\kappa_s$ and for $A$ (\code{fisher_forecast_pv223.csv}).
+\code{fisher_inspiral_phase.py} gives, with the likelihood cut at $458$\,Hz, the TIGER width and those of the analytic
+phase without and with the 3.5PN terms (\code{fisher_inspiral_phase_pv223.csv}). \code{fisher_spin_scan.py} changes only
+the primary's spin magnitude, from $0.3$ to $0.95$, for O4, A+ and A$\#$
+(\code{fisher_spin_scan_TIGER_full_pv223.csv} and \code{_cut_}). Since $A$ is common to all events, the information of
+independent events adds, and \code{gw/figures/fig3_forecast.py} converts each width into the number $N=[3\sigma(A)]^2$
+of equal events needed for three standard deviations.
+
+\begin{codemap}
+Fisher matrix, networks, steps & \code{gw/fisher_forecast.py}: \code{fisher}, \code{response}, \code{detectors}, \code{NETS}, \code{STEP} \\
+inspiral band, analytic phase & \code{gw/fisher_inspiral_phase.py}: \code{phase22}, \code{response}, \code{detectors} \\
+scan in spin; jumps of version 320 & \code{gw/fisher_spin_scan.py}; \code{gw/diag_tiger_spin_jumps.py} \\
+\end{codemap}
+
+\subsection{Simulated signals}\label{g-inj}
+
+\code{gw/run_injection.sh} runs one injection and recovery with \code{gw/injection_timing.py} (named after its first
+use, a timing test). The set-up is that of LVK's run, taken from \code{run_gw241011_dks.py}: H1 and V1 with LVK's noise
+curves, $32$\,s of data sampled at $4096$\,Hz, $20$--$1792$\,Hz, reference frequency $60$\,Hz. LVK's maximum-likelihood
+sample is injected into zero noise with $A=1$ or, with \code{INJ_A=0}, $A=0$, using the full-grid waveform. The recovery
+uses the multibanding likelihood up to the $(4,4)$ harmonic, with the distance marginalized, the sky in LVK's H1--V1
+frame and the time at H1. The priors are LVK's, without their calibration parameters and quadrupole deviations, plus
+$A\sim U(-50,50)$ (\code{INJ_AMAX}). Injection and recovery both use precession version 320. \code{INJ_MODEL} chooses
+the TIGER map (the default) or the analytic phase (\code{phase23}, \code{phase235}), and \code{INJ_FCUT=458} ends the
+likelihood at $458$\,Hz while the injected signal stays complete. The sampler is dynesty with $500$ live points and
+\code{acceptance-walk} with \code{naccept=60}, run until the remaining evidence is below $0.1$, with a checkpoint
+every ten minutes (\code{INJ_RESUME=1} restarts from it). Since LAL loses memory on failed waveform calls, the worker
+processes are replaced after \code{POOL_MAXTASKS} tasks. With \code{INJ_DRY=1} the script only checks the set-up: the
+log-likelihood at the injection must equal half the squared signal-to-noise ratio, and with \code{INJ_DRYFULL=1} the
+multibanding likelihood is compared with the one on the full frequency grid.
+
+The six stored runs (TIGER over the full band and with the cut, and the analytic phase with the cut, each for $A=1$ and
+$A=0$) are in \code{gw/runs/inj_A50/}, each with its bilby result \code{inj_timing_result.json} and, for the TIGER runs,
+the log. With $24$ worker processes on a computing cluster each TIGER run took $8$--$17$\,h (about $21000$--$23000$
+iterations and $3.3$--$3.9\times10^7$ likelihood calls), and each run with the analytic phase $27$--$37$\,h.
+\code{gw/analyse_injections.py} reads the four TIGER runs. It writes the posterior of $A$, the Savage--Dickey ratio
+$p(A=1)/p(A=0)$ from kernel estimates of several widths with a bootstrap error, the correlation of $A$ with $a_1$ and
+the sampler statistics to \code{gw/results/inj_A50_summary.md} (and \code{.txt}), next to the Fisher widths of
+Sec.~\ref{g-fisher}. The percentiles of all six runs are in \code{gw/results/inj_A50_corner.md}.
+
+To see whether the offset of the posterior of $A$ in the runs with the analytic phase comes from the likelihood or from
+the prior, \code{gw/profile_A_phase23.py} computes the profile likelihood: at $14$ fixed values of $A$ it maximizes
+$\ln L$ over the other $14$ sampled parameters with the Nelder--Mead method, from the five best posterior samples near
+that $A$ and within the prior bounds ($4000$ calls each), and compares the result with the posterior mass near each $A$
+(\code{gw/runs/profile_A_phase23/profile.md}).
+
+\begin{codemap}
+injection and recovery; options & \code{gw/injection_timing.py}; \code{gw/run_injection.sh} \\
+summary of the runs; profile likelihood & \code{gw/analyse_injections.py}; \code{gw/profile_A_phase23.py} \\
+\end{codemap}
+
+\subsection{Comparison with the published LVK analysis}\label{g-lvk}
+
+We compare our implementation with LVK's by recomputing the likelihood at LVK's posterior samples, for which LVK
+stored their own value. \code{run_gw241011_dks.py check} does this with LVK's settings: the band, duration and reference
+frequency of their run, their noise curves and priors, a cubic-spline calibration model with $10$ nodes per detector
+evaluated at each sample's calibration parameters, distance marginalization, and precession version 223, the default of
+the LALSimulation version of their run. The multibanding and full-grid likelihoods agree to $0.01$ in $\ln L$
+(\code{gw/runs/dks_tiger/check.txt}). The script also has a sampling mode, whose result is not stored.
+
+\code{compare_lvk_branch.py} tests the precession versions at samples near Kerr and the best rescaling of
+$\delta\kappa$. The following scripts compare variants of the quadrupole term at $48$ samples of the symmetric run,
+chosen to span the range of $\delta\kappa_s$, through the scatter over the samples of our $\ln L$ minus LVK's; a correct
+model gives a small scatter and no trend with $\delta\kappa_s$. \code{fit_lvk_branch_scales.py} rescales the 2PN and 3PN TIGER terms
+separately on a grid. \code{fit_lvk_branch_analytic.py} applies the analytic phase to every harmonic at all frequencies,
+multiplied by factors from $0$ to $3$; because the time and phase conventions of LVK's code are not known, each
+likelihood is maximized over a time shift and a phase shift per sample, for every model alike.
+\code{fisher_analytic_phase.py} gives the Fisher widths at O4 with that phase.
+
+To include the quadrupole in the precession equations as well, \code{gw/lalsiqm/build.sh} builds LALSimulation 7.0.1
+(the version in LALSuite~8.0.2) in a separate conda environment, after \code{patch.py} has added one branch to
+\code{LALSimIMRPhenomX_internals.c}: when the environment variable \code{LALSIM_SIQM_PREC=1} is set, the factor
+$1+\delta\kappa_i$ of each body is passed on also without tides. In XPHM without tides this factor enters only the
+SpinTaylor precession equations of versions 310, 320 and 330, so the patch switches on the quadrupole in the precession
+and nothing else; without the variable the library is unchanged. \code{fit_lvk_branch_precession.py} and
+\code{fisher_siqm_precession.py} run in this environment.
+
+The published injections of Divyajyoti et al.\ serve as a benchmark of our implementation. \code{benchmark_divyajyoti.py}
+computes Fisher widths for their three mass ratios with the aligned-spin models IMRPhenomXHM and XAS.
+\code{benchmark_divyajyoti_run.py} repeats their $q=5$ case by sampling: a precessing XPHM signal (total mass
+$30\,M_\odot$, network signal-to-noise ratio $40$ in two LIGO detectors and Virgo at design sensitivity, zero noise) is
+recovered with aligned-spin XHM and the TIGER map, their priors, and dynesty with $500$ live points on eight processes
+(\code{gw/runs/bench_div/report.txt}).
+
+\begin{codemap}
+LVK likelihoods recomputed & \code{gw/run_gw241011_dks.py}: \code{likelihood}, mode \code{check}; \code{gw/compare_lvk_branch.py} \\
+variants of the quadrupole term & \code{gw/fit_lvk_branch_scales.py}, \code{fit_lvk_branch_analytic.py}, \code{fisher_analytic_phase.py} \\
+quadrupole in the precession & \code{gw/lalsiqm/build.sh}, \code{patch.py}; \code{gw/fit_lvk_branch_precession.py}, \code{fisher_siqm_precession.py} \\
+benchmark & \code{gw/benchmark_divyajyoti.py}, \code{benchmark_divyajyoti_run.py}, \code{corner_benchmark_divyajyoti.py} \\
+\end{codemap}
+
+\subsection{Pulsar timing}\label{g-pulsar}
+
+\code{gw/pulsar_forecast/pulsar_timing.py} treats the pulsar as a test particle in the exterior of a body with mass $M$,
+spin $J=\chi M^2$ along $z$ and quadrupole $M_2=-\kappa\chi^2M^3$, in units $G=c=1$ with $GM/c^3$ of
+$M=4.3\times10^6M_\odot$ as the unit of time. The acceleration in harmonic coordinates is that of the Methods of the
+\GWP{}: the Newtonian monopole, the 1PN and 2PN test-mass terms of Schwarzschild (from Blanchet's review, Eq.~(219) with
+$\nu=0$), the Lense--Thirring term of the linearized Kerr metric and the Newtonian quadrupole, each of which can be
+switched off. The initial state follows from osculating Kepler elements in the frame of the spin, and the orbit is
+integrated with the eighth-order Runge--Kutta method DOP853 (relative tolerance $10^{-13}$, dense output) for five years,
+together with the pulsar's proper time, $d\tau/dt=1-U-v^2/2$, where $U$ includes the quadrupole. The arrival time of a
+pulse is
+\begin{equation}
+  t_{\rm arr}=t_e+\hat{\mathbf n}_{\rm obs}\cdot\mathbf x(t_e)-2M\ln\big(r-\hat{\mathbf n}_{\rm obs}\cdot\mathbf x\big)+t_0,
+\end{equation}
+with the Roemer and leading Shapiro delays written out and the Einstein delay contained in the proper time. The emission
+time $t_e$ solves $\tau(t_e)=\tau$ by fixed-point iteration on the dense output, where
+$\tau=\tau_0(1+\epsilon_1)+\epsilon_2\tau_0^2$ carries the spin frequency and spin-down. The line of sight is
+$\hat{\mathbf n}_{\rm obs}=(0,\sin\lambda,\cos\lambda)$.
+
+The Jacobian of the arrival times with respect to the $13$ parameters is computed by central differences: the orbit is
+integrated again for each step of an orbital parameter, while the timing parameters reuse the stored orbit. With $261$
+arrival times spaced evenly over five years and errors $\sigma_t=100\,\mu$s, the Fisher matrix is
+$J^{\rm T}J/\sigma_t^2$. We invert it through a QR factorization of the Jacobian with normalized columns, which keeps the
+poorly conditioned matrix accurate. $\sigma_\kappa$ is evaluated at $\kappa=1$, and the separation is
+$(\kappa_{\rm shell}-1)/\sigma_\kappa$. \code{fisher_run.py} returns three analyses of the same Jacobian. The
+\emph{clean} one uses the $13$ parameters. The \emph{periodic} one adds a rotation of the orbit,
+$\mathbf x\to\mathbf x+s\,\mathbf w_1\times\mathbf x+s^2\mathbf w_2\times\mathbf x$ with $s=t/T$, where only the components of $\mathbf w_{1,2}$
+perpendicular to the line of sight are observable. The \emph{agnostic} one also frees the amplitudes of the Einstein and
+Shapiro delays; it is the conservative analysis of the \GWP{}.
+
+The finite-difference steps (\code{default_steps}) are multiplied by $10$ in \code{fisher_run.py} and by $30$ in the
+scan; the uncertainties change by $1$--$3\%$ when the steps change by a factor of ten. \code{scan.py} runs the grid of
+the \GWP{} ($P_b=0.1,0.3,0.5$\,yr, $e=0.5,0.8$, $\chi=0.2$--$0.9$ in steps of $0.1$, and $16$ isotropic orientations
+drawn with a fixed seed): $768$ forecasts in $40$ minutes on eight processes. It appends one line per forecast to
+\code{results/scan.jsonl} and resumes where it stopped. \code{plot_forecast.py} forms the medians and the 16th and 84th
+percentiles over the orientations (\code{results/pulsar_kappa_data.csv}, \code{.md}). \code{validate_precession.py}
+switches each force term on alone, follows the osculating node and pericentre from one pericentre passage to the next,
+and compares their drift with the textbook secular rates. \code{validate_literature.py} repeats the configurations of
+Liu et al.\ (2012) and Hu, Wang and Shao (2026), with \code{sky_to_spin.py} converting the latter's angles
+(\code{results/validation_literature.md}). \code{gw/pulsar_forecast/README.md} and \code{derivation_explained.md} give
+the equations in more detail.
+
+\begin{codemap}
+equations of motion, integration, arrival times & \code{gw/pulsar_forecast/pulsar_timing.py}: \code{make_rhs}, \code{integrate}, \code{arrival_times} \\
+Jacobian, covariance; three analyses & \code{pulsar_timing.py}: \code{jacobian}, \code{covariance}; \code{fisher_run.py}: \code{run} \\
+scan; tables and figure; checks & \code{scan.py}; \code{plot_forecast.py}; \code{validate_precession.py}, \code{validate_literature.py} \\
+\end{codemap}
+
+\subsection{Figures}\label{g-figs}
+
+The figures of the \GWP{} are drawn from stored results by the scripts in \code{gw/figures/}, each of which also writes
+the full data of its figure as \code{<name>_data.md} (and \code{.csv} where useful); \code{gw/make_figures.sh} runs them
+all (Table~\ref{g-figtab}). Extended Data Table~1 is typed from \code{fisher_forecast_pv223.csv} and
+\code{fisher_inspiral_phase_pv223.csv}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+figure & script in \code{gw/figures/} & inputs \\
+\midrule
+Fig.~1 & \code{fig1_halves.py} & \code{tidal_ads/figures/electromagnetic/shape_data.csv} \\
+Fig.~2 & \code{fig2_quadrupole.py} & \code{thermal_combined.pkl}, \code{gw/data/siqm_columns.npz} \\
+Fig.~3 & \code{fig3_forecast.py} & \code{gw/results/fisher_*_pv223.csv} \\
+Fig.~4 & \code{fig4_pulsar.py} & \code{gw/pulsar_forecast/results/pulsar_kappa_data.csv} \\
+Ext.\ Data Fig.~1 & \code{edfig1_injections.py} & LVK posterior files; \code{gw/runs/inj_A50/A1_full_np24}, \code{A0_full_np24} \\
+\bottomrule
+\end{tabular}
+\caption{The figures of the \GWP{}. Figs.~1--4 run in the environment of \code{requirements.txt}; Extended Data Fig.~1
+needs the environment of \code{gw/requirements_gw.txt} (bilby) and the LVK data release.}\label{g-figtab}
+\end{table}

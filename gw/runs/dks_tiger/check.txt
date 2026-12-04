@@ -1,0 +1,5 @@
+40 LVK posterior samples (their parameters incl. calibration), distance-marginalised ln L ratio:
+  LVK stored ln L: 664.32 .. 676.67
+  ours (exact, public XPHM + TIGER map, GWOSC strain) minus LVK: median -49.719, std 35.235, max |dev from median| 106.679; correlation -0.2568; slope of the difference against dQuadMonS -577.10 per unit
+  multibanding minus exact: median -0.0109, std 0.0026
+  time per call: exact 137 ms, multibanding 22 ms

@@ -1,0 +1,12 @@
+GW241011 (LVK maxL sample, 231 Mpc, its sky position/orientation), Kerr XPHM: optimal network SNR and the letter's
+illustrative separation of the black-shell prediction from Kerr, delta kappa / sigma = 0.619 rho / 35.8
+(last column: the same if LVK's delta kappa is 2.2x stronger than the textbook term, i.e. sigma x 2.2)
+
+network                                     SNR   sep. sep./2.2   per detector
+O4 as observed (H1+V1, LVK PSDs)             34    0.6      0.3   H1 33, V1 8
+A+ (O5): H1, L1 A+; V1 AdV design           133    2.3      1.0   H1 85, L1 100, V1 23
+A#: H1, L1 A#; V1 AdV design                235    4.1      1.8   H1 151, L1 179, V1 23
+ET (ET-D triangle)                          574    9.9      4.5   ET1 369, ET2 211, ET3 385
+CE 40 km                                   1594   27.6     12.5   CE 1594
+CE 40 km + CE 20 km (at L1 site)           1931   33.4     15.2   CE 1594, CE20 1090
+ET + CE 40 km                              1694   29.3     13.3   ET1 369, ET2 211, ET3 385, CE 1594

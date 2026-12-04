@@ -1,0 +1,16 @@
+# Environment of the gravitational-wave code (gw/, except gw/pulsar_forecast and the figure scripts, which run in the
+# environment of ../requirements.txt). Python 3.12. bilby 2.8.2 needs dynesty 3.1.0.
+bilby==2.8.2
+bilby.cython==0.6.0
+dynesty==3.1.0
+lalsuite==8.0.2
+gwpy==4.1.0
+astropy==8.0.3
+numpy==2.3.5
+scipy==1.18.1
+h5py==3.16.0
+pandas==3.1.1
+matplotlib==3.10.9
+corner==2.3.0
+dill==0.4.1
+tqdm==4.70.1

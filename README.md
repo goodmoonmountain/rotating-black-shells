@@ -3,16 +3,17 @@
 This repository accompanies two papers by Ulf Danielsson and Suvendu Giri:
 
 1. **A rotating black-hole mimicker at all spins: the black shell, its thermodynamics and its electromagnetic observables**
-   (the "electromagnetic paper" below). arXiv: *link to be added*.
-2. **The companion paper on gravitational-wave and pulsar tests of the rotating black shell** (the "gravitational paper" below).
-   arXiv: *link to be added*.
+   (the "electromagnetic paper" below). [arXiv:2612.06195](https://arxiv.org/abs/2612.06195).
+2. **Gravitational waves and pulsar timing can tell a rotating black-hole mimicker from a Kerr black hole** (the
+   "gravitational paper" below). arXiv: *link to be added*.
 
 A black shell is a horizonless black-hole mimicker motivated by string theory: a brane carrying a gas of traceless matter
 separates an anti-de Sitter (AdS) interior from a vacuum exterior. The electromagnetic paper constructs the rotating black shell at
 all spins with the matter in thermal equilibrium, studies its thermodynamics, and computes what it looks like to
-electromagnetic observations. The gravitational paper asks how its larger quadrupole moment can be tested with gravitational waves
-and pulsar timing; its code (gravitational-wave forecasts, the reanalysis of GW241011, the pulsar-timing forecast) will be
-added to this repository in the folder `gw/` when that paper appears.
+electromagnetic observations. The gravitational paper asks how its larger spin-induced quadrupole moment can be tested
+with gravitational waves and pulsar timing: it compares the prediction with the public LVK posteriors of GW241011,
+forecasts what future detector networks can measure, checks the forecast with simulated signals, and forecasts the timing
+of a pulsar orbiting Sgr A*. Its code and results are in the folder `gw/`.
 
 The repository contains
 
@@ -21,6 +22,8 @@ The repository contains
 - the ray tracer and what is computed with it: light rings, images, the photon ring, a plunging hot spot, thin-disk
   spectra and the disk tables of our XSPEC models;
 - the X-ray fits of LMC X-1, Cyg X-1 and GRS 1915+105, with the scripts that download and reduce the public data;
+- the gravitational-wave analysis (the quadrupole in the waveform, the reanalysis of the LVK posteriors of GW241011,
+  Fisher forecasts, simulated signals recovered by nested sampling) and the pulsar-timing forecast;
 - the stored results of all of these, so that the numbers in the papers can be checked without rerunning anything;
 - the script behind every figure, and for every figure a table of its full data (`*_data.csv`, `*_data.md`).
 
@@ -42,6 +45,7 @@ goodness-of-fit statistic, never the spin. Units G = c = 1, and M = 1 in the sol
 | `stress/`, `comparison/` | the stress tensor on the shell and the comparison of the two solvers, for the pure-AdS shell of App. G |
 | `raytracing/` | the ray tracer (null geodesics in any stationary axisymmetric metric, JAX), the Kerr and black-shell metrics, light rings, circular orbits, thin disks, fits of disk spectra, disk tables for XSPEC |
 | `xspec/` | the XSPEC models `krdisk` (Kerr), `thdisk` (the rotating black shell) and `bsdisk` (the shell with a pure-AdS interior) and the fits of real spectra; setup and pitfalls in [`xspec/README_XRAY.md`](xspec/README_XRAY.md) |
+| `gw/` | **the gravitational paper**: the spin-induced quadrupole in the gravitational waveform, the reanalysis of the public GW241011 posteriors, Fisher forecasts, simulated signals, the comparison with the published LVK analysis (`gw/`), the pulsar-timing forecast (`gw/pulsar_forecast/`), the figures with their data tables (`gw/figures/`); file guide in [`gw/README.md`](gw/README.md) |
 | `docs/` | the methods document; `docs/figures/shared/` holds the shared plot style and the figure scripts of App. G |
 
 The folder names are those of our working repository. In particular `tidal_ads` stands for "tidally deformed AdS
@@ -65,6 +69,18 @@ Roman fonts ("LM Roman 8") if they are installed and fall back to another serif 
 
 The X-ray fits need HEASoft with PyXspec in a separate conda environment ([`xspec/README_XRAY.md`](xspec/README_XRAY.md),
 section 1).
+
+The gravitational-wave code (everything in `gw/` except `gw/pulsar_forecast/` and the figure scripts of Figs. 1-4) needs
+LALSuite and bilby, in a second environment with Python 3.12:
+
+```
+python3.12 -m venv ~/.venvs/gw
+source ~/.venvs/gw/bin/activate
+python3 -m pip install -r gw/requirements_gw.txt     # bilby 2.8.2, dynesty 3.1.0, lalsuite 8.0.2, gwpy, corner, ...
+```
+
+The pulsar-timing forecast needs only numpy and scipy. One comparison with the published LVK analysis uses a patched
+LALSimulation, built by `gw/lalsiqm/build.sh` (see the methods document).
 
 ## Data archive
 
@@ -123,6 +139,21 @@ The scripts of Figs. 1-26 are in `tidal_ads/figures/`, those of Figs. 18 and 27-
 `tidal_ads/results/disk*/kerr_a*`, `raytracing/results/disk/kerr_a*` and `tidal_ads/results/plunge/*.npz` are in the data
 archive. Fig. 18 is a schematic drawn by `docs/figures/shared/fig_diskgeom.py`; the stored file is the published one (the
 plot style has changed its font size since, so `bash make_figures.sh diskgeom` gives slightly different lettering).
+
+## Figures of the gravitational paper
+
+`bash gw/make_figures.sh` redraws Figs. 1-4 from the stored results in about half a minute; `bash gw/make_figures.sh ed`
+also draws Extended Data Fig. 1, which needs the gravitational-wave environment and the LVK data release (below). The
+figures and their data tables are written to `gw/figures/`.
+
+| Fig. | file | script | reads |
+|---|---|---|---|
+| 1 | `fig1_halves.pdf` | `gw/figures/fig1_halves.py` | `tidal_ads/figures/electromagnetic/shape_data.csv` |
+| 2 | `fig2_quadrupole.pdf` | `gw/figures/fig2_quadrupole.py` | `tidal_ads/nonpert/results/thermal_combined.pkl`, `gw/data/siqm_columns.npz` |
+| 3 | `fig3_forecast.pdf` | `gw/figures/fig3_forecast.py` | `gw/results/fisher_forecast_pv223.csv`, `fisher_inspiral_phase_pv223.csv`, `fisher_spin_scan_TIGER_{full,cut}_pv223.csv` |
+| 4 | `fig4_pulsar.pdf` | `gw/pulsar_forecast/plot_forecast.py`, `gw/figures/fig4_pulsar.py` | `gw/pulsar_forecast/results/scan.jsonl`, `tidal_ads/figures/electromagnetic/multipoles_data.csv` |
+| ED 1 | `edfig1_injections.pdf` | `gw/figures/edfig1_injections.py` | `gw/runs/inj_A50/A{1,0}_full_np24/inj_timing_result.json`, `tidal_ads/nonpert/results/thermal_combined_fine.pkl`, the LVK posterior files of GW241011 |
+| ED Table 1 | (in the text) | | `gw/results/fisher_forecast_pv223.csv`, `gw/results/fisher_inspiral_phase_pv223.csv` |
 
 ## Which solution rows were used where
 
@@ -237,6 +268,53 @@ by `tidal_ads/xspec/fit_lmc_thermal.sh` and `tidal_ads/xspec/fit_cyg_thermal*.sh
 `tidal_ads/results/xspec/`), those of App. G by `xspec/runs/07_fit_uniform.sh` to `11_fit_uniform_corners.sh` (outputs in
 `xspec/results/uniform/`). Section 6 of the methods document describes the models and the fit protocol.
 
+### Gravitational waves (`gw/`)
+
+The quadrupole enters through κ(χ) = M₂/M₂^Kerr of the nonlinear solver's rows (`thermal_combined_fine.pkl`, read by
+`gw/tiger_siqm.py`). Most scripts also read the public LVK data release of GW241011 and GW241110 (Zenodo,
+doi:10.5281/zenodo.17343574, CC BY 4.0, 4.1 GB), which is not in this repository. Download it and unpack it into
+`~/gw241011` (the scripts look for `~/gw241011/data/spin_induced_quadrupole/GW241011_{1param,2params}_posterior_samples.h5`):
+
+```
+mkdir -p ~/gw241011 && cd ~/gw241011
+curl -L -o GW241011_GW241110_data_release.tar.gz \
+  'https://zenodo.org/records/17343574/files/GW241011_GW241110_data_release.tar.gz?download=1'
+tar xzf GW241011_GW241110_data_release.tar.gz
+```
+The few posterior columns that the reanalysis and Fig. 2 use are shipped in `gw/data/` (`extract_siqm_columns.py` and
+`extract_gw190412.py` rebuild them from the release). Only the check of the likelihood on the real strain
+(`run_gw241011_dks.py check`) needs the GWOSC strain files of GW241011, `H-H1_GWOSC_O4b_16KHZ_R1-1412722688-4096.hdf5`
+and `V-V1_...` (from https://gwosc.org), in `~/gw241011/strain/`.
+
+```
+python3 gw/siqm_reweight.py                     # prediction band, Bayes factors (blackshell environment; 1 min)
+source ~/.venvs/gw/bin/activate
+PHENOMX_PV=223 STEP_SCALE=0.5 python gw/fisher_forecast.py          # Fisher forecasts, full band -> results/fisher_forecast_pv223.*
+PHENOMX_PV=223 STEP_SCALE=0.5 python gw/fisher_inspiral_phase.py    # f < 458 Hz, and the analytic-phase check columns
+PHENOMX_PV=223 STEP_SCALE=0.5 OMP_NUM_THREADS=1 python gw/fisher_spin_scan.py --model TIGER --band full 0.30 0.40 0.50 0.60 0.70 0.80 0.90 0.95
+python gw/fisher_spin_scan.py --collect _TIGER_full_pv223           # (and the same with --band cut, _TIGER_cut_pv223)
+NPOOL=24 bash gw/run_injection.sh               # one simulated signal; options in the script; 8-37 h on 24 cores
+python gw/analyse_injections.py                 # summary of the six runs in gw/runs/inj_A50/
+```
+The stored `_pv223` outputs took about 6 minutes, with the two forecasts and the two spin scans (two processes per band) run at the same time. `PHENOMX_PV=223`
+selects the analytic precession angles of IMRPhenomXPHM and `STEP_SCALE=0.5` halves the finite-difference steps; without
+them the scripts write the superseded files without the suffix `_pv223`. The six injection runs (`gw/runs/inj_A50/`) took
+1226 core-hours for the four TIGER runs and about 1500 for the two `phase23` runs; their posteriors
+(`inj_timing_result.json`) are stored, the sampler checkpoints are not. The scripts of the comparison with the published
+LVK analysis (`fit_lvk_branch_*.py`, `fisher_analytic_phase.py`, `fisher_siqm_precession.py`, `benchmark_divyajyoti*.py`)
+give their commands in their headers; [`gw/README.md`](gw/README.md) lists every file.
+
+### Pulsar timing (`gw/pulsar_forecast/`)
+
+```
+cd gw/pulsar_forecast
+python3 scan.py --nproc 8              # 768 Fisher forecasts -> results/scan.jsonl; 40 min on 8 processes
+python3 plot_forecast.py               # results/pulsar_kappa_data.{csv,md}, the input of Fig. 4
+python3 back_of_envelope.py            # the estimate in the main text -> results/back_of_envelope.md
+python3 validate_precession.py; python3 validate_literature.py        # checks
+```
+[`gw/pulsar_forecast/README.md`](gw/pulsar_forecast/README.md) describes the model and the results.
+
 ### The shell with a pure-AdS interior (App. G)
 
 The folders `nonperturbative/`, `perturbative/`, `stress/`, `comparison/`, `raytracing/` and `xspec/` hold the code and
@@ -248,7 +326,12 @@ the light rings and the visible limb, the jump of the disk's inner edge, and the
 The code is released under the MIT licence ([`LICENSE`](LICENSE)). The stored results, the figures with their data
 tables and the methods document are released under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+`gw/data/siqm_columns.npz` and `gw/data/siqm_gw190412.npz` are columns of the public posterior samples of the LIGO, Virgo
+and KAGRA Collaborations (doi:10.5281/zenodo.17343574), also under CC BY 4.0; `gw/noise_curves/` holds published
+detector noise curves (sources in [`gw/noise_curves/README.md`](gw/noise_curves/README.md)).
 
 ## Citation
 
-If you use this code or these results, please cite the two papers above (*references to be added*).
+If you use this code or these results, please cite the two papers above: U. Danielsson and S. Giri, "A rotating black-hole mimicker at all spins: the black
+shell, its thermodynamics and its electromagnetic observables", [arXiv:2612.06195](https://arxiv.org/abs/2612.06195),
+and the gravitational paper (*reference to be added*).

@@ -1,0 +1,26 @@
+reference: LVK maxL sample (common run): m1,m2 (det) = 22.71, 5.76; a1,a2 = 0.783, 0.702; tilts = 0.497, 1.556; chi_z = 0.689, 0.010; dQuadMonS = 0.1315; black shell dkappa_1,2 = 0.0393, 0.0568
+B. black shell: dchi4 = -0.0149, dchi6 = -0.0111; TIGER phase follows the PN shape (to 0.1% of its 20-140 Hz range) up to 220 Hz; its slope is frozen (< 1% of PN) from 204 Hz. ΔlnL(Kerr vs this) = 1.915
+   branch-like cutoff fc =  80 Hz: ΔlnL(TIGER vs branch-like) = 0.9643; best-matching branch-like deviation = 2.361 x this one (residual ΔlnL 0.4908)
+   branch-like cutoff fc = 100 Hz: ΔlnL(TIGER vs branch-like) = 0.5933; best-matching branch-like deviation = 1.804 x this one (residual ΔlnL 0.2651)
+   branch-like cutoff fc = 120 Hz: ΔlnL(TIGER vs branch-like) = 0.3335; best-matching branch-like deviation = 1.499 x this one (residual ΔlnL 0.1365)
+   branch-like cutoff fc = 140 Hz: ΔlnL(TIGER vs branch-like) = 0.1671; best-matching branch-like deviation = 1.308 x this one (residual ΔlnL 0.0643)
+   branch-like cutoff fc = 160 Hz: ΔlnL(TIGER vs branch-like) = 0.0694; best-matching branch-like deviation = 1.180 x this one (residual ΔlnL 0.0256)
+   branch-like cutoff fc = 180 Hz: ΔlnL(TIGER vs branch-like) = 0.0193; best-matching branch-like deviation = 1.088 x this one (residual ΔlnL 0.0069)
+   branch-like cutoff fc = 200 Hz: ΔlnL(TIGER vs branch-like) = 0.0011; best-matching branch-like deviation = 1.019 x this one (residual ΔlnL 0.0004)
+B. dkappa_s = 0.1: dchi4 = -0.0378, dchi6 = -0.0282; TIGER phase follows the PN shape (to 0.1% of its 20-140 Hz range) up to 220 Hz; its slope is frozen (< 1% of PN) from 204 Hz. ΔlnL(Kerr vs this) = 12.351
+   branch-like cutoff fc =  80 Hz: ΔlnL(TIGER vs branch-like) = 6.2398; best-matching branch-like deviation = 2.361 x this one (residual ΔlnL 3.1783)
+   branch-like cutoff fc = 100 Hz: ΔlnL(TIGER vs branch-like) = 3.8410; best-matching branch-like deviation = 1.805 x this one (residual ΔlnL 1.7174)
+   branch-like cutoff fc = 120 Hz: ΔlnL(TIGER vs branch-like) = 2.1599; best-matching branch-like deviation = 1.499 x this one (residual ΔlnL 0.8842)
+   branch-like cutoff fc = 140 Hz: ΔlnL(TIGER vs branch-like) = 1.0826; best-matching branch-like deviation = 1.308 x this one (residual ΔlnL 0.4167)
+   branch-like cutoff fc = 160 Hz: ΔlnL(TIGER vs branch-like) = 0.4496; best-matching branch-like deviation = 1.180 x this one (residual ΔlnL 0.1656)
+   branch-like cutoff fc = 180 Hz: ΔlnL(TIGER vs branch-like) = 0.1250; best-matching branch-like deviation = 1.088 x this one (residual ΔlnL 0.0446)
+   branch-like cutoff fc = 200 Hz: ΔlnL(TIGER vs branch-like) = 0.0068; best-matching branch-like deviation = 1.019 x this one (residual ΔlnL 0.0024)
+B. dkappa_s = 1: dchi4 = -0.3781, dchi6 = -0.2818; TIGER phase follows the PN shape (to 0.1% of its 20-140 Hz range) up to 220 Hz; its slope is frozen (< 1% of PN) from 204 Hz. ΔlnL(Kerr vs this) = 533.238
+   branch-like cutoff fc =  80 Hz: ΔlnL(TIGER vs branch-like) = 343.2605; best-matching branch-like deviation = 1.894 x this one (residual ΔlnL 275.0453)
+   branch-like cutoff fc = 100 Hz: ΔlnL(TIGER vs branch-like) = 271.8334; best-matching branch-like deviation = 1.812 x this one (residual ΔlnL 162.5914)
+   branch-like cutoff fc = 120 Hz: ΔlnL(TIGER vs branch-like) = 198.5330; best-matching branch-like deviation = 1.499 x this one (residual ΔlnL 85.8456)
+   branch-like cutoff fc = 140 Hz: ΔlnL(TIGER vs branch-like) = 103.5890; best-matching branch-like deviation = 1.308 x this one (residual ΔlnL 41.0606)
+   branch-like cutoff fc = 160 Hz: ΔlnL(TIGER vs branch-like) = 44.0745; best-matching branch-like deviation = 1.179 x this one (residual ΔlnL 16.4539)
+   branch-like cutoff fc = 180 Hz: ΔlnL(TIGER vs branch-like) = 12.4238; best-matching branch-like deviation = 1.088 x this one (residual ΔlnL 4.4482)
+   branch-like cutoff fc = 200 Hz: ΔlnL(TIGER vs branch-like) = 0.6836; best-matching branch-like deviation = 1.019 x this one (residual ΔlnL 0.2378)
+   (rho = 36, H1 PSD shape, (2,2) mode only; ISCO-like Mf = 0.018 -> 128 Hz)

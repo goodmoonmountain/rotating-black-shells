@@ -1,0 +1,5 @@
+reference: LVK maxL sample (common run): m1,m2 (det) = 22.71, 5.76; a1,a2 = 0.783, 0.702; tilts = 0.497, 1.556; chi_z = 0.689, 0.010; dQuadMonS = 0.1315; black shell dkappa_1,2 = 0.0393, 0.0568
+D. black shell: up to 140 Hz, |Delta alpha| max 0.1365 rad, |Delta beta| max 0.00610 rad (alpha advances 19.36 rad, beta = 10.6 deg at 20 Hz)
+D. dkappa_s = 0.1: up to 140 Hz, |Delta alpha| max 0.3461 rad, |Delta beta| max 0.01618 rad (alpha advances 19.36 rad, beta = 10.6 deg at 20 Hz)
+D. dkappa_s = 1: up to 140 Hz, |Delta alpha| max 3.0808 rad, |Delta beta| max 0.11284 rad (alpha advances 19.36 rad, beta = 10.6 deg at 20 Hz)
+   orbit-averaged SpinTaylorT4 (QM terms enter both precession and phasing; compared at equal f, so only the precession-angle change remains). Waveform impact ~ |m| Delta alpha (1 - cos beta) for the (2,m) modes.

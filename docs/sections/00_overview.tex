@@ -1,6 +1,6 @@
 \noindent This document describes the code in this repository: what each part computes, by which numerical method, and
 which file implements which step. It accompanies two papers, which we call the \EMP{} (``A rotating black-hole mimicker
-at all spins: the black shell, its thermodynamics and its electromagnetic observables'') and the \GWP{} (the companion
+at all spins: the black shell, its thermodynamics and its electromagnetic observables'', \href{https://arxiv.org/abs/2612.06195}{arXiv:2612.06195}) and the \GWP{} (the companion
 paper on gravitational-wave and pulsar tests). The physics, the derivations and the results are in the papers; we do not
 repeat them here and refer to the sections and appendices of the \EMP{} for the equations. \code{README.md} lists the
 commands that reproduce every stored result and every figure, with their run times.
@@ -27,7 +27,10 @@ deformed AdS interior. The calculation has the following stages, each in its own
     for Kerr; Kerr models are then fitted to the shell's spectra (Sec.~\ref{sec:raytracing}).
   \item \emph{X-ray data.} The disk spectra are turned into XSPEC table models and fitted to public observations of
     three X-ray binaries (Sec.~\ref{sec:xray}).
-  \item \emph{Gravitational waves and pulsar timing} (the \GWP; to be added, Sec.~\ref{sec:gw}).
+  \item \emph{Gravitational waves and pulsar timing.} The quadrupole and current octupole of the rows give the shell's
+    deviation from Kerr in the phase of a gravitational wave, which is compared with the public LVK posteriors of
+    GW241011 and used for Fisher-matrix forecasts and simulated signals. The quadrupole also enters a timing model of a
+    pulsar orbiting Sgr~A* (Sec.~\ref{sec:gw}, for the \GWP).
 \end{enumerate}
 
 Figure~\ref{fig:pipeline} shows how the stages are connected.

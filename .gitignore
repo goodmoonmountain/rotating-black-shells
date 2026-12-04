@@ -24,3 +24,13 @@ tidal_ads/figures/spectra_thermal.*
 tidal_ads/figures/spectra_thermal_data.*
 tidal_ads/figures/fine/*_thermal*.pdf
 tidal_ads/figures/fine/*_thermal*.png
+# gw/: written by reruns but not stored (sampler checkpoints, lookup tables, the local LALSimulation build, check plots)
+gw/runs/**/distance_lookup*.npz
+gw/runs/**/*_resume.pickle
+gw/runs/**/*_dynesty.pickle
+gw/runs/inj_timing/
+gw/lalsiqm/src/
+gw/lalsiqm/install/
+gw/lalsiqm/*.log
+gw/lalsiqm/env.sh
+gw/figures/inj_A50.*

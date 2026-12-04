@@ -1,0 +1,10 @@
+Fisher widths, O4 (H1+V1, LVK PSDs), GW241011 max-L, XPHM PV320, expanded about Kerr; sigma scales as 1/s for a phase s x phi_Q.
+quadrupole model                                     band sig(dk_s)  sig(A) sig(a_1)
+TIGER map (inspiral coefficients, to 207 Hz)         full    0.3041    7.75   0.0338
+TIGER map (inspiral coefficients, to 207 Hz)   f < 458 Hz    0.5026   12.77   0.0543
+analytic 2PN+3PN, all frequencies                    full    0.1474    3.79   0.0329
+analytic 2PN+3PN, all frequencies              f < 458 Hz    0.3064    7.91   0.0515
+analytic 2PN+3PN+3.5PN, all frequencies              full    0.3413    8.68   0.0356
+analytic 2PN+3PN+3.5PN, all frequencies        f < 458 Hz    0.7123   18.07   0.0687
+
+LVK posterior (real data, private branch): Gaussian-equivalent sigma(dk_s) = 0.063; real-data A width ~2.5.

@@ -1,0 +1,15 @@
+reference: LVK maxL sample (common run): m1,m2 (det) = 22.71, 5.76; a1,a2 = 0.783, 0.702; tilts = 0.497, 1.556; chi_z = 0.689, 0.010; dQuadMonS = 0.1315; black shell dkappa_1,2 = 0.0393, 0.0568
+A. XHM (2, 2) unit dchi4:     5.7973 v^-1; expected (m/2) c4 =     5.7973; ratio 1.00000; pure-shape residual 2.9e-08 rad
+A. XHM (2, 1) unit dchi4:     2.8986 v^-1; expected (m/2) c4 =     2.8986; ratio 1.00000; pure-shape residual 1.3e-08 rad
+A. XHM (3, 3) unit dchi4:     8.6959 v^-1; expected (m/2) c4 =     8.6959; ratio 1.00000; pure-shape residual 8.0e-09 rad
+A. XHM (3, 2) unit dchi4:     5.7973 v^-1; expected (m/2) c4 =     5.7973; ratio 1.00000; pure-shape residual 2.9e-08 rad
+A. XHM (4, 4) unit dchi4:    11.5945 v^-1; expected (m/2) c4 =    11.5945; ratio 1.00000; pure-shape residual 4.0e-09 rad
+A. XHM (2, 2) unit dchi6:  -135.9280 v^1; expected (m/2) c6 =  -135.9278; ratio 1.00000; pure-shape residual 2.7e-08 rad
+A. XHM (2, 1) unit dchi6:   -67.9638 v^1; expected (m/2) c6 =   -67.9639; ratio 1.00000; pure-shape residual 1.1e-08 rad
+A. XHM (3, 3) unit dchi6:  -203.8918 v^1; expected (m/2) c6 =  -203.8917; ratio 1.00000; pure-shape residual 7.2e-09 rad
+A. XHM (3, 2) unit dchi6:  -135.9280 v^1; expected (m/2) c6 =  -135.9278; ratio 1.00000; pure-shape residual 2.7e-08 rad
+A. XHM (4, 4) unit dchi6:  -271.8557 v^1; expected (m/2) c6 =  -271.8557; ratio 1.00000; pure-shape residual 3.5e-09 rad
+A. black shell at the reference point: NonGRDChi4 = -0.01485, NonGRDChi6 = -0.01107
+A. XPHM co-precessing mode (2, 2) (precessing spins): SIQM phase change 0.2723 rad; minus the aligned-spin XHM change (same chi_z): rms 3.6e-14 rad; |amp ratio - 1| max 1.7e-15
+A. XPHM co-precessing mode (3, 3) (precessing spins): SIQM phase change 0.4113 rad; minus the aligned-spin XHM change (same chi_z): rms 4.9e-14 rad; |amp ratio - 1| max 1.1e-15
+A. XPHM co-precessing mode (2, 1) (precessing spins): SIQM phase change 0.0633 rad; minus the aligned-spin XHM change (same chi_z): rms 1.3e-14 rad; |amp ratio - 1| max 7.8e-16

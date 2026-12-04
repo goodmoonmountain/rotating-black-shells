@@ -1,0 +1,10 @@
+Fisher forecast for the black-shell amplitude A (A = 1 shell, A = 0 Kerr), GW241011-like source (LVK max-L, 231 Mpc);
+likelihood 20 (10, 5) Hz to 458 Hz; quadrupole/octupole phase through the inspiral up to 458 Hz (see docstring).
+sep = 1/sigma(A): separation of the shell from Kerr in sigma. Fisher is ~1.4x too narrow at O4 (injections, 28 Nov).
+
+network                              rho(<458) | TIGER sig(A)   sep |  2PN+3PN   sep     h/2 |   +3.5PN   sep     h/2
+O4 as observed (H1+V1, LVK PSDs)            34 |       15.339   0.1 |    8.923   0.1   8.466 |   19.180   0.1  19.058
+A+ (O5): H1, L1 A+; V1 AdV                 132 |        3.480   0.3 |    1.803   0.6   1.740 |    3.815   0.3   3.791
+A#: H1, L1 A#; V1 AdV                      233 |        1.857   0.5 |    0.976   1.0   0.945 |    2.063   0.5   2.045
+ET (ET-D triangle)                         573 |        0.301   3.3 |    0.221   4.5   0.216 |    0.402   2.5   0.402
+CE 40 km                                  1594 |        0.150   6.7 |    0.108   9.2   0.103 |    0.207   4.8   0.195

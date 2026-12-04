@@ -1,0 +1,8 @@
+Divyajyoti et al. 2024 q = 5 case, our TIGER map, XPHM injection -> XHM recovery, 3007 samples
+dkappa_s median -0.026, 90% [-0.646, +0.655]: half-width 0.650, full width 1.301, std 0.404
+paper (their implementation): 90% bound 0.18; our Fisher (aligned injection): half-width 0.75
+corr(dkappa_s, chi_1) +0.55
+  chirp_mass: median 9.177, 90% [9.154, 9.203]
+  mass_ratio: median 0.1961, 90% [0.1567, 0.2688]
+  chi_1: median 0.6375, 90% [0.5668, 0.6946]
+  chi_2: median 0.08163, 90% [-0.2964, 0.5279]

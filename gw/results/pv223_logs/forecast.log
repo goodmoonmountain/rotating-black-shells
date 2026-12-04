@@ -1,0 +1,6 @@
+O4 as observed (H1+V1, LVK PSDs)         35    0.4301  0.4184  0.4301  10.949    0.1        0.6    0.0352
+A+ (O5): H1, L1 A+; V1 AdV              134    0.1178  0.1142  0.1178   2.994    0.3        2.3    0.0095
+A#: H1, L1 A#; V1 AdV                   237    0.0637  0.0617  0.0637   1.620    0.6        4.1    0.0051
+ET (ET-D triangle)                      577    0.0114  0.0113  0.0114   0.292    3.4       10.0    0.0019
+CE 40 km                               1599    0.0057  0.0054  0.0057   0.146    6.8       27.7    0.0008
+LVK measured (O4, their implementation): 90% width of dk_s -> sigma 0.063 (Gaussian equivalent).

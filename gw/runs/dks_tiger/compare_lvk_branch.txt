@@ -1,0 +1,22 @@
+PV223        ours-LVK at near-Kerr samples: [-11.3 -12.5 -15.4 -13.9]
+PV223 MBon   ours-LVK at near-Kerr samples: [-11.4 -12.4 -15.4 -13.9]
+PV223 FS0    ours-LVK at near-Kerr samples: [-11.3 -12.5 -15.5 -14.3]
+PV223 FS3    ours-LVK at near-Kerr samples: [-11.3 -12.5 -15.4 -13.9]
+PV223 FS4    ours-LVK at near-Kerr samples: [-11.3 -12.5 -15.4 -13.9]
+PV320        ours-LVK at near-Kerr samples: [-255.3 -104.7 -120.8  -74.6]
+PV321        ours-LVK at near-Kerr samples: [-255.3 -104.7 -120.8  -74.6]
+PV310        ours-LVK at near-Kerr samples: [-254.8 -102.1 -119.7  -73. ]
+PV330        ours-LVK at near-Kerr samples: [-254.8 -102.1 -119.7  -73. ]
+PV104        ours-LVK at near-Kerr samples: [-270.5 -129.2 -134.8  -94.9]
+PV102        ours-LVK at near-Kerr samples: [-270.7 -129.6 -135.   -95.2]
+dQ=0.126: best s=2.07, ours(best)-LVK=-27.9, ours(s=1)-LVK=-71.1, a1=0.84, cos tilt1=0.85
+dQ=0.079: best s=2.09, ours(best)-LVK=-19.0, ours(s=1)-LVK=-33.6, a1=0.79, cos tilt1=0.79
+dQ=0.128: best s=2.23, ours(best)-LVK=-40.8, ours(s=1)-LVK=-96.7, a1=0.82, cos tilt1=0.83
+dQ=0.065: best s=1.91, ours(best)-LVK=-21.0, ours(s=1)-LVK=-30.9, a1=0.82, cos tilt1=0.87
+dQ=0.084: best s=2.45, ours(best)-LVK=-11.6, ours(s=1)-LVK=-26.9, a1=0.73, cos tilt1=0.81
+dQ=0.100: best s=2.43, ours(best)-LVK=-18.8, ours(s=1)-LVK=-50.0, a1=0.80, cos tilt1=0.75
+dQ=0.101: best s=2.33, ours(best)-LVK=-43.0, ours(s=1)-LVK=-132.6, a1=0.79, cos tilt1=0.91
+dQ=0.177: best s=2.18, ours(best)-LVK=-55.4, ours(s=1)-LVK=-178.3, a1=0.83, cos tilt1=0.80
+dQ=0.068: best s=2.11, ours(best)-LVK=-26.3, ours(s=1)-LVK=-42.0, a1=0.76, cos tilt1=0.86
+dQ=0.168: best s=2.24, ours(best)-LVK=-54.0, ours(s=1)-LVK=-225.8, a1=0.84, cos tilt1=0.84
+median best s 2.2 spread 1.91 2.45
